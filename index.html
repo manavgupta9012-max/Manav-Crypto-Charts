@@ -3,282 +3,651 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Crypto & Pay Terminal</title>
+  <title>Manav Market Terminal</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b0d0e;
-      --card: #131719;
-      --border: #22292d;
-      --text: #f3f4f6;
-      --muted: #8b949e;
-      --green: #84cc16;
-      --red: #ef6a6b;
-      --accent: #3b82f6;
+      --bg: #07090b;
+      --surface: #0e1216;
+      --surface-2: #151b21;
+      --border: #1f2730;
+      --text: #f1f5f9;
+      --muted: #7c8999;
+      --accent: #a3e635;
+      --accent-dim: rgba(163, 230, 53, 0.14);
+      --danger: #f87171;
+      --gold: #f59e0b;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 78px; }
-    .header { padding: 14px 16px 8px; display: flex; justify-content: space-between; align-items: center; }
-    .brand { font-size: 16px; font-weight: 700; letter-spacing: -0.3px; }
-    .badge { font-size: 11px; padding: 3px 8px; border-radius: 99px; background: #1e293b; color: #38bdf8; font-weight: 600; }
-    .price-box { padding: 0 16px 10px; }
-    .mark-price { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; }
-    .chg { font-size: 13px; font-weight: 600; margin-top: 2px; }
-    .up { color: var(--green); } .down { color: var(--red); }
-    .pills { display: flex; gap: 6px; padding: 0 16px 10px; overflow-x: auto; }
-    .pill { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
-    .pill.active { background: #1f2937; color: #fff; border-color: var(--green); }
-    #chart-wrap { width: 100%; height: 290px; }
-    .signal-card { margin: 12px 16px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
-    .sig-row { display: flex; justify-content: space-between; font-size: 13px; padding: 5px 0; border-bottom: 1px solid #1c2226; }
-    .sig-row:last-child { border-bottom: none; }
-    .tab-view { display: none; } .tab-view.active { display: block; }
-    .card { margin: 12px 16px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
-    .net-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
-    .addr-box { background: #0b0d0e; border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-family: monospace; font-size: 12px; word-break: break-all; color: #e5e7eb; margin: 10px 0; }
-    .btn { width: 100%; background: var(--green); color: #0b0d0e; border: none; border-radius: 10px; padding: 12px; font-weight: 700; font-size: 14px; cursor: pointer; }
-    .btn.secondary { background: #1f2937; color: #fff; }
-    input.otp-input { width: 100%; background: #0b0d0e; border: 1px solid var(--border); color: #fff; padding: 12px; border-radius: 10px; font-size: 18px; text-align: center; letter-spacing: 4px; text-transform: uppercase; margin: 12px 0; }
-    .nav { position: fixed; bottom: 0; left: 0; right: 0; height: 64px; background: #0f1214; border-top: 1px solid var(--border); display: flex; justify-content: space-around; align-items: center; }
-    .nav-btn { background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
-    .nav-btn.active { color: var(--green); }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* TOP BAR */
+    .topbar {
+      background: linear-gradient(180deg, #0d1116 0%, #090c10 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px 8px;
+      flex-shrink: 0;
+    }
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: -0.3px;
+    }
+    .brand-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+    .countdown-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-2);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 99px;
+    }
+    .countdown-pill .lbl { color: var(--muted); font-family: 'Inter', sans-serif; font-weight: 600; font-size: 10px; }
+
+    /* MARKET SOURCE SWITCHER */
+    .feed-row {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-bottom: 7px;
+    }
+    .feed-row::-webkit-scrollbar, .sym-row::-webkit-scrollbar, .tf-row::-webkit-scrollbar { display: none; }
+    .feed-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .feed-btn.active {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* SYMBOL & TIMEFRAME CHIPS */
+    .sym-row, .tf-row {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      align-items: center;
+    }
+    .sym-row { margin-bottom: 6px; }
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 7px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: #1e293b;
+      border-color: #60a5fa;
+      color: #fff;
+    }
+    .tf-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tf-btn.active {
+      background: var(--surface-2);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    /* MAIN CONTENT */
+    .content {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+    .view {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+    .view.active { display: flex; }
+
+    #tv-chart-box {
+      flex: 1;
+      width: 100%;
+      min-height: 360px;
+      background: var(--bg);
+    }
+
+    /* CARDS (WATCHLIST / MARKETS / ANALYZE) */
+    .panel {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 24px;
+    }
+    .panel-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .panel-sub { font-size: 11px; color: var(--muted); font-weight: 500; }
+
+    .add-row {
+      display: flex;
+      gap: 6px;
+    }
+    .add-row input {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      outline: none;
+    }
+    .add-row button {
+      background: var(--accent);
+      color: #07090b;
+      border: none;
+      border-radius: 10px;
+      padding: 0 14px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .wl-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+    .wl-left { display: flex; flex-direction: column; gap: 2px; }
+    .wl-sym { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; }
+    .wl-src { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .wl-del {
+      background: rgba(248, 113, 113, 0.12);
+      border: 1px solid rgba(248, 113, 113, 0.3);
+      color: var(--danger);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .widget-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      min-height: 360px;
+    }
+
+    /* BOTTOM NAV */
+    .bottom-nav {
+      height: 60px;
+      background: #0a0d11;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      flex-shrink: 0;
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+    .nav-btn .ico { font-size: 17px; }
+    .nav-btn.active { color: var(--accent); }
   </style>
 </head>
 <body>
 
-  <!-- TAB 1: LIVE CRYPTO -->
-  <div id="tab-crypto" class="tab-view active">
-    <div class="header">
-      <div class="brand" id="pair-title">BTCUSDT</div>
-      <div class="badge">● LIVE WS</div>
+  <!-- TOP HEADER -->
+  <header class="topbar" id="chart-topbar">
+    <div class="top-row">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span id="header-title">BTCUSDT.P · Binance Perp</span>
+      </div>
+      <div class="countdown-pill" title="Time remaining until current candle closes">
+        <span class="lbl">BAR</span>
+        <span id="bar-countdown">00:00</span>
+      </div>
     </div>
-    <div class="price-box">
-      <div class="mark-price" id="mark-price">—</div>
-      <div class="chg up" id="chg-line">Connecting...</div>
-    </div>
-    <div class="pills" id="pair-pills"></div>
-    <div class="pills" id="tf-pills">
-      <button class="pill" data-tf="1m">1m</button>
-      <button class="pill" data-tf="5m">5m</button>
-      <button class="pill active" data-tf="15m">15m</button>
-      <button class="pill" data-tf="1h">1h</button>
-      <button class="pill" data-tf="4h">4h</button>
-      <button class="pill" data-tf="1d">1D</button>
-    </div>
-    <div id="chart-wrap"></div>
-    <div class="signal-card">
-      <div class="sig-row"><span style="color:var(--muted)">Signal Bias</span><strong id="sig-bias">—</strong></div>
-      <div class="sig-row"><span style="color:var(--muted)">RSI (14)</span><strong id="sig-rsi">—</strong></div>
-      <div class="sig-row"><span style="color:var(--muted)">EMA 9 / 21</span><strong id="sig-ema">—</strong></div>
-      <div class="sig-row"><span style="color:var(--muted)">Support (S1) / Resist (R1)</span><strong id="sig-sr">—</strong></div>
-    </div>
-  </div>
 
-  <!-- TAB 2: PAYMENT DETAILS (LOCKED FOR OTHERS) -->
-  <div id="tab-pay" class="tab-view">
-    <div class="header"><div class="brand">Payment Details</div><div class="badge" id="pay-status-badge">Locked</div></div>
-    <div class="card" id="pay-lock-screen">
-      <h3 style="margin-bottom:6px">🔒 One-Time Access Pass</h3>
-      <p style="font-size:13px;color:var(--muted)">Enter the 10-minute code shared by Manav Gupta to view payment addresses.</p>
-      <input id="otp-input" class="otp-input" maxlength="8" placeholder="XXXXXXXX" />
-      <button class="btn" onclick="unlockPayments()">Unlock Payment Details</button>
-      <p id="otp-err" style="color:var(--red);font-size:12px;margin-top:8px;text-align:center"></p>
+    <div class="feed-row" id="feed-row">
+      <button class="feed-btn active" data-feed="perp">Binance Perpetual</button>
+      <button class="feed-btn" data-feed="spot">Binance Spot</button>
+      <button class="feed-btn" data-feed="oanda">OANDA Charts</button>
+      <button class="feed-btn" data-feed="open">OpenMarket</button>
     </div>
-    <div class="card" id="pay-content" style="display:none">
-      <div class="net-tabs" id="net-tabs"></div>
-      <div style="font-size:12px;color:var(--muted)" id="net-subtitle"></div>
-      <div class="addr-box" id="net-address"></div>
-      <button class="btn" onclick="copyCurrentAddress()">Copy Address</button>
-      <p id="copy-toast" style="text-align:center;font-size:12px;color:var(--green);margin-top:8px"></p>
-    </div>
-  </div>
 
-  <!-- TAB 3: OWNER VAULT -->
-  <div id="tab-vault" class="tab-view">
-    <div class="header"><div class="brand">Owner Vault</div><div class="badge">Private</div></div>
-    <div class="card">
-      <h3 style="margin-bottom:6px">🛡️ Verified Owner Console</h3>
-      <p style="font-size:13px;color:var(--muted);margin-bottom:12px">Accessible only to your verified Telegram ID. Generate or revoke 10-minute payment passes anytime in Saved Messages with <code>.genpass</code> and <code>.killpass</code>.</p>
-      <button class="btn secondary" onclick="alert('Use .bal / .tx in your userbot or connect your RPC tracker endpoint here.')">Quick Tx Tracker</button>
-    </div>
-  </div>
+    <div class="sym-row" id="sym-row"></div>
 
-  <nav class="nav">
-    <button class="nav-btn active" onclick="switchTab('crypto', this)"><span>📈</span>Charts</button>
-    <button class="nav-btn" onclick="switchTab('pay', this)"><span>💳</span>Payments</button>
-    <button class="nav-btn" id="vault-nav" style="display:none" onclick="switchTab('vault', this)"><span>🛡️</span>Vault</button>
+    <div class="tf-row" id="tf-row">
+      <button class="tf-btn" data-tf="1">1m</button>
+      <button class="tf-btn" data-tf="5">5m</button>
+      <button class="tf-btn active" data-tf="15">15m</button>
+      <button class="tf-btn" data-tf="30">30m</button>
+      <button class="tf-btn" data-tf="60">1h</button>
+      <button class="tf-btn" data-tf="240">4h</button>
+      <button class="tf-btn" data-tf="D">1D</button>
+      <button class="tf-btn" data-tf="W">1W</button>
+    </div>
+  </header>
+
+  <!-- MAIN VIEWS -->
+  <main class="content">
+    <!-- TAB 1: ADVANCED CHART WITH DRAWING TOOLS -->
+    <section id="view-chart" class="view active">
+      <div id="tv-chart-box"></div>
+    </section>
+
+    <!-- TAB 2: WATCHLIST -->
+    <section id="view-watchlist" class="view">
+      <div class="panel">
+        <div class="panel-title">
+          <span>Custom Watchlist</span>
+          <span class="panel-sub">Tap any pair to load chart</span>
+        </div>
+        <div class="add-row">
+          <input id="wl-input" placeholder="e.g. BINANCE:SOLUSDT.P or OANDA:XAUUSD" />
+          <button onclick="addWatchlistItem()">+ Add</button>
+        </div>
+        <div id="wl-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MARKETS (CAPS, VOLUME, HEATMAP) -->
+    <section id="view-markets" class="view">
+      <div class="panel">
+        <div class="panel-title">
+          <span>Global Crypto Market Caps</span>
+          <span class="panel-sub">Live Screener & Heatmap</span>
+        </div>
+        <div class="widget-box" id="tv-screener-box" style="height:410px;"></div>
+        <div class="widget-box" id="tv-heatmap-box" style="height:360px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: TECHNICAL ANALYSIS -->
+    <section id="view-analyze" class="view">
+      <div class="panel">
+        <div class="panel-title">
+          <span>Technical Overview</span>
+          <span class="panel-sub" id="ta-pair-label">BINANCE:BTCUSDT.P</span>
+        </div>
+        <div class="widget-box" id="tv-ta-box" style="height:430px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="openView('chart', this)"><span class="ico">📈</span>Chart</button>
+    <button class="nav-btn" onclick="openView('watchlist', this)"><span class="ico">⭐</span>Watchlist</button>
+    <button class="nav-btn" onclick="openView('markets', this)"><span class="ico">🌐</span>Markets</button>
+    <button class="nav-btn" onclick="openView('analyze', this)"><span class="ico">🧭</span>Analyze</button>
   </nav>
 
 <script>
   const tg = window.Telegram?.WebApp;
   if (tg) { tg.ready(); tg.expand(); }
-  const initData = tg?.initData || "";
 
-  const PAIRS = ["BTCUSDT", "ETHUSDT", "SOLUSDT", "TONUSDT", "BNBUSDT", "XRPUSDT", "DOGEUSDT"];
-  let currentPair = "BTCUSDT", currentTf = "15m", ws = null;
-  let paymentMap = null, currentNetKey = null;
-
-  // Render pair pills
-  const pairWrap = document.getElementById("pair-pills");
-  PAIRS.forEach(p => {
-    const b = document.createElement("button");
-    b.className = "pill" + (p === currentPair ? " active" : "");
-    b.textContent = p.replace("USDT", "");
-    b.onclick = () => {
-      document.querySelectorAll("#pair-pills .pill").forEach(x => x.classList.remove("active"));
-      b.classList.add("active");
-      currentPair = p;
-      loadChart(currentPair, currentTf);
-    };
-    pairWrap.appendChild(b);
-  });
-
-  document.querySelectorAll("#tf-pills .pill").forEach(b => {
-    b.onclick = () => {
-      document.querySelectorAll("#tf-pills .pill").forEach(x => x.classList.remove("active"));
-      b.classList.add("active");
-      currentTf = b.dataset.tf;
-      loadChart(currentPair, currentTf);
-    };
-  });
-
-  // Lightweight Charts Setup
-  const chart = LightweightCharts.createChart(document.getElementById("chart-wrap"), {
-    layout: { background: { color: "#0b0d0e" }, textColor: "#8b949e" },
-    grid: { vertLines: { color: "#14181a" }, horzLines: { color: "#14181a" } },
-    rightPriceScale: { borderColor: "#1e2428" },
-    timeScale: { borderColor: "#1e2428", timeVisible: true },
-  });
-  const candleSeries = chart.addCandlestickSeries({ upColor: "#84cc16", downColor: "#ef6a6b", borderVisible: false, wickUpColor: "#84cc16", wickDownColor: "#ef6a6b" });
-  const volSeries = chart.addHistogramSeries({ priceFormat: { type: "volume" }, priceScaleId: "" });
-  volSeries.priceScale().applyOptions({ scaleMargins: { top: 0.78, bottom: 0 } });
-
-  function calcEMA(arr, p) {
-    const k = 2 / (p + 1); let e = arr[0];
-    for (let i = 1; i < arr.length; i++) e = arr[i] * k + e * (1 - k);
-    return e;
-  }
-
-  function updateSignals(candles) {
-    if (candles.length < 30) return;
-    const closes = candles.map(c => c.close);
-    const e9 = calcEMA(closes.slice(-30), 9), e21 = calcEMA(closes.slice(-30), 21);
-    let gains = 0, losses = 0;
-    for (let i = closes.length - 14; i < closes.length; i++) {
-      const d = closes[i] - closes[i - 1];
-      if (d > 0) gains += d; else losses -= d;
+  const FEEDS = {
+    perp: {
+      name: "Binance Perp",
+      items: [
+        { label: "BTC.P", tv: "BINANCE:BTCUSDT.P" },
+        { label: "ETH.P", tv: "BINANCE:ETHUSDT.P" },
+        { label: "SOL.P", tv: "BINANCE:SOLUSDT.P" },
+        { label: "BNB.P", tv: "BINANCE:BNBUSDT.P" },
+        { label: "XRP.P", tv: "BINANCE:XRPUSDT.P" },
+        { label: "DOGE.P", tv: "BINANCE:DOGEUSDT.P" },
+        { label: "TON.P", tv: "BINANCE:TONUSDT.P" },
+        { label: "PEPE.P", tv: "BINANCE:1000PEPEUSDT.P" }
+      ]
+    },
+    spot: {
+      name: "Binance Spot",
+      items: [
+        { label: "BTC", tv: "BINANCE:BTCUSDT" },
+        { label: "ETH", tv: "BINANCE:ETHUSDT" },
+        { label: "SOL", tv: "BINANCE:SOLUSDT" },
+        { label: "BNB", tv: "BINANCE:BNBUSDT" },
+        { label: "XRP", tv: "BINANCE:XRPUSDT" },
+        { label: "ADA", tv: "BINANCE:ADAUSDT" },
+        { label: "SUI", tv: "BINANCE:SUIUSDT" },
+        { label: "LINK", tv: "BINANCE:LINKUSDT" }
+      ]
+    },
+    oanda: {
+      name: "OANDA",
+      items: [
+        { label: "XAUUSD", tv: "OANDA:XAUUSD" },
+        { label: "XAGUSD", tv: "OANDA:XAGUSD" },
+        { label: "EURUSD", tv: "OANDA:EURUSD" },
+        { label: "GBPUSD", tv: "OANDA:GBPUSD" },
+        { label: "USDJPY", tv: "OANDA:USDJPY" },
+        { label: "BTCUSD", tv: "OANDA:BTCUSD" },
+        { label: "ETHUSD", tv: "OANDA:ETHUSD" }
+      ]
+    },
+    open: {
+      name: "OpenMarket",
+      items: [
+        { label: "AAPL", tv: "NASDAQ:AAPL" },
+        { label: "NVDA", tv: "NASDAQ:NVDA" },
+        { label: "TSLA", tv: "NASDAQ:TSLA" },
+        { label: "MSFT", tv: "NASDAQ:MSFT" },
+        { label: "SPX", tv: "SP:SPX" },
+        { label: "NDX", tv: "NASDAQ:NDX" }
+      ]
     }
-    const rsi = losses === 0 ? 100 : 100 - 100 / (1 + (gains / 14) / (losses / 14));
-    const slice = candles.slice(-20);
-    const hi = Math.max(...slice.map(c => c.high)), lo = Math.min(...slice.map(c => c.low)), cl = closes[closes.length - 1];
-    const piv = (hi + lo + cl) / 3, r1 = 2 * piv - lo, s1 = 2 * piv - hi;
-    document.getElementById("sig-rsi").textContent = rsi.toFixed(1);
-    document.getElementById("sig-ema").textContent = `${e9.toFixed(2)} / ${e21.toFixed(2)}`;
-    document.getElementById("sig-sr").textContent = `${s1.toFixed(2)} / ${r1.toFixed(2)}`;
-    document.getElementById("sig-bias").textContent = e9 > e21 ? "Bullish 🟢" : "Bearish 🔴";
+  };
+
+  let currentFeed = "perp";
+  let currentSymbol = "BINANCE:BTCUSDT.P";
+  let currentTf = "15";
+  let marketsLoaded = false;
+
+  const DEFAULT_WL = [
+    "BINANCE:BTCUSDT.P",
+    "BINANCE:ETHUSDT.P",
+    "BINANCE:SOLUSDT.P",
+    "BINANCE:BTCUSDT",
+    "OANDA:XAUUSD",
+    "OANDA:EURUSD",
+    "NASDAQ:NVDA"
+  ];
+
+  function getWatchlist() {
+    try {
+      const saved = JSON.parse(localStorage.getItem("manav_wl_v2"));
+      return Array.isArray(saved) && saved.length ? saved : DEFAULT_WL;
+    } catch { return DEFAULT_WL; }
+  }
+  function saveWatchlist(list) {
+    localStorage.setItem("manav_wl_v2", JSON.stringify(list));
   }
 
-  async function loadChart(pair, tf) {
-    document.getElementById("pair-title").textContent = pair;
-    if (ws) ws.close();
-    const res = await fetch(`https://api.binance.com/api/v3/klines?symbol=${pair}&interval=${tf}&limit=100`);
-    const raw = await res.json();
-    const candles = raw.map(k => ({ time: k[0] / 1000, open: +k[1], high: +k[2], low: +k[3], close: +k[4] }));
-    const vols = raw.map(k => ({ time: k[0] / 1000, value: +k[5], color: +k[4] >= +k[1] ? "rgba(132,204,22,0.35)" : "rgba(239,106,107,0.35)" }));
-    candleSeries.setData(candles);
-    volSeries.setData(vols);
-    updateSignals(candles);
-    const last = candles[candles.length - 1], first = candles[0];
-    updatePriceHeader(last.close, ((last.close - first.open) / first.open) * 100);
+  function renderSymbolChips() {
+    const row = document.getElementById("sym-row");
+    row.innerHTML = "";
+    FEEDS[currentFeed].items.forEach(item => {
+      const b = document.createElement("button");
+      b.className = "chip" + (item.tv === currentSymbol ? " active" : "");
+      b.textContent = item.label;
+      b.onclick = () => {
+        currentSymbol = item.tv;
+        renderSymbolChips();
+        loadTradingViewChart();
+      };
+      row.appendChild(b);
+    });
+  }
 
-    ws = new WebSocket(`wss://stream.binance.com:9443/ws/${pair.toLowerCase()}@kline_${tf}`);
-    ws.onmessage = (ev) => {
-      const k = JSON.parse(ev.data).k;
-      const c = { time: k.t / 1000, open: +k.o, high: +k.h, low: +k.l, close: +k.c };
-      candleSeries.update(c);
-      volSeries.update({ time: k.t / 1000, value: +k.v, color: +k.c >= +k.o ? "rgba(132,204,22,0.35)" : "rgba(239,106,107,0.35)" });
-      updatePriceHeader(c.close, ((c.close - first.open) / first.open) * 100);
+  // Feed switching
+  document.querySelectorAll(".feed-btn").forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll(".feed-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentFeed = btn.dataset.feed;
+      currentSymbol = FEEDS[currentFeed].items[0].tv;
+      renderSymbolChips();
+      loadTradingViewChart();
     };
+  });
+
+  // Timeframe switching
+  document.querySelectorAll(".tf-btn").forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll(".tf-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentTf = btn.dataset.tf;
+      loadTradingViewChart();
+    };
+  });
+
+  // Candle Countdown Timer (Matches your circled 11:11 timer)
+  function getTfSeconds(tf) {
+    if (tf === "D") return 86400;
+    if (tf === "W") return 604800;
+    return parseInt(tf, 10) * 60;
+  }
+  function updateCountdown() {
+    const period = getTfSeconds(currentTf);
+    const now = Math.floor(Date.now() / 1000);
+    const rem = period - (now % period);
+    const h = Math.floor(rem / 3600);
+    const m = Math.floor((rem % 3600) / 60);
+    const s = rem % 60;
+    const pad = n => String(n).padStart(2, "0");
+    document.getElementById("bar-countdown").textContent =
+      h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
+  }
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+
+  // Load TradingView Advanced Chart (Drawing Tools + Indicators + Undo/Redo)
+  function loadTradingViewChart() {
+    const box = document.getElementById("tv-chart-box");
+    const shortName = currentSymbol.includes(":") ? currentSymbol.split(":")[1] : currentSymbol;
+    const srcName = currentSymbol.includes(":") ? currentSymbol.split(":")[0] : "";
+    document.getElementById("header-title").textContent = `${shortName} · ${srcName}`;
+    document.getElementById("ta-pair-label").textContent = currentSymbol;
+
+    box.innerHTML = `<div class="tradingview-widget-container" style="height:100%;width:100%"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div></div>`;
+    const script = document.createElement("script");
+    script.src = "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
+    script.async = true;
+    script.innerHTML = JSON.stringify({
+      autosize: true,
+      symbol: currentSymbol,
+      interval: currentTf,
+      timezone: "Asia/Kolkata",
+      theme: "dark",
+      style: "1",
+      locale: "en",
+      backgroundColor: "rgba(7, 9, 11, 1)",
+      gridColor: "rgba(31, 39, 48, 0.45)",
+      hide_top_toolbar: false,
+      hide_side_toolbar: false, // Full Drawing Tools sidebar (pencil, trendline, fib, text)
+      allow_symbol_change: true,
+      save_image: true,
+      withdateranges: true,
+      calendar: false,
+      studies: ["STD;EMA", "STD;RSI"],
+      support_host: "https://www.tradingview.com"
+    });
+    box.firstChild.appendChild(script);
   }
 
-  function updatePriceHeader(price, pct) {
-    document.getElementById("mark-price").textContent = "$" + price.toLocaleString(undefined, { maximumFractionDigits: price >= 1 ? 2 : 5 });
-    const el = document.getElementById("chg-line");
-    el.textContent = `${pct >= 0 ? "+" : ""}${pct.toFixed(2)}% (range)`;
-    el.className = "chg " + (pct >= 0 ? "up" : "down");
+  function loadMarketsWidgets() {
+    if (marketsLoaded) return;
+    marketsLoaded = true;
+
+    const scBox = document.getElementById("tv-screener-box");
+    scBox.innerHTML = `<div class="tradingview-widget-container" style="height:100%;width:100%"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div></div>`;
+    const s1 = document.createElement("script");
+    s1.src = "https://s3.tradingview.com/external-embedding/embed-widget-screener.js";
+    s1.async = true;
+    s1.innerHTML = JSON.stringify({
+      width: "100%", height: "100%",
+      defaultColumn: "overview",
+      screener_type: "crypto_mkt",
+      displayCurrency: "USD",
+      colorTheme: "dark",
+      locale: "en"
+    });
+    scBox.firstChild.appendChild(s1);
+
+    const hmBox = document.getElementById("tv-heatmap-box");
+    hmBox.innerHTML = `<div class="tradingview-widget-container" style="height:100%;width:100%"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div></div>`;
+    const s2 = document.createElement("script");
+    s2.src = "https://s3.tradingview.com/external-embedding/embed-widget-crypto-coins-heatmap.js";
+    s2.async = true;
+    s2.innerHTML = JSON.stringify({
+      dataSource: "Crypto",
+      blockSize: "market_cap_calc",
+      blockColor: "change",
+      locale: "en",
+      colorTheme: "dark",
+      hasTopBar: true,
+      isZoomEnabled: true,
+      width: "100%",
+      height: "100%"
+    });
+    hmBox.firstChild.appendChild(s2);
   }
 
-  function switchTab(id, btn) {
-    document.querySelectorAll(".tab-view").forEach(v => v.classList.remove("active"));
-    document.getElementById("tab-" + id).classList.add("active");
+  function loadTechnicalAnalysis() {
+    const taBox = document.getElementById("tv-ta-box");
+    taBox.innerHTML = `<div class="tradingview-widget-container" style="height:100%;width:100%"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div></div>`;
+    const s = document.createElement("script");
+    s.src = "https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js";
+    s.async = true;
+    s.innerHTML = JSON.stringify({
+      interval: currentTf === "D" ? "1D" : (currentTf === "W" ? "1W" : `${currentTf}m`),
+      width: "100%",
+      height: "100%",
+      isTransparent: true,
+      symbol: currentSymbol,
+      showIntervalTabs: true,
+      displayMode: "single",
+      locale: "en",
+      colorTheme: "dark"
+    });
+    taBox.firstChild.appendChild(s);
+  }
+
+  function renderWatchlist() {
+    const wrap = document.getElementById("wl-list");
+    const list = getWatchlist();
+    wrap.innerHTML = "";
+    list.forEach((fullSym, idx) => {
+      const [src, sym] = fullSym.includes(":") ? fullSym.split(":") : ["MARKET", fullSym];
+      const div = document.createElement("div");
+      div.className = "wl-item";
+      div.innerHTML = `
+        <div class="wl-left">
+          <span class="wl-sym">${sym}</span>
+          <span class="wl-src">${src}</span>
+        </div>
+        <button class="wl-del" onclick="event.stopPropagation(); removeWatchlistItem(${idx})">Remove</button>
+      `;
+      div.onclick = () => {
+        currentSymbol = fullSym;
+        openView("chart", document.querySelectorAll(".nav-btn")[0]);
+        loadTradingViewChart();
+      };
+      wrap.appendChild(div);
+    });
+  }
+
+  function addWatchlistItem() {
+    const inp = document.getElementById("wl-input");
+    const val = inp.value.trim().toUpperCase();
+    if (!val) return;
+    const list = getWatchlist();
+    if (!list.includes(val)) {
+      list.unshift(val);
+      saveWatchlist(list);
+    }
+    inp.value = "";
+    renderWatchlist();
+  }
+
+  function removeWatchlistItem(idx) {
+    const list = getWatchlist();
+    list.splice(idx, 1);
+    saveWatchlist(list);
+    renderWatchlist();
+  }
+
+  function openView(name, btn) {
+    document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+    document.getElementById("view-" + name).classList.add("active");
     document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
+
+    document.getElementById("chart-topbar").style.display = name === "chart" ? "block" : "none";
+    if (name === "watchlist") renderWatchlist();
+    if (name === "markets") loadMarketsWidgets();
+    if (name === "analyze") loadTechnicalAnalysis();
   }
 
-  function renderPayments(map, badgeText) {
-    paymentMap = map;
-    document.getElementById("pay-lock-screen").style.display = "none";
-    document.getElementById("pay-content").style.display = "block";
-    document.getElementById("pay-status-badge").textContent = badgeText;
-    const tabs = document.getElementById("net-tabs");
-    tabs.innerHTML = "";
-    const keys = Object.keys(map);
-    keys.forEach((k, i) => {
-      const b = document.createElement("button");
-      b.className = "pill" + (i === 0 ? " active" : "");
-      b.textContent = map[k].label;
-      b.onclick = () => selectNet(k, b);
-      tabs.appendChild(b);
-    });
-    selectNet(keys[0], tabs.children[0]);
-  }
-
-  function selectNet(key, btn) {
-    currentNetKey = key;
-    document.querySelectorAll("#net-tabs .pill").forEach(x => x.classList.remove("active"));
-    btn.classList.add("active");
-    document.getElementById("net-subtitle").textContent = paymentMap[key].network;
-    document.getElementById("net-address").textContent = paymentMap[key].address;
-  }
-
-  function copyCurrentAddress() {
-    if (!currentNetKey) return;
-    navigator.clipboard.writeText(paymentMap[currentNetKey].address);
-    tg?.HapticFeedback?.notificationOccurred("success");
-    document.getElementById("copy-toast").textContent = "Copied to clipboard!";
-    setTimeout(() => document.getElementById("copy-toast").textContent = "", 2000);
-  }
-
-  async function unlockPayments() {
-    const code = document.getElementById("otp-input").value.trim();
-    const err = document.getElementById("otp-err");
-    err.textContent = "";
-    try {
-      const res = await fetch("/api/unlock-payments", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "X-TG-Init-Data": initData },
-        body: JSON.stringify({ code }),
-      });
-      if (!res.ok) { err.textContent = "Invalid or expired pass."; return; }
-      const d = await res.json();
-      renderPayments(d.payments, d.is_owner ? "Owner" : `Unlocked (${Math.ceil(d.expires_in_secs / 60)}m)`);
-    } catch { err.textContent = "Connection error."; }
-  }
-
-  async function checkOwner() {
-    try {
-      const res = await fetch("/api/me", { headers: { "X-TG-Init-Data": initData } });
-      const d = await res.json();
-      if (d.is_owner) {
-        document.getElementById("vault-nav").style.display = "flex";
-        renderPayments(d.payments, "Owner (No Pass)");
-      }
-    } catch {}
-  }
-
-  loadChart(currentPair, currentTf);
-  checkOwner();
+  // Init
+  renderSymbolChips();
+  loadTradingViewChart();
 </script>
 </body>
 </html>
