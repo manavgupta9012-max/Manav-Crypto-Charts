@@ -275,19 +275,24 @@
     <div class="top-row">
       <div class="brand">
         <span class="brand-dot"></span>
-        <span id="header-title">BTCUSDT.P · Binance Perp</span>
+        <span id="header-title">BTCUSDT.P · BINANCE</span>
       </div>
-      <div class="countdown-pill" title="Time remaining until current candle closes">
-        <span class="lbl">BAR</span>
-        <span id="bar-countdown">00:00</span>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <div class="countdown-pill" title="Time remaining until current candle closes">
+          <span class="lbl">BAR</span>
+          <span id="bar-countdown">00:00</span>
+        </div>
+        <button class="feed-btn" onclick="openSearchModal()" style="padding:4px 9px;font-size:13px;" title="Search symbol">🔎</button>
       </div>
     </div>
 
     <div class="feed-row" id="feed-row">
-      <button class="feed-btn active" data-feed="perp">Binance Perpetual</button>
-      <button class="feed-btn" data-feed="spot">Binance Spot</button>
-      <button class="feed-btn" data-feed="oanda">OANDA Charts</button>
-      <button class="feed-btn" data-feed="open">OpenMarket</button>
+      <button class="feed-btn active" data-feed="crypto">Crypto</button>
+      <button class="feed-btn" data-feed="stocks">Stocks</button>
+      <button class="feed-btn" data-feed="indices">Indices</button>
+      <button class="feed-btn" data-feed="forex">Forex</button>
+      <button class="feed-btn" data-feed="metals">Metals</button>
+      <button class="feed-btn" data-feed="commodities">Commodities</button>
     </div>
 
     <div class="sym-row" id="sym-row"></div>
@@ -303,6 +308,19 @@
       <button class="tf-btn" data-tf="W">1W</button>
     </div>
   </header>
+
+  <!-- TV-Style Search Modal -->
+  <div id="search-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.72);z-index:999;align-items:flex-start;justify-content:center;padding:70px 16px 0;" onclick="if(event.target===this) closeSearchModal()">
+    <div style="width:100%;max-width:420px;background:#0e1216;border:1px solid #1f2730;border-radius:14px;padding:14px;box-shadow:0 20px 50px rgba(0,0,0,0.6);">
+      <div style="display:flex;gap:8px;align-items:center;">
+        <input id="tv-search-input" type="text" placeholder="Search symbol (e.g. BTCUSDT, XAUUSD, AAPL, EURUSD)..."
+          style="flex:1;background:#07090b;border:1px solid #1f2730;color:#f1f5f9;padding:10px 12px;border-radius:10px;font-family:'JetBrains Mono',monospace;font-size:12px;outline:none;"
+          onkeydown="if(event.key==='Enter') submitSearchSymbol()" />
+        <button onclick="submitSearchSymbol()" style="background:#a3e635;color:#07090b;border:none;border-radius:10px;padding:10px 14px;font-weight:700;font-size:12px;cursor:pointer;">Go</button>
+      </div>
+      <div style="margin-top:10px;font-size:11px;color:#7c8999;">Tip: Prefix with exchange if needed — e.g. <code>BINANCE:SOLUSDT.P</code>, <code>OANDA:XAUUSD</code>, <code>NASDAQ:NVDA</code></div>
+    </div>
+  </div>
 
   <!-- MAIN VIEWS -->
   <main class="content">
@@ -363,58 +381,80 @@
   if (tg) { tg.ready(); tg.expand(); }
 
   const FEEDS = {
-    perp: {
-      name: "Binance Perp",
+    crypto: {
+      name: "Crypto",
       items: [
         { label: "BTC.P", tv: "BINANCE:BTCUSDT.P" },
+        { label: "BTC", tv: "BINANCE:BTCUSDT" },
         { label: "ETH.P", tv: "BINANCE:ETHUSDT.P" },
         { label: "SOL.P", tv: "BINANCE:SOLUSDT.P" },
-        { label: "BNB.P", tv: "BINANCE:BNBUSDT.P" },
-        { label: "XRP.P", tv: "BINANCE:XRPUSDT.P" },
-        { label: "DOGE.P", tv: "BINANCE:DOGEUSDT.P" },
-        { label: "TON.P", tv: "BINANCE:TONUSDT.P" },
-        { label: "PEPE.P", tv: "BINANCE:1000PEPEUSDT.P" }
-      ]
-    },
-    spot: {
-      name: "Binance Spot",
-      items: [
-        { label: "BTC", tv: "BINANCE:BTCUSDT" },
-        { label: "ETH", tv: "BINANCE:ETHUSDT" },
-        { label: "SOL", tv: "BINANCE:SOLUSDT" },
         { label: "BNB", tv: "BINANCE:BNBUSDT" },
         { label: "XRP", tv: "BINANCE:XRPUSDT" },
-        { label: "ADA", tv: "BINANCE:ADAUSDT" },
-        { label: "SUI", tv: "BINANCE:SUIUSDT" },
-        { label: "LINK", tv: "BINANCE:LINKUSDT" }
+        { label: "DOGE", tv: "BINANCE:DOGEUSDT" },
+        { label: "TON", tv: "BINANCE:TONUSDT.P" }
       ]
     },
-    oanda: {
-      name: "OANDA",
-      items: [
-        { label: "XAUUSD", tv: "OANDA:XAUUSD" },
-        { label: "XAGUSD", tv: "OANDA:XAGUSD" },
-        { label: "EURUSD", tv: "OANDA:EURUSD" },
-        { label: "GBPUSD", tv: "OANDA:GBPUSD" },
-        { label: "USDJPY", tv: "OANDA:USDJPY" },
-        { label: "BTCUSD", tv: "OANDA:BTCUSD" },
-        { label: "ETHUSD", tv: "OANDA:ETHUSD" }
-      ]
-    },
-    open: {
-      name: "OpenMarket",
+    stocks: {
+      name: "Stocks",
       items: [
         { label: "AAPL", tv: "NASDAQ:AAPL" },
         { label: "NVDA", tv: "NASDAQ:NVDA" },
         { label: "TSLA", tv: "NASDAQ:TSLA" },
         { label: "MSFT", tv: "NASDAQ:MSFT" },
+        { label: "AMZN", tv: "NASDAQ:AMZN" },
+        { label: "GOOGL", tv: "NASDAQ:GOOGL" },
+        { label: "RELIANCE", tv: "NSE:RELIANCE" },
+        { label: "TCS", tv: "NSE:TCS" }
+      ]
+    },
+    indices: {
+      name: "Indices",
+      items: [
         { label: "SPX", tv: "SP:SPX" },
-        { label: "NDX", tv: "NASDAQ:NDX" }
+        { label: "NDX", tv: "NASDAQ:NDX" },
+        { label: "DJI", tv: "DJ:DJI" },
+        { label: "NIFTY", tv: "NSE:NIFTY" },
+        { label: "BANKNIFTY", tv: "NSE:BANKNIFTY" },
+        { label: "DXY", tv: "TVC:DXY" },
+        { label: "VIX", tv: "TVC:VIX" }
+      ]
+    },
+    forex: {
+      name: "Forex",
+      items: [
+        { label: "EURUSD", tv: "OANDA:EURUSD" },
+        { label: "GBPUSD", tv: "OANDA:GBPUSD" },
+        { label: "USDJPY", tv: "OANDA:USDJPY" },
+        { label: "AUDUSD", tv: "OANDA:AUDUSD" },
+        { label: "USDCAD", tv: "OANDA:USDCAD" },
+        { label: "USDCHF", tv: "OANDA:USDCHF" },
+        { label: "USDINR", tv: "FX_IDC:USDINR" }
+      ]
+    },
+    metals: {
+      name: "Metals",
+      items: [
+        { label: "XAUUSD", tv: "OANDA:XAUUSD" },
+        { label: "XAGUSD", tv: "OANDA:XAGUSD" },
+        { label: "XPTUSD", tv: "OANDA:XPTUSD" },
+        { label: "XPDUSD", tv: "OANDA:XPDUSD" },
+        { label: "HG1!", tv: "COMEX:HG1!" }
+      ]
+    },
+    commodities: {
+      name: "Commodities",
+      items: [
+        { label: "USOIL", tv: "TVC:USOIL" },
+        { label: "UKOIL", tv: "TVC:UKOIL" },
+        { label: "NGAS", tv: "NYMEX:NG1!" },
+        { label: "CORN", tv: "CBOT:ZC1!" },
+        { label: "WHEAT", tv: "CBOT:ZW1!" },
+        { label: "COFFEE", tv: "ICEUS:KC1!" }
       ]
     }
   };
 
-  let currentFeed = "perp";
+  let currentFeed = "crypto";
   let currentSymbol = "BINANCE:BTCUSDT.P";
   let currentTf = "15";
   let marketsLoaded = false;
@@ -525,7 +565,7 @@
       save_image: true,
       withdateranges: true,
       calendar: false,
-      studies: ["STD;EMA", "STD;RSI"],
+      studies: ["STD;Volume"],
       support_host: "https://www.tradingview.com"
     });
     box.firstChild.appendChild(script);
@@ -609,6 +649,24 @@
         openView("chart", document.querySelectorAll(".nav-btn")[0]);
         loadTradingViewChart();
       };
+      function openSearchModal() {
+    const m = document.getElementById("search-modal");
+    m.style.display = "flex";
+    const inp = document.getElementById("tv-search-input");
+    inp.value = "";
+    setTimeout(() => inp.focus(), 50);
+  }
+  function closeSearchModal() {
+    document.getElementById("search-modal").style.display = "none";
+  }
+  function submitSearchSymbol() {
+    const val = document.getElementById("tv-search-input").value.trim().toUpperCase();
+    if (!val) return;
+    currentSymbol = val;
+    closeSearchModal();
+    renderSymbolChips();
+    loadTradingViewChart();
+  }
       wrap.appendChild(div);
     });
   }
