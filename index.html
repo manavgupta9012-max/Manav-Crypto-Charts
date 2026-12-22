@@ -366,6 +366,61 @@
         <div class="widget-box" id="tv-ta-box" style="height:430px;"></div>
       </div>
     </section>
+    <!-- TAB 5: PRIVATE INVESTMENT & CAPITAL VAULT (24H PASSWORD ONLY) -->
+    <section id="view-vault" class="view">
+      <div class="panel" id="vault-lock-card">
+        <div style="background:linear-gradient(145deg,#111820,#0a0e13);border:1px solid #263240;border-radius:18px;padding:24px 18px;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,0.45);">
+          <div style="font-size:34px;margin-bottom:8px;">🔐</div>
+          <div style="font-size:17px;font-weight:800;letter-spacing:-0.3px;">Private Capital Vault</div>
+          <p style="font-size:12px;color:#7c8999;margin:6px 0 16px;">Enter your 24-hour password generated via <code>.password</code> in Saved Messages.</p>
+          <input id="vault-pass-input" type="password" placeholder="••••••••"
+            style="width:100%;background:#07090b;border:1px solid #263240;color:#fff;padding:12px;border-radius:12px;font-family:'JetBrains Mono',monospace;font-size:18px;text-align:center;letter-spacing:5px;text-transform:uppercase;outline:none;margin-bottom:12px;"
+            onkeydown="if(event.key==='Enter') unlockPrivateVault()" />
+          <button onclick="unlockPrivateVault()"
+            style="width:100%;background:linear-gradient(90deg,#a3e635,#65a30d);color:#07090b;border:none;border-radius:12px;padding:12px;font-weight:800;font-size:13px;cursor:pointer;">
+            Unlock Private Vault
+          </button>
+          <div id="vault-err" style="color:#f87171;font-size:12px;margin-top:10px;"></div>
+        </div>
+      </div>
+
+      <div class="panel" id="vault-dashboard" style="display:none;">
+        <!-- Total Capital Card -->
+        <div style="background:linear-gradient(135deg,#0f1720 0%,#131f16 100%);border:1px solid rgba(163,230,53,0.35);border-radius:16px;padding:16px;">
+          <div style="font-size:11px;color:#94a3b8;font-weight:600;text-transform:uppercase;letter-spacing:0.6px;">Total Capital Tracked</div>
+          <div id="v-total-cap" style="font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:800;color:#a3e635;margin:4px 0 10px;">$0.00</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;">
+            <div style="background:rgba(0,0,0,0.28);padding:9px;border-radius:10px;">
+              <div style="color:#7c8999;">Cwallet Savings</div>
+              <div id="v-cw-val" style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;color:#fff;margin-top:2px;">$0.00</div>
+            </div>
+            <div style="background:rgba(0,0,0,0.28);padding:9px;border-radius:10px;">
+              <div style="color:#7c8999;">Tangem (Honeygain)</div>
+              <div id="v-tg-val" style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;color:#fff;margin-top:2px;">$0.00</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;margin-top:10px;">
+            <input id="v-cw-in" type="number" step="0.01" placeholder="Cwallet $" style="flex:1;background:#07090b;border:1px solid #1f2730;color:#fff;padding:7px 9px;border-radius:8px;font-size:11px;font-family:'JetBrains Mono',monospace;" />
+            <input id="v-tg-in" type="number" step="0.01" placeholder="Tangem $" style="flex:1;background:#07090b;border:1px solid #1f2730;color:#fff;padding:7px 9px;border-radius:8px;font-size:11px;font-family:'JetBrains Mono',monospace;" />
+            <button onclick="saveVaultBalances()" style="background:#a3e635;color:#07090b;border:none;border-radius:8px;padding:0 11px;font-weight:700;font-size:11px;cursor:pointer;">Save</button>
+          </div>
+        </div>
+
+        <!-- Add Investment Site -->
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px;">
+          <div style="font-size:12px;font-weight:700;margin-bottom:8px;">+ Add Investment Site</div>
+          <div style="display:grid;grid-template-columns:1.4fr 1fr 0.8fr;gap:6px;margin-bottom:8px;">
+            <input id="s-name" placeholder="Site name" style="background:#07090b;border:1px solid #1f2730;color:#fff;padding:8px;border-radius:8px;font-size:11px;" />
+            <input id="s-inv" type="number" step="0.01" placeholder="Invested $" style="background:#07090b;border:1px solid #1f2730;color:#fff;padding:8px;border-radius:8px;font-size:11px;" />
+            <input id="s-pct" type="number" step="0.1" placeholder="Daily %" style="background:#07090b;border:1px solid #1f2730;color:#fff;padding:8px;border-radius:8px;font-size:11px;" />
+          </div>
+          <button onclick="addInvestmentSite()" style="width:100%;background:#1e293b;color:#a3e635;border:1px solid #334155;border-radius:8px;padding:8px;font-weight:700;font-size:12px;cursor:pointer;">Add Site Tracker</button>
+        </div>
+
+        <!-- Sites List -->
+        <div id="v-sites-list" style="display:flex;flex-direction:column;gap:9px;"></div>
+      </div>
+    </section>
   </main>
 
   <!-- BOTTOM NAVIGATION -->
@@ -374,6 +429,7 @@
     <button class="nav-btn" onclick="openView('watchlist', this)"><span class="ico">⭐</span>Watchlist</button>
     <button class="nav-btn" onclick="openView('markets', this)"><span class="ico">🌐</span>Markets</button>
     <button class="nav-btn" onclick="openView('analyze', this)"><span class="ico">🧭</span>Analyze</button>
+    <button class="nav-btn" onclick="openView('vault', this)"><span class="ico">🔐</span>Vault</button>
   </nav>
 
 <script>
@@ -706,6 +762,140 @@
   // Init
   renderSymbolChips();
   loadTradingViewChart();
+  let _vaultPass = "";
+
+  async function unlockPrivateVault() {
+    const pw = document.getElementById("vault-pass-input").value.trim().toUpperCase();
+    const err = document.getElementById("vault-err");
+    err.textContent = "";
+    try {
+      const res = await fetch("/api/vault/unlock", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: pw }),
+      });
+      if (!res.ok) { err.textContent = "Invalid or expired 24h password."; return; }
+      const d = await res.json();
+      _vaultPass = pw;
+      document.getElementById("vault-lock-card").style.display = "none";
+      document.getElementById("vault-dashboard").style.display = "flex";
+      renderVaultDashboard(d.data);
+    } catch { err.textContent = "Connection error."; }
+  }
+
+  function renderVaultDashboard(data) {
+    const cw = +(data.cwallet_savings || 0);
+    const tg = +(data.tangem_honeygain || 0);
+    const sites = data.sites || [];
+    const activeVal = sites.filter(s => s.status === "active").reduce((a, s) => a + Math.max(0, s.invested - s.received), 0);
+    const totalCap = cw + tg + activeVal;
+
+    document.getElementById("v-total-cap").textContent = "$" + totalCap.toFixed(2);
+    document.getElementById("v-cw-val").textContent = "$" + cw.toFixed(2);
+    document.getElementById("v-tg-val").textContent = "$" + tg.toFixed(2);
+    document.getElementById("v-cw-in").value = cw;
+    document.getElementById("v-tg-in").value = tg;
+
+    const wrap = document.getElementById("v-sites-list");
+    wrap.innerHTML = "";
+    if (!sites.length) {
+      wrap.innerHTML = `<div style="text-align:center;color:#7c8999;font-size:12px;padding:12px;">No investment sites added yet.</div>`;
+      return;
+    }
+
+    sites.forEach(s => {
+      const pct = s.invested > 0 ? Math.min(100, (s.received / s.invested) * 100) : 100;
+      const rem = Math.max(0, s.invested - s.received);
+      const pnl = s.received - s.invested;
+      const pnlColor = pnl >= 0 ? "#a3e635" : "#f87171";
+      const badge = s.status === "closed"
+        ? `<span style="color:#f87171;font-size:10px;font-weight:700;">CLOSED / RAN</span>`
+        : (rem === 0 ? `<span style="color:#a3e635;font-size:10px;font-weight:700;">RECOVERED</span>` : `<span style="color:#38bdf8;font-size:10px;font-weight:700;">ACTIVE</span>`);
+
+      const card = document.createElement("div");
+      card.style.cssText = "background:#0e1216;border:1px solid #1f2730;border-radius:13px;padding:12px;";
+      card.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <strong style="font-size:13px;">${s.name}</strong>
+          ${badge}
+        </div>
+        <div style="font-size:11px;color:#94a3b8;font-family:'JetBrains Mono',monospace;margin-bottom:6px;">
+          In: $${s.invested.toFixed(2)} • Got: $${s.received.toFixed(2)} • Daily: ${s.daily_pct}%
+        </div>
+        <div style="height:6px;background:#1a222b;border-radius:99px;overflow:hidden;margin-bottom:6px;">
+          <div style="height:100%;width:${pct.toFixed(1)}%;background:${pnl >= 0 ? '#a3e635' : '#38bdf8'};transition:width 0.4s ease;"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:8px;">
+          <span>Need: <b>$${rem.toFixed(2)}</b></span>
+          <span style="color:${pnlColor};font-weight:700;">P/L: ${pnl >= 0 ? '+' : ''}$${pnl.toFixed(2)}</span>
+        </div>
+        <div style="display:flex;gap:5px;">
+          <button onclick="addSitePayout(${s.id})" style="flex:1;background:#1e293b;color:#fff;border:none;border-radius:7px;padding:6px;font-size:10px;font-weight:600;cursor:pointer;">+ Payout</button>
+          <button onclick="toggleSiteStatus(${s.id}, '${s.status === 'active' ? 'closed' : 'active'}')" style="flex:1;background:#2a1f1f;color:#fca5a5;border:none;border-radius:7px;padding:6px;font-size:10px;font-weight:600;cursor:pointer;">${s.status === 'active' ? 'Mark Ran' : 'Reopen'}</button>
+          <button onclick="deleteSite(${s.id})" style="background:#1f2937;color:#9ca3af;border:none;border-radius:7px;padding:6px 9px;font-size:10px;cursor:pointer;">Del</button>
+        </div>
+      `;
+      wrap.appendChild(card);
+    });
+  }
+
+  async function saveVaultBalances() {
+    const cw = parseFloat(document.getElementById("v-cw-in").value) || 0;
+    const tg = parseFloat(document.getElementById("v-tg-in").value) || 0;
+    const res = await fetch("/api/vault/balances", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Vault-Pass": _vaultPass },
+      body: JSON.stringify({ cwallet_savings: cw, tangem_honeygain: tg }),
+    });
+    if (res.ok) renderVaultDashboard(await res.json());
+  }
+
+  async function addInvestmentSite() {
+    const name = document.getElementById("s-name").value.trim();
+    const invested = parseFloat(document.getElementById("s-inv").value) || 0;
+    const daily_pct = parseFloat(document.getElementById("s-pct").value) || 0;
+    if (!name || invested <= 0) return;
+    const res = await fetch("/api/vault/site", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Vault-Pass": _vaultPass },
+      body: JSON.stringify({ name, invested, daily_pct }),
+    });
+    if (res.ok) {
+      document.getElementById("s-name").value = "";
+      document.getElementById("s-inv").value = "";
+      document.getElementById("s-pct").value = "";
+      renderVaultDashboard(await res.json());
+    }
+  }
+
+  async function addSitePayout(id) {
+    const amt = parseFloat(prompt("How much payout ($) did you receive?"));
+    if (!amt || isNaN(amt)) return;
+    const res = await fetch(`/api/vault/site/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json", "X-Vault-Pass": _vaultPass },
+      body: JSON.stringify({ received_add: amt }),
+    });
+    if (res.ok) renderVaultDashboard(await res.json());
+  }
+
+  async function toggleSiteStatus(id, status) {
+    const res = await fetch(`/api/vault/site/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json", "X-Vault-Pass": _vaultPass },
+      body: JSON.stringify({ status }),
+    });
+    if (res.ok) renderVaultDashboard(await res.json());
+  }
+
+  async function deleteSite(id) {
+    if (!confirm("Delete this site tracker?")) return;
+    const res = await fetch(`/api/vault/site/${id}`, {
+      method: "DELETE",
+      headers: { "X-Vault-Pass": _vaultPass },
+    });
+    if (res.ok) renderVaultDashboard(await res.json());
+  }
 </script>
 </body>
 </html>
