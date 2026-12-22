@@ -7,97 +7,146 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-  <style>
+<style>
     :root {
-      --bg: #07090b;
-      --surface: #0e1216;
-      --surface-2: #151b21;
-      --border: #1f2730;
-      --text: #f1f5f9;
-      --muted: #7c8999;
+      --bg: #06080a;
+      --surface: rgba(14, 18, 22, 0.85);
+      --surface-2: rgba(21, 27, 33, 0.92);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text: #f8fafc;
+      --muted: #8492a6;
       --accent: #a3e635;
-      --accent-dim: rgba(163, 230, 53, 0.14);
+      --accent-glow: rgba(163, 230, 53, 0.22);
       --danger: #f87171;
-      --gold: #f59e0b;
+      --gold: #fbbf24;
+      --radius-sm: 9px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 12% 0%, rgba(163, 230, 53, 0.06), transparent 36%),
+        radial-gradient(circle at 88% 100%, rgba(56, 189, 248, 0.05), transparent 38%),
+        var(--bg);
       color: var(--text);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       height: 100vh;
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* TOP BAR */
+    /* PREMIUM TOP BAR */
     .topbar {
-      background: linear-gradient(180deg, #0d1116 0%, #090c10 100%);
+      background: rgba(9, 12, 16, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
-      padding: 10px 12px 8px;
+      padding: 11px 12px 9px;
       flex-shrink: 0;
     }
+
     .top-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 9px;
     }
+
     .brand {
       display: flex;
       align-items: center;
-      gap: 7px;
-      font-weight: 800;
-      font-size: 14px;
-      letter-spacing: -0.3px;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 13.5px;
+      letter-spacing: -0.25px;
+      color: var(--text);
     }
+
     .brand-dot {
-      width: 8px; height: 8px; border-radius: 50%;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
       background: var(--accent);
-      box-shadow: 0 0 10px var(--accent);
+      box-shadow: 0 0 10px var(--accent), 0 0 20px var(--accent-glow);
+      animation: pulseDot 2.2s infinite ease-in-out;
     }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(0.85); }
+    }
+
     .countdown-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: var(--surface-2);
-      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: rgba(251, 191, 36, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.28);
       color: #fde68a;
       font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
       font-size: 11px;
       font-weight: 700;
-      padding: 4px 9px;
+      padding: 4px 10px;
       border-radius: 99px;
     }
-    .countdown-pill .lbl { color: var(--muted); font-family: 'Inter', sans-serif; font-weight: 600; font-size: 10px; }
 
-    /* MARKET SOURCE SWITCHER */
+    .countdown-pill .lbl {
+      color: rgba(253, 230, 138, 0.7);
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 9.5px;
+      letter-spacing: 0.5px;
+    }
+
+    /* SEGMENTED MARKET TABS */
     .feed-row {
       display: flex;
-      gap: 5px;
+      gap: 4px;
       overflow-x: auto;
       scrollbar-width: none;
-      margin-bottom: 7px;
-    }
-    .feed-row::-webkit-scrollbar, .sym-row::-webkit-scrollbar, .tf-row::-webkit-scrollbar { display: none; }
-    .feed-btn {
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border);
+      padding: 3px;
+      border-radius: 11px;
+      margin-bottom: 8px;
+    }
+
+    .feed-row::-webkit-scrollbar,
+    .sym-row::-webkit-scrollbar,
+    .tf-row::-webkit-scrollbar { display: none; }
+
+    .feed-btn {
+      background: transparent;
+      border: 1px solid transparent;
       color: var(--muted);
       font-size: 11px;
       font-weight: 600;
-      padding: 5px 10px;
+      letter-spacing: 0.1px;
+      padding: 5px 11px;
       border-radius: 8px;
       white-space: nowrap;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
     }
+
     .feed-btn.active {
-      background: var(--accent-dim);
-      border-color: var(--accent);
+      background: rgba(163, 230, 53, 0.14);
+      border-color: rgba(163, 230, 53, 0.38);
       color: var(--accent);
+      box-shadow: 0 2px 10px rgba(163, 230, 53, 0.12);
     }
 
     /* SYMBOL & TIMEFRAME CHIPS */
@@ -108,39 +157,46 @@
       scrollbar-width: none;
       align-items: center;
     }
+
     .sym-row { margin-bottom: 6px; }
+
     .chip {
       background: var(--surface);
       border: 1px solid var(--border);
       color: #cbd5e1;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
-      padding: 4px 9px;
-      border-radius: 7px;
+      padding: 4px 10px;
+      border-radius: 8px;
       white-space: nowrap;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
+
     .chip.active {
-      background: #1e293b;
-      border-color: #60a5fa;
+      background: rgba(96, 165, 250, 0.14);
+      border-color: rgba(96, 165, 250, 0.45);
       color: #fff;
     }
+
     .tf-btn {
       background: transparent;
       border: 1px solid transparent;
       color: var(--muted);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
       padding: 3px 8px;
       border-radius: 6px;
       cursor: pointer;
       white-space: nowrap;
+      transition: all 0.15s ease;
     }
+
     .tf-btn.active {
       background: var(--surface-2);
-      border-color: var(--border);
+      border-color: var(--border-strong);
       color: var(--text);
     }
 
@@ -150,14 +206,25 @@
       position: relative;
       overflow: hidden;
     }
+
     .view {
       position: absolute;
       inset: 0;
       display: none;
       flex-direction: column;
       overflow-y: auto;
+      padding-bottom: 84px; /* space for floating dock */
     }
-    .view.active { display: flex; }
+
+    .view.active {
+      display: flex;
+      animation: fadeUp 0.22s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
     #tv-chart-box {
       flex: 1;
@@ -166,45 +233,55 @@
       background: var(--bg);
     }
 
-    /* CARDS (WATCHLIST / MARKETS / ANALYZE) */
+    /* GLASS PANELS */
     .panel {
       padding: 14px;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      padding-bottom: 24px;
     }
+
     .panel-title {
       font-size: 15px;
       font-weight: 700;
-      letter-spacing: -0.2px;
+      letter-spacing: -0.25px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
-    .panel-sub { font-size: 11px; color: var(--muted); font-weight: 500; }
+
+    .panel-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
 
     .add-row {
       display: flex;
-      gap: 6px;
+      gap: 7px;
     }
+
     .add-row input {
       flex: 1;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: rgba(14, 18, 22, 0.9);
+      border: 1px solid var(--border-strong);
       color: var(--text);
       padding: 10px 12px;
-      border-radius: 10px;
+      border-radius: 11px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 12px;
       outline: none;
+      transition: border-color 0.15s ease;
     }
+
+    .add-row input:focus { border-color: rgba(163, 230, 53, 0.5); }
+
     .add-row button {
-      background: var(--accent);
-      color: #07090b;
+      background: linear-gradient(135deg, #a3e635 0%, #84cc16 100%);
+      color: #06080a;
       border: none;
-      border-radius: 10px;
-      padding: 0 14px;
+      border-radius: 11px;
+      padding: 0 15px;
       font-weight: 700;
       font-size: 12px;
       cursor: pointer;
@@ -213,22 +290,26 @@
     .wl-item {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
     }
-    .wl-left { display: flex; flex-direction: column; gap: 2px; }
+
+    .wl-item:active { transform: scale(0.985); }
+    .wl-left { display: flex; flex-direction: column; gap: 3px; }
     .wl-sym { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; }
-    .wl-src { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .wl-src { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
     .wl-del {
-      background: rgba(248, 113, 113, 0.12);
-      border: 1px solid rgba(248, 113, 113, 0.3);
+      background: rgba(248, 113, 113, 0.1);
+      border: 1px solid rgba(248, 113, 113, 0.25);
       color: var(--danger);
       border-radius: 8px;
-      padding: 4px 8px;
+      padding: 5px 9px;
       font-size: 11px;
       font-weight: 600;
       cursor: pointer;
@@ -237,35 +318,112 @@
     .widget-box {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: var(--radius-md);
       overflow: hidden;
       min-height: 360px;
     }
 
-    /* BOTTOM NAV */
+    /* FLOATING GLASS DOCK + SEPARATE VAULT BUTTON */
+    .dock-shell {
+      position: fixed;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      z-index: 500;
+    }
+
     .bottom-nav {
-      height: 60px;
-      background: #0a0d11;
-      border-top: 1px solid var(--border);
+      flex: 1;
+      height: 58px;
+      background: rgba(12, 16, 21, 0.86);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      flex-shrink: 0;
+      padding: 4px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.55);
     }
+
     .nav-btn {
-      background: none;
-      border: none;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 13px;
       color: var(--muted);
       font-size: 10px;
       font-weight: 600;
+      letter-spacing: 0.15px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 3px;
       cursor: pointer;
+      transition: all 0.18s ease;
     }
-    .nav-btn .ico { font-size: 17px; }
-    .nav-btn.active { color: var(--accent); }
+
+    .nav-btn svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .nav-btn.active {
+      background: rgba(163, 230, 53, 0.12);
+      border-color: rgba(163, 230, 53, 0.28);
+      color: var(--accent);
+    }
+
+    /* SEPARATE DEDICATED VAULT BUTTON */
+    .vault-dock-btn {
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+      border-radius: 18px;
+      border: 1px solid rgba(163, 230, 53, 0.42);
+      background: linear-gradient(145deg, rgba(22, 30, 20, 0.96), rgba(10, 14, 12, 0.96));
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      color: var(--accent);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 18px rgba(163, 230, 53, 0.16);
+      transition: all 0.18s ease;
+    }
+
+    .vault-dock-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .vault-dock-btn.active {
+      background: linear-gradient(145deg, #a3e635, #65a30d);
+      color: #06080a;
+      border-color: #bef264;
+      box-shadow: 0 10px 28px rgba(163, 230, 53, 0.35);
+    }
+
+    .vault-dock-btn:active { transform: scale(0.94); }
   </style>
 </head>
 <body>
@@ -423,14 +581,32 @@
     </section>
   </main>
 
-  <!-- BOTTOM NAVIGATION -->
-  <nav class="bottom-nav">
-    <button class="nav-btn active" onclick="openView('chart', this)"><span class="ico">📈</span>Chart</button>
-    <button class="nav-btn" onclick="openView('watchlist', this)"><span class="ico">⭐</span>Watchlist</button>
-    <button class="nav-btn" onclick="openView('markets', this)"><span class="ico">🌐</span>Markets</button>
-    <button class="nav-btn" onclick="openView('analyze', this)"><span class="ico">🧭</span>Analyze</button>
-    <button class="nav-btn" onclick="openView('vault', this)"><span class="ico">🔐</span>Vault</button>
-  </nav>
+  <!-- FLOATING GLASS DOCK + SEPARATE VAULT BUTTON -->
+  <div class="dock-shell">
+    <nav class="bottom-nav">
+      <button class="nav-btn active" onclick="openView('chart', this)">
+        <svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+        Chart
+      </button>
+      <button class="nav-btn" onclick="openView('watchlist', this)">
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        Watchlist
+      </button>
+      <button class="nav-btn" onclick="openView('markets', this)">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18z"/></svg>
+        Markets
+      </button>
+      <button class="nav-btn" onclick="openView('analyze', this)">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+        Analyze
+      </button>
+    </nav>
+
+    <button class="vault-dock-btn" onclick="openView('vault', this)" title="Open Private Vault">
+      <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      Vault
+    </button>
+  </div>
 
 <script>
   const tg = window.Telegram?.WebApp;
@@ -750,7 +926,7 @@
   function openView(name, btn) {
     document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
     document.getElementById("view-" + name).classList.add("active");
-    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".nav-btn, .vault-dock-btn").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
 
     document.getElementById("chart-topbar").style.display = name === "chart" ? "block" : "none";
