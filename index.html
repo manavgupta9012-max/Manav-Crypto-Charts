@@ -2,40 +2,32 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=yes" />
   <title>Manav Market Terminal</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-<style>
+  <style>
     :root {
-      --bg: #06080a;
-      --surface: rgba(14, 18, 22, 0.85);
-      --surface-2: rgba(21, 27, 33, 0.92);
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.14);
+      --bg: #050709;
+      --glass: rgba(14, 19, 25, 0.72);
+      --glass-strong: rgba(16, 22, 29, 0.88);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
       --text: #f8fafc;
-      --muted: #8492a6;
+      --muted: #8b9bb0;
       --accent: #a3e635;
-      --accent-glow: rgba(163, 230, 53, 0.22);
+      --accent-soft: rgba(163, 230, 53, 0.14);
       --danger: #f87171;
-      --gold: #fbbf24;
-      --radius-sm: 9px;
-      --radius-md: 14px;
-      --radius-lg: 18px;
+      --blue: #38bdf8;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
       background:
-        radial-gradient(circle at 12% 0%, rgba(163, 230, 53, 0.06), transparent 36%),
-        radial-gradient(circle at 88% 100%, rgba(56, 189, 248, 0.05), transparent 38%),
+        radial-gradient(circle at 10% 0%, rgba(163, 230, 53, 0.09), transparent 38%),
+        radial-gradient(circle at 90% 100%, rgba(56, 189, 248, 0.08), transparent 40%),
         var(--bg);
       color: var(--text);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -46,570 +38,232 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* PREMIUM TOP BAR */
+    /* GLASS TOP BAR */
     .topbar {
-      background: rgba(9, 12, 16, 0.88);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background: rgba(8, 12, 16, 0.76);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
       border-bottom: 1px solid var(--border);
-      padding: 11px 12px 9px;
+      padding: 10px 12px 9px;
       flex-shrink: 0;
+      z-index: 40;
     }
-
-    .top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 9px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 700;
-      font-size: 13.5px;
-      letter-spacing: -0.25px;
-      color: var(--text);
-    }
-
+    .top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .brand { display: flex; align-items: center; gap: 7px; font-weight: 800; font-size: 13px; letter-spacing: -0.2px; }
     .brand-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
+      width: 7px; height: 7px; border-radius: 50%;
       background: var(--accent);
-      box-shadow: 0 0 10px var(--accent), 0 0 20px var(--accent-glow);
-      animation: pulseDot 2.2s infinite ease-in-out;
+      box-shadow: 0 0 10px var(--accent), 0 0 18px rgba(163, 230, 53, 0.35);
+      animation: pulse 2.2s infinite ease-in-out;
     }
-
-    @keyframes pulseDot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.55; transform: scale(0.85); }
-    }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:.55;transform:scale(.82);} }
 
     .countdown-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(251, 191, 36, 0.08);
-      border: 1px solid rgba(251, 191, 36, 0.28);
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(251, 191, 36, 0.09);
+      border: 1px solid rgba(251, 191, 36, 0.3);
       color: #fde68a;
       font-family: 'JetBrains Mono', monospace;
-      font-variant-numeric: tabular-nums;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 99px;
+      font-size: 10.5px; font-weight: 700;
+      padding: 4px 9px; border-radius: 99px;
     }
 
-    .countdown-pill .lbl {
-      color: rgba(253, 230, 138, 0.7);
+    .glass-select {
+      appearance: none; -webkit-appearance: none;
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
       font-family: 'Inter', sans-serif;
-      font-weight: 700;
-      font-size: 9.5px;
-      letter-spacing: 0.5px;
+      font-size: 11px; font-weight: 700;
+      padding: 6px 24px 6px 10px;
+      border-radius: 10px; cursor: pointer; outline: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24' fill='none' stroke='%23a3e635' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 7px center;
     }
+    .glass-select option { background: #0e1216; color: #f8fafc; }
 
-    /* SEGMENTED MARKET TABS */
-    .feed-row {
-      display: flex;
-      gap: 4px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      padding: 3px;
-      border-radius: 11px;
-      margin-bottom: 8px;
-    }
-
-    .feed-row::-webkit-scrollbar,
-    .sym-row::-webkit-scrollbar,
-    .tf-row::-webkit-scrollbar { display: none; }
-
-    .feed-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.1px;
-      padding: 5px 11px;
-      border-radius: 8px;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .feed-btn.active {
-      background: rgba(163, 230, 53, 0.14);
-      border-color: rgba(163, 230, 53, 0.38);
-      color: var(--accent);
-      box-shadow: 0 2px 10px rgba(163, 230, 53, 0.12);
-    }
-
-    /* SYMBOL & TIMEFRAME CHIPS */
-    .sym-row, .tf-row {
-      display: flex;
-      gap: 5px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      align-items: center;
-    }
-
-    .sym-row { margin-bottom: 6px; }
+    .sym-row, .tf-row { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; align-items: center; }
+    .sym-row::-webkit-scrollbar, .tf-row::-webkit-scrollbar { display: none; }
 
     .chip {
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.045);
       border: 1px solid var(--border);
       color: #cbd5e1;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 8px;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: all 0.15s ease;
+      font-size: 10.5px; font-weight: 600;
+      padding: 4px 10px; border-radius: 8px;
+      white-space: nowrap; cursor: pointer;
     }
-
-    .chip.active {
-      background: rgba(96, 165, 250, 0.14);
-      border-color: rgba(96, 165, 250, 0.45);
-      color: #fff;
-    }
+    .chip.active { background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.45); color: #fff; }
 
     .tf-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--muted);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 6px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.15s ease;
+      background: transparent; border: 1px solid transparent;
+      color: var(--muted); font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px; font-weight: 600;
+      padding: 3px 8px; border-radius: 6px; cursor: pointer; white-space: nowrap;
     }
+    .tf-btn.active { background: rgba(255, 255, 255, 0.08); border-color: var(--border-strong); color: #fff; }
 
-    .tf-btn.active {
-      background: var(--surface-2);
-      border-color: var(--border-strong);
-      color: var(--text);
-    }
-
-    /* MAIN CONTENT */
-    .content {
-      flex: 1;
-      position: relative;
-      overflow: hidden;
-    }
-
+    /* MAIN VIEWS */
+    .content { flex: 1; position: relative; overflow: hidden; }
     .view {
-      position: absolute;
-      inset: 0;
-      display: none;
-      flex-direction: column;
+      position: absolute; inset: 0;
+      display: none; flex-direction: column;
       overflow-y: auto;
-      padding-bottom: 84px; /* space for floating dock */
+      padding-bottom: 90px;
+    }
+    .view.active { display: flex; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    #tv-chart-box { flex: 1; width: 100%; min-height: 360px; background: var(--bg); }
+
+    .panel { padding: 13px; display: flex; flex-direction: column; gap: 11px; }
+    .panel-title { font-size: 15px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; }
+    .panel-sub { font-size: 11px; color: var(--muted); font-weight: 500; }
+
+    .glass-card {
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
 
-    .view.active {
-      display: flex;
-      animation: fadeUp 0.22s ease;
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    #tv-chart-box {
-      flex: 1;
-      width: 100%;
-      min-height: 360px;
-      background: var(--bg);
-    }
-
-    /* GLASS PANELS */
-    .panel {
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .panel-title {
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: -0.25px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .panel-sub {
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    .add-row {
-      display: flex;
-      gap: 7px;
-    }
-
-    .add-row input {
-      flex: 1;
-      background: rgba(14, 18, 22, 0.9);
+    .add-row { display: flex; gap: 7px; }
+    .add-row input, .g-input {
+      min-width: 0; width: 100%;
+      background: rgba(6, 9, 12, 0.85);
       border: 1px solid var(--border-strong);
       color: var(--text);
-      padding: 10px 12px;
-      border-radius: 11px;
+      padding: 9px 10px;
+      border-radius: 10px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      outline: none;
-      transition: border-color 0.15s ease;
+      font-size: 11.5px; outline: none;
     }
-
-    .add-row input:focus { border-color: rgba(163, 230, 53, 0.5); }
-
     .add-row button {
-      background: linear-gradient(135deg, #a3e635 0%, #84cc16 100%);
-      color: #06080a;
-      border: none;
-      border-radius: 11px;
-      padding: 0 15px;
-      font-weight: 700;
-      font-size: 12px;
-      cursor: pointer;
+      background: linear-gradient(135deg, #a3e635, #65a30d);
+      color: #06080a; border: none; border-radius: 10px;
+      padding: 0 14px; font-weight: 800; font-size: 12px; cursor: pointer; white-space: nowrap;
     }
 
     .wl-item {
-      background: var(--surface);
+      background: var(--glass);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      transition: border-color 0.15s ease, transform 0.15s ease;
+      border-radius: 14px; padding: 12px 14px;
+      display: flex; align-items: center; justify-content: space-between; cursor: pointer;
     }
-
-    .wl-item:active { transform: scale(0.985); }
-    .wl-left { display: flex; flex-direction: column; gap: 3px; }
-    .wl-sym { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; }
-    .wl-src { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
-
     .wl-del {
-      background: rgba(248, 113, 113, 0.1);
-      border: 1px solid rgba(248, 113, 113, 0.25);
-      color: var(--danger);
-      border-radius: 8px;
-      padding: 5px 9px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
+      background: rgba(248, 113, 113, 0.12);
+      border: 1px solid rgba(248, 113, 113, 0.3);
+      color: var(--danger); border-radius: 8px;
+      padding: 5px 9px; font-size: 11px; font-weight: 700; cursor: pointer;
     }
 
     .widget-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      min-height: 360px;
+      background: var(--glass); border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden; min-height: 360px;
     }
 
-    /* FLOATING GLASS DOCK + SEPARATE VAULT BUTTON */
+    /* FLOATING GLASS DOCK (MAIN vs EXCLUSIVE VAULT DOCK) */
     .dock-shell {
-      position: fixed;
-      bottom: 12px;
-      left: 12px;
-      right: 12px;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      z-index: 500;
+      position: fixed; bottom: 12px; left: 12px; right: 12px;
+      display: flex; align-items: center; gap: 9px; z-index: 500;
     }
-
     .bottom-nav {
-      flex: 1;
-      height: 58px;
-      background: rgba(12, 16, 21, 0.86);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
+      flex: 1; height: 58px;
+      background: rgba(12, 16, 22, 0.82);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
       border: 1px solid var(--border-strong);
       border-radius: 18px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      display: grid; grid-template-columns: repeat(4, 1fr);
       padding: 4px;
-      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
     }
-
+    .vault-nav {
+      flex: 1; height: 58px;
+      background: rgba(12, 18, 20, 0.88);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(163, 230, 53, 0.32);
+      border-radius: 18px;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      padding: 4px; gap: 4px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+    }
     .nav-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      border-radius: 13px;
-      color: var(--muted);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.15px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      cursor: pointer;
-      transition: all 0.18s ease;
+      background: transparent; border: 1px solid transparent; border-radius: 13px;
+      color: var(--muted); font-size: 10px; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      cursor: pointer; transition: all 0.16s ease;
     }
+    .nav-btn svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .nav-btn.active { background: var(--accent-soft); border-color: rgba(163, 230, 53, 0.32); color: var(--accent); }
+    .nav-btn.quit { color: #fca5a5; background: rgba(248, 113, 113, 0.1); border-color: rgba(248, 113, 113, 0.25); }
 
-    .nav-btn svg {
-      width: 17px;
-      height: 17px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.9;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .nav-btn.active {
-      background: rgba(163, 230, 53, 0.12);
-      border-color: rgba(163, 230, 53, 0.28);
-      color: var(--accent);
-    }
-
-    /* SEPARATE DEDICATED VAULT BUTTON */
     .vault-dock-btn {
-      width: 58px;
-      height: 58px;
-      flex-shrink: 0;
-      border-radius: 18px;
-      border: 1px solid rgba(163, 230, 53, 0.42);
-      background: linear-gradient(145deg, rgba(22, 30, 20, 0.96), rgba(10, 14, 12, 0.96));
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
+      width: 58px; height: 58px; flex-shrink: 0; border-radius: 18px;
+      border: 1px solid rgba(163, 230, 53, 0.45);
+      background: linear-gradient(145deg, rgba(22, 32, 20, 0.94), rgba(10, 14, 12, 0.96));
+      color: var(--accent); font-size: 9.5px; font-weight: 800;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      cursor: pointer; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+    }
+    .vault-dock-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+    /* PLANNER STYLES */
+    .planner-zoom-wrap {
+      overflow-x: auto; overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 14px;
+    }
+    .planner-sheet {
+      transform-origin: top left;
+      transition: transform 0.15s ease;
+    }
+    .p-table { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 8px; }
+    .p-table th {
+      text-align: left; color: var(--accent); font-weight: 700; font-size: 10px;
+      text-transform: uppercase; padding: 7px 6px; border-bottom: 1px solid var(--border-strong);
+      background: rgba(163, 230, 53, 0.06);
+    }
+    .p-table td {
+      padding: 8px 6px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.35;
+    }
+    .tick-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      min-width: 54px; padding: 5px 8px; border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.05);
+      color: #cbd5e1; font-size: 10.5px; font-weight: 700; cursor: pointer;
+    }
+    .tick-btn.done {
+      background: rgba(163, 230, 53, 0.22);
+      border-color: var(--accent);
       color: var(--accent);
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 0.2px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      cursor: pointer;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 18px rgba(163, 230, 53, 0.16);
-      transition: all 0.18s ease;
     }
-
-    .vault-dock-btn svg {
-      width: 18px;
-      height: 18px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
+    .day-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd; font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px; font-weight: 700;
+      padding: 4px 10px; border-radius: 99px;
     }
-
-    .vault-dock-btn.active {
-      background: linear-gradient(145deg, #a3e635, #65a30d);
-      color: #06080a;
-      border-color: #bef264;
-      box-shadow: 0 10px 28px rgba(163, 230, 53, 0.35);
+    .p-tab-btn {
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+      color: var(--muted); font-size: 11px; font-weight: 700;
+      padding: 6px 10px; border-radius: 9px; white-space: nowrap; cursor: pointer;
     }
-
-    .vault-dock-btn:active { transform: scale(0.94); }
-
-/* GLASSMORPHIC TOPBAR DROPDOWN */
-    .glass-select {
-      appearance: none;
-      -webkit-appearance: none;
-      background: rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: var(--text);
-      font-family: 'Inter', sans-serif;
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 6px 26px 6px 11px;
-      border-radius: 10px;
-      cursor: pointer;
-      outline: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a3e635' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 8px center;
-    }
-    .glass-select option {
-      background: #0e1216;
-      color: #f8fafc;
-    }
-
-    /* MARKET BATTLE ARENA (GLASS UI) */
-    .mb-card {
-      background: rgba(14, 18, 22, 0.68);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 18px;
-      padding: 12px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-    }
-    .mb-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .mb-bal-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 99px;
-      padding: 5px 12px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-      font-weight: 700;
-    }
-    .mb-stats {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-    .mb-timer-ring {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: rgba(163, 230, 53, 0.08);
-      border: 2px solid var(--accent);
-      box-shadow: 0 0 16px rgba(163, 230, 53, 0.25);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-family: 'JetBrains Mono', monospace;
-      line-height: 1;
-    }
-    .mb-timer-ring.live {
-      border-color: #38bdf8;
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.3);
-      background: rgba(56, 189, 248, 0.1);
-    }
-    .mb-dots {
-      display: flex;
-      gap: 4px;
-      align-items: center;
-      margin-top: 3px;
-    }
-    .mb-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #334155;
-    }
-    .mb-dot.up { background: #22c55e; box-shadow: 0 0 6px #22c55e; }
-    .mb-dot.down { background: #ef4444; box-shadow: 0 0 6px #ef4444; }
-    .mb-canvas-wrap {
-      position: relative;
-      height: 280px;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      background: rgba(7, 10, 14, 0.85);
-      margin-bottom: 10px;
-    }
-    #mb-canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-    .mb-live-badge {
-      position: absolute;
-      right: 8px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: linear-gradient(135deg, #bef264, #84cc16);
-      color: #06080a;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 5px 8px;
-      border-radius: 8px;
-      box-shadow: 0 4px 14px rgba(163, 230, 53, 0.4);
-      pointer-events: none;
-    }
-    .mb-result-overlay {
-      position: absolute;
-      inset: 0;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      background: rgba(6, 8, 10, 0.45);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      z-index: 10;
-    }
-    .mb-result-card {
-      width: 78%;
-      background: rgba(16, 22, 28, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 18px;
-      padding: 18px 14px;
-      text-align: center;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
-    }
-    .mb-bet-row {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto auto;
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-    .mb-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-    .mb-btn {
-      border: none;
-      border-radius: 13px;
-      padding: 11px 8px;
-      font-weight: 800;
-      font-size: 13px;
-      color: #06080a;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      transition: transform 0.12s ease, opacity 0.15s ease;
-    }
-    .mb-btn:active { transform: scale(0.96); }
-    .mb-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .mb-btn.up {
-      background: linear-gradient(135deg, #4ade80, #16a34a);
-      box-shadow: 0 6px 18px rgba(34, 197, 94, 0.3);
-    }
-    .mb-btn.down {
-      background: linear-gradient(135deg, #fb7185, #dc2626);
-      color: #fff;
-      box-shadow: 0 6px 18px rgba(239, 68, 68, 0.3);
-    }
-    .mb-btn small { font-size: 10px; font-weight: 600; opacity: 0.9; font-family: 'JetBrains Mono', monospace; }
-  
+    .p-tab-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
   </style>
 </head>
 <body>
 
-  <!-- TOP HEADER -->
+  <!-- TOP HEADER (CHART ONLY) -->
   <header class="topbar" id="chart-topbar">
     <div class="top-row">
       <div class="brand">
@@ -617,15 +271,11 @@
         <span id="header-title">BTCUSDT.P · BINANCE</span>
       </div>
       <div style="display:flex;align-items:center;gap:6px;">
-        <div class="countdown-pill" title="Time remaining until current candle closes">
-          <span class="lbl">BAR</span>
-          <span id="bar-countdown">00:00</span>
-        </div>
-        <button class="feed-btn" onclick="openSearchModal()" style="padding:4px 9px;font-size:13px;" title="Search symbol">🔎</button>
+        <div class="countdown-pill"><span>BAR</span><span id="bar-countdown">00:00</span></div>
+        <button class="glass-select" onclick="openSearchModal()" style="padding:4px 9px;background-image:none;">🔎</button>
       </div>
     </div>
-
-   <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+    <div style="display:flex;align-items:center;gap:7px;margin-bottom:7px;">
       <select class="glass-select" id="feed-select" onchange="switchFeedFromDropdown(this.value)">
         <option value="crypto">Crypto</option>
         <option value="stocks">Stocks</option>
@@ -634,9 +284,8 @@
         <option value="metals">Metals</option>
         <option value="commodities">Commodities</option>
       </select>
-      <div class="sym-row" id="sym-row" style="flex:1;margin-bottom:0;"></div>
+      <div class="sym-row" id="sym-row" style="flex:1;"></div>
     </div>
-
     <div class="tf-row" id="tf-row">
       <button class="tf-btn" data-tf="1">1m</button>
       <button class="tf-btn" data-tf="5">5m</button>
@@ -649,22 +298,19 @@
     </div>
   </header>
 
-  <!-- TV-Style Search Modal -->
-  <div id="search-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.72);z-index:999;align-items:flex-start;justify-content:center;padding:70px 16px 0;" onclick="if(event.target===this) closeSearchModal()">
-    <div style="width:100%;max-width:420px;background:#0e1216;border:1px solid #1f2730;border-radius:14px;padding:14px;box-shadow:0 20px 50px rgba(0,0,0,0.6);">
-      <div style="display:flex;gap:8px;align-items:center;">
-        <input id="tv-search-input" type="text" placeholder="Search symbol (e.g. BTCUSDT, XAUUSD, AAPL, EURUSD)..."
-          style="flex:1;background:#07090b;border:1px solid #1f2730;color:#f1f5f9;padding:10px 12px;border-radius:10px;font-family:'JetBrains Mono',monospace;font-size:12px;outline:none;"
-          onkeydown="if(event.key==='Enter') submitSearchSymbol()" />
-        <button onclick="submitSearchSymbol()" style="background:#a3e635;color:#07090b;border:none;border-radius:10px;padding:10px 14px;font-weight:700;font-size:12px;cursor:pointer;">Go</button>
+  <!-- SEARCH MODAL -->
+  <div id="search-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.72);backdrop-filter:blur(6px);z-index:999;align-items:flex-start;justify-content:center;padding:70px 16px 0;" onclick="if(event.target===this) closeSearchModal()">
+    <div class="glass-card" style="width:100%;max-width:420px;">
+      <div class="add-row">
+        <input id="tv-search-input" placeholder="e.g. BINANCE:SOLUSDT.P, OANDA:XAUUSD" onkeydown="if(event.key==='Enter') submitSearchSymbol()" />
+        <button onclick="submitSearchSymbol()">Go</button>
       </div>
-      <div style="margin-top:10px;font-size:11px;color:#7c8999;">Tip: Prefix with exchange if needed — e.g. <code>BINANCE:SOLUSDT.P</code>, <code>OANDA:XAUUSD</code>, <code>NASDAQ:NVDA</code></div>
     </div>
   </div>
 
   <!-- MAIN VIEWS -->
-  <main class="content">
-    <!-- TAB 1: ADVANCED CHART WITH DRAWING TOOLS -->
+  <main class="content" id="swipe-area">
+    <!-- TAB 1: CHART -->
     <section id="view-chart" class="view active">
       <div id="tv-chart-box"></div>
     </section>
@@ -672,200 +318,155 @@
     <!-- TAB 2: WATCHLIST -->
     <section id="view-watchlist" class="view">
       <div class="panel">
-        <div class="panel-title">
-          <span>Custom Watchlist</span>
-          <span class="panel-sub">Tap any pair to load chart</span>
-        </div>
+        <div class="panel-title"><span>Custom Watchlist</span><span class="panel-sub">Swipe or tap</span></div>
         <div class="add-row">
-          <input id="wl-input" placeholder="e.g. BINANCE:SOLUSDT.P or OANDA:XAUUSD" />
+          <input id="wl-input" placeholder="e.g. BINANCE:SOLUSDT.P" />
           <button onclick="addWatchlistItem()">+ Add</button>
         </div>
         <div id="wl-list" style="display:flex;flex-direction:column;gap:8px;"></div>
       </div>
     </section>
 
-    <!-- TAB 3: MARKETS (CAPS, VOLUME, HEATMAP) -->
+    <!-- TAB 3: MARKETS -->
     <section id="view-markets" class="view">
       <div class="panel">
-        <div class="panel-title">
-          <span>Global Crypto Market Caps</span>
-          <span class="panel-sub">Live Screener & Heatmap</span>
-        </div>
-        <div class="widget-box" id="tv-screener-box" style="height:410px;"></div>
-        <div class="widget-box" id="tv-heatmap-box" style="height:360px;"></div>
+        <div class="panel-title"><span>Global Crypto Markets</span><span class="panel-sub">Live Screener & Heatmap</span></div>
+        <div class="widget-box" id="tv-screener-box" style="height:400px;"></div>
+        <div class="widget-box" id="tv-heatmap-box" style="height:350px;"></div>
       </div>
     </section>
 
-    <!-- TAB 4: TECHNICAL ANALYSIS -->
+    <!-- TAB 4: ANALYZE -->
     <section id="view-analyze" class="view">
       <div class="panel">
-        <div class="panel-title">
-          <span>Technical Overview</span>
-          <span class="panel-sub" id="ta-pair-label">BINANCE:BTCUSDT.P</span>
-        </div>
+        <div class="panel-title"><span>Technical Overview</span><span class="panel-sub" id="ta-pair-label">BINANCE:BTCUSDT.P</span></div>
         <div class="widget-box" id="tv-ta-box" style="height:430px;"></div>
       </div>
     </section>
-   
-    <!-- TAB: LIVE MARKET BATTLE (BINANCE WEBSOCKET BTC / ETH / SOL) -->
-    <section id="view-battle" class="view">
-      <div class="panel">
-        <div class="mb-card">
-          <div class="mb-top">
-            <select class="glass-select" id="mb-coin-select" onchange="changeBattleCoin(this.value)">
-              <option value="btcusdt">BTC / USDT</option>
-              <option value="ethusdt">ETH / USDT</option>
-              <option value="solusdt">SOL / USDT</option>
-            </select>
-            <div class="mb-bal-pill">
-              <span style="color:#a3e635;">●</span>
-              <span id="mb-bal-txt">100.00</span>
-              <span style="color:var(--muted);font-size:10px;">DEMO</span>
-            </div>
-          </div>
 
-          <div class="mb-stats">
-            <div>
-              <div style="font-size:10px;color:var(--muted);font-weight:600;">LIVE PRICE</div>
-              <div id="mb-live-price" style="font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:800;">--</div>
-              <div style="display:flex;align-items:center;gap:6px;margin-top:2px;">
-                <span style="font-size:10px;color:var(--muted);">Last 7</span>
-                <div class="mb-dots" id="mb-last7"></div>
-              </div>
-            </div>
-
-            <div class="mb-timer-ring" id="mb-timer-ring">
-              <span id="mb-timer-num" style="font-size:16px;font-weight:800;">15</span>
-              <span id="mb-timer-lbl" style="font-size:7.5px;color:var(--muted);font-weight:700;">SEC</span>
-            </div>
-
-            <div style="text-align:right;">
-              <div style="font-size:10px;color:var(--muted);font-weight:600;">PHASE</div>
-              <div id="mb-phase-txt" style="font-size:12px;font-weight:800;color:var(--accent);">BETTING</div>
-              <div id="mb-strike-txt" style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#fde68a;margin-top:2px;">Strike: --</div>
-            </div>
-          </div>
-
-          <div class="mb-canvas-wrap">
-            <canvas id="mb-canvas"></canvas>
-            <div class="mb-live-badge" id="mb-live-badge">--</div>
-
-            <div class="mb-result-overlay" id="mb-result-overlay">
-              <div class="mb-result-card">
-                <div style="font-size:11px;color:var(--muted);font-weight:600;">Round Result</div>
-                <div id="mb-res-winner" style="font-size:28px;font-weight:800;margin:4px 0;">UP</div>
-                <div style="font-size:11px;color:#cbd5e1;font-weight:700;margin-bottom:8px;">WIN</div>
-                <div style="font-size:11px;color:var(--muted);">Settlement Price</div>
-                <div id="mb-res-price" style="font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:800;color:#fff;margin-bottom:8px;">--</div>
-                <div id="mb-res-pnl" style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;margin-bottom:6px;"></div>
-                <div style="font-size:10.5px;color:var(--muted);">⏱ Next Round Starting Soon...</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="mb-bet-row">
-            <input id="mb-bet-input" type="number" step="0.5" min="1" value="5"
-              style="min-width:0;width:100%;background:#07090b;border:1px solid var(--border-strong);color:#fff;padding:9px 11px;border-radius:11px;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;outline:none;" />
-            <button onclick="scaleBattleBet(0.5)" class="glass-select" style="padding:0 12px;background-image:none;">1/2</button>
-            <button onclick="scaleBattleBet(2)" class="glass-select" style="padding:0 12px;background-image:none;">2x</button>
-          </div>
-
-          <div class="mb-actions">
-            <button class="mb-btn up" id="mb-btn-up" onclick="placeBattleBet('up')">
-              <span>↑ Up</span>
-              <small id="mb-up-payout">Est. $9.50</small>
-            </button>
-            <button class="mb-btn down" id="mb-btn-down" onclick="placeBattleBet('down')">
-              <span>↓ Down</span>
-              <small id="mb-down-payout">Est. $9.50</small>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-    
-    <!-- TAB 5: PRIVATE INVESTMENT & CAPITAL VAULT (24H PASSWORD ONLY) -->
+    <!-- TAB 5: EXCLUSIVE PRIVATE VAULT (CAPITAL + NEET PLANNER) -->
     <section id="view-vault" class="view">
+      <!-- LOCK SCREEN -->
       <div class="panel" id="vault-lock-card">
-        <div style="background:linear-gradient(145deg,#111820,#0a0e13);border:1px solid #263240;border-radius:18px;padding:24px 18px;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,0.45);">
-          <div style="font-size:34px;margin-bottom:8px;">🔐</div>
-          <div style="font-size:17px;font-weight:800;letter-spacing:-0.3px;">Private Capital Vault</div>
-          <p style="font-size:12px;color:#7c8999;margin:6px 0 16px;">Enter your 24-hour password generated via <code>.password</code> in Saved Messages.</p>
-          <input id="vault-pass-input" type="password" placeholder="••••••••"
-            style="width:100%;background:#07090b;border:1px solid #263240;color:#fff;padding:12px;border-radius:12px;font-family:'JetBrains Mono',monospace;font-size:18px;text-align:center;letter-spacing:5px;text-transform:uppercase;outline:none;margin-bottom:12px;"
+        <div class="glass-card" style="padding:26px 18px;text-align:center;">
+          <div style="font-size:36px;margin-bottom:8px;">🔐</div>
+          <div style="font-size:17px;font-weight:800;">Private Capital Vault</div>
+          <p style="font-size:12px;color:var(--muted);margin:6px 0 16px;">Enter your 24-hour password from <code>.password</code> in Saved Messages.</p>
+          <input id="vault-pass-input" type="password" placeholder="••••••••" class="g-input"
+            style="font-size:18px;text-align:center;letter-spacing:5px;text-transform:uppercase;margin-bottom:12px;padding:12px;"
             onkeydown="if(event.key==='Enter') unlockPrivateVault()" />
-          <button onclick="unlockPrivateVault()"
-            style="width:100%;background:linear-gradient(90deg,#a3e635,#65a30d);color:#07090b;border:none;border-radius:12px;padding:12px;font-weight:800;font-size:13px;cursor:pointer;">
+          <button onclick="unlockPrivateVault()" style="width:100%;background:linear-gradient(90deg,#a3e635,#65a30d);color:#06080a;border:none;border-radius:12px;padding:12px;font-weight:800;font-size:13px;cursor:pointer;">
             Unlock Private Vault
           </button>
-          <div id="vault-err" style="color:#f87171;font-size:12px;margin-top:10px;"></div>
+          <div id="vault-err" style="color:var(--danger);font-size:12px;margin-top:10px;"></div>
         </div>
       </div>
 
-      <div class="panel" id="vault-dashboard" style="display:none;">
-        <!-- Total Capital Card -->
-        <div style="background:linear-gradient(135deg,#0f1720 0%,#131f16 100%);border:1px solid rgba(163,230,53,0.35);border-radius:16px;padding:16px;">
-          <div style="font-size:11px;color:#94a3b8;font-weight:600;text-transform:uppercase;letter-spacing:0.6px;">Total Capital Tracked</div>
-          <div id="v-total-cap" style="font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:800;color:#a3e635;margin:4px 0 10px;">$0.00</div>
+      <!-- VAULT SUB-VIEW A: CAPITAL & INVESTMENTS -->
+      <div class="panel" id="vault-sub-capital" style="display:none;">
+        <div class="glass-card" style="border-color:rgba(163,230,53,0.35);background:linear-gradient(135deg,rgba(15,23,32,0.85),rgba(19,31,22,0.85));">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div style="font-size:10.5px;color:#94a3b8;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;">Total Capital Tracked</div>
+            <button onclick="exportVaultBackup()" style="background:rgba(255,255,255,0.08);border:1px solid var(--border);color:#cbd5e1;font-size:10px;font-weight:700;padding:3px 8px;border-radius:7px;cursor:pointer;">💾 Backup</button>
+          </div>
+          <div id="v-total-cap" style="font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:800;color:var(--accent);margin:4px 0 10px;">$0.00</div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;">
-            <div style="background:rgba(0,0,0,0.28);padding:9px;border-radius:10px;">
-              <div style="color:#7c8999;">Cwallet Savings</div>
+            <div style="background:rgba(0,0,0,0.32);padding:9px;border-radius:10px;">
+              <div style="color:var(--muted);">Cwallet Savings</div>
               <div id="v-cw-val" style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;color:#fff;margin-top:2px;">$0.00</div>
             </div>
-            <div style="background:rgba(0,0,0,0.28);padding:9px;border-radius:10px;">
-              <div style="color:#7c8999;">Tangem (Honeygain)</div>
+            <div style="background:rgba(0,0,0,0.32);padding:9px;border-radius:10px;">
+              <div style="color:var(--muted);">Tangem (Honeygain)</div>
               <div id="v-tg-val" style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;color:#fff;margin-top:2px;">$0.00</div>
             </div>
           </div>
-         <!-- FIXED SAVE ROW (no right-side overflow) -->
-          <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px;margin-top:10px;width:100%;">
-            <input id="v-cw-in" type="number" step="0.01" placeholder="Cwallet $" style="min-width:0;width:100%;background:#07090b;border:1px solid #1f2730;color:#fff;padding:8px 9px;border-radius:8px;font-size:11px;font-family:'JetBrains Mono',monospace;" />
-            <input id="v-tg-in" type="number" step="0.01" placeholder="Tangem $" style="min-width:0;width:100%;background:#07090b;border:1px solid #1f2730;color:#fff;padding:8px 9px;border-radius:8px;font-size:11px;font-family:'JetBrains Mono',monospace;" />
-            <button onclick="saveVaultBalances()" style="background:#a3e635;color:#07090b;border:none;border-radius:8px;padding:0 12px;font-weight:700;font-size:11px;cursor:pointer;white-space:nowrap;">Save</button>
+          <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px;margin-top:10px;">
+            <input id="v-cw-in" type="number" step="0.01" placeholder="Cwallet $" class="g-input" />
+            <input id="v-tg-in" type="number" step="0.01" placeholder="Tangem $" class="g-input" />
+            <button onclick="saveVaultBalances()" style="background:var(--accent);color:#06080a;border:none;border-radius:10px;padding:0 13px;font-weight:800;font-size:11px;cursor:pointer;">Save</button>
           </div>
-         </div>
-       <!-- FIXED ADD INVESTMENT SITE ROW (Daily % never cuts off) -->
-        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px;">
-          <div style="font-size:12px;font-weight:700;margin-bottom:8px;">+ Add Investment Site</div>
-          <div style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,0.8fr);gap:6px;margin-bottom:8px;width:100%;">
-            <input id="s-name" placeholder="Site name" style="min-width:0;width:100%;background:#07090b;border:1px solid #1f2730;color:#fff;padding:8px;border-radius:8px;font-size:11px;" />
-            <input id="s-inv" type="number" step="0.01" placeholder="Invested $" style="min-width:0;width:100%;background:#07090b;border:1px solid #1f2730;color:#fff;padding:8px;border-radius:8px;font-size:11px;" />
-            <input id="s-pct" type="number" step="0.1" placeholder="Daily %" style="min-width:0;width:100%;background:#07090b;border:1px solid #1f2730;color:#fff;padding:8px;border-radius:8px;font-size:11px;" />
-          </div>
-          <button onclick="addInvestmentSite()" style="width:100%;background:#1e293b;color:#a3e635;border:1px solid #334155;border-radius:8px;padding:8px;font-weight:700;font-size:12px;cursor:pointer;">Add Site Tracker</button>
         </div>
 
-        <!-- Sites List -->
+        <div class="glass-card">
+          <div style="font-size:12px;font-weight:800;margin-bottom:8px;">+ Add Investment Site</div>
+          <div style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,0.8fr);gap:6px;margin-bottom:8px;">
+            <input id="s-name" placeholder="Site name" class="g-input" />
+            <input id="s-inv" type="number" step="0.01" placeholder="Invested $" class="g-input" />
+            <input id="s-pct" type="number" step="0.1" placeholder="Daily %" class="g-input" />
+          </div>
+          <button onclick="addInvestmentSite()" style="width:100%;background:rgba(255,255,255,0.08);color:var(--accent);border:1px solid var(--border-strong);border-radius:10px;padding:9px;font-weight:800;font-size:12px;cursor:pointer;">Add Site Tracker</button>
+        </div>
+
         <div id="v-sites-list" style="display:flex;flex-direction:column;gap:9px;"></div>
+      </div>
+
+      <!-- VAULT SUB-VIEW B: 4-MONTH COZY NEET PLANNER (INTERACTIVE + IST MIDNIGHT RESET) -->
+      <div class="panel" id="vault-sub-planner" style="display:none;">
+        <div class="glass-card" style="padding:11px 12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="day-pill" id="planner-day-counter">Day 1 / 120</span>
+            <span id="planner-live-clock" style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#fde68a;font-weight:700;">--:--:-- IST</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:9px;">
+            <div style="display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;">
+              <button class="p-tab-btn active" onclick="openPlannerPage('daily', this)">Daily (Resets 12AM)</button>
+              <button class="p-tab-btn" onclick="openPlannerPage('m1', this)">M1: D1–30</button>
+              <button class="p-tab-btn" onclick="openPlannerPage('m2', this)">M2: D31–60</button>
+              <button class="p-tab-btn" onclick="openPlannerPage('m3', this)">M3: D61–90</button>
+              <button class="p-tab-btn" onclick="openPlannerPage('m4', this)">M4: D91–120</button>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:9px;font-size:11px;color:var(--muted);">
+            <span id="planner-progress-txt">Progress: 0%</span>
+            <div style="display:flex;align-items:center;gap:5px;">
+              <button onclick="zoomPlanner(-0.1)" class="tick-btn" style="min-width:28px;padding:3px 6px;">−</button>
+              <span id="planner-zoom-lbl" style="font-family:'JetBrains Mono',monospace;font-size:10.5px;min-width:34px;text-align:center;">100%</span>
+              <button onclick="zoomPlanner(0.1)" class="tick-btn" style="min-width:28px;padding:3px 6px;">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card planner-zoom-wrap" style="padding:10px;">
+          <div id="planner-sheet" class="planner-sheet"></div>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- FLOATING GLASS DOCK + SEPARATE VAULT BUTTON -->
-  <div class="dock-shell">
+  <!-- MAIN FLOATING GLASS DOCK (Hidden while inside Vault) -->
+  <div class="dock-shell" id="main-dock">
     <nav class="bottom-nav">
       <button class="nav-btn active" onclick="openView('chart', this)">
-        <svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
-        Chart
+        <svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>Chart
       </button>
       <button class="nav-btn" onclick="openView('watchlist', this)">
-        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        Watchlist
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Watchlist
       </button>
       <button class="nav-btn" onclick="openView('markets', this)">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18z"/></svg>
-        Markets
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18z"/></svg>Markets
       </button>
-      <button class="nav-btn" onclick="openView('battle', this)">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-        Analyze
+      <button class="nav-btn" onclick="openView('analyze', this)">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>Analyze
       </button>
     </nav>
-
-    <button class="vault-dock-btn" onclick="openView('vault', this)" title="Open Private Vault">
-      <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-      Vault
+    <button class="vault-dock-btn" onclick="openView('vault', this)">
+      <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Vault
     </button>
+  </div>
+
+  <!-- EXCLUSIVE VAULT DOCK (Only visible inside Vault!) -->
+  <div class="dock-shell" id="vault-dock" style="display:none;">
+    <nav class="vault-nav">
+      <button class="nav-btn active" id="vtab-capital" onclick="switchVaultSubTab('capital')">
+        <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Capital
+      </button>
+      <button class="nav-btn" id="vtab-planner" onclick="switchVaultSubTab('planner')">
+        <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Planner
+      </button>
+      <button class="nav-btn quit" onclick="quitVaultToCharts()">
+        <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Quit
+      </button>
+    </nav>
   </div>
 
 <script>
@@ -873,691 +474,365 @@
   if (tg) { tg.ready(); tg.expand(); }
 
   const FEEDS = {
-    crypto: {
-      name: "Crypto",
-      items: [
-        { label: "BTC.P", tv: "BINANCE:BTCUSDT.P" },
-        { label: "BTC", tv: "BINANCE:BTCUSDT" },
-        { label: "ETH.P", tv: "BINANCE:ETHUSDT.P" },
-        { label: "SOL.P", tv: "BINANCE:SOLUSDT.P" },
-        { label: "BNB", tv: "BINANCE:BNBUSDT" },
-        { label: "XRP", tv: "BINANCE:XRPUSDT" },
-        { label: "DOGE", tv: "BINANCE:DOGEUSDT" },
-        { label: "TON", tv: "BINANCE:TONUSDT.P" }
-      ]
-    },
-    stocks: {
-      name: "Stocks",
-      items: [
-        { label: "AAPL", tv: "NASDAQ:AAPL" },
-        { label: "NVDA", tv: "NASDAQ:NVDA" },
-        { label: "TSLA", tv: "NASDAQ:TSLA" },
-        { label: "MSFT", tv: "NASDAQ:MSFT" },
-        { label: "AMZN", tv: "NASDAQ:AMZN" },
-        { label: "GOOGL", tv: "NASDAQ:GOOGL" },
-        { label: "RELIANCE", tv: "NSE:RELIANCE" },
-        { label: "TCS", tv: "NSE:TCS" }
-      ]
-    },
-    indices: {
-      name: "Indices",
-      items: [
-        { label: "SPX", tv: "SP:SPX" },
-        { label: "NDX", tv: "NASDAQ:NDX" },
-        { label: "DJI", tv: "DJ:DJI" },
-        { label: "NIFTY", tv: "NSE:NIFTY" },
-        { label: "BANKNIFTY", tv: "NSE:BANKNIFTY" },
-        { label: "DXY", tv: "TVC:DXY" },
-        { label: "VIX", tv: "TVC:VIX" }
-      ]
-    },
-    forex: {
-      name: "Forex",
-      items: [
-        { label: "EURUSD", tv: "OANDA:EURUSD" },
-        { label: "GBPUSD", tv: "OANDA:GBPUSD" },
-        { label: "USDJPY", tv: "OANDA:USDJPY" },
-        { label: "AUDUSD", tv: "OANDA:AUDUSD" },
-        { label: "USDCAD", tv: "OANDA:USDCAD" },
-        { label: "USDCHF", tv: "OANDA:USDCHF" },
-        { label: "USDINR", tv: "FX_IDC:USDINR" }
-      ]
-    },
-    metals: {
-      name: "Metals",
-      items: [
-        { label: "XAUUSD", tv: "OANDA:XAUUSD" },
-        { label: "XAGUSD", tv: "OANDA:XAGUSD" },
-        { label: "XPTUSD", tv: "OANDA:XPTUSD" },
-        { label: "XPDUSD", tv: "OANDA:XPDUSD" },
-        { label: "HG1!", tv: "COMEX:HG1!" }
-      ]
-    },
-    commodities: {
-      name: "Commodities",
-      items: [
-        { label: "USOIL", tv: "TVC:USOIL" },
-        { label: "UKOIL", tv: "TVC:UKOIL" },
-        { label: "NGAS", tv: "NYMEX:NG1!" },
-        { label: "CORN", tv: "CBOT:ZC1!" },
-        { label: "WHEAT", tv: "CBOT:ZW1!" },
-        { label: "COFFEE", tv: "ICEUS:KC1!" }
-      ]
-    }
+    crypto: [{ label: "BTC.P", tv: "BINANCE:BTCUSDT.P" }, { label: "BTC", tv: "BINANCE:BTCUSDT" }, { label: "ETH.P", tv: "BINANCE:ETHUSDT.P" }, { label: "SOL.P", tv: "BINANCE:SOLUSDT.P" }, { label: "BNB", tv: "BINANCE:BNBUSDT" }, { label: "XRP", tv: "BINANCE:XRPUSDT" }, { label: "TON", tv: "BINANCE:TONUSDT.P" }],
+    stocks: [{ label: "AAPL", tv: "NASDAQ:AAPL" }, { label: "NVDA", tv: "NASDAQ:NVDA" }, { label: "TSLA", tv: "NASDAQ:TSLA" }, { label: "RELIANCE", tv: "NSE:RELIANCE" }, { label: "TCS", tv: "NSE:TCS" }],
+    indices: [{ label: "SPX", tv: "SP:SPX" }, { label: "NDX", tv: "NASDAQ:NDX" }, { label: "NIFTY", tv: "NSE:NIFTY" }, { label: "DXY", tv: "TVC:DXY" }],
+    forex: [{ label: "EURUSD", tv: "OANDA:EURUSD" }, { label: "GBPUSD", tv: "OANDA:GBPUSD" }, { label: "USDJPY", tv: "OANDA:USDJPY" }, { label: "USDINR", tv: "FX_IDC:USDINR" }],
+    metals: [{ label: "XAUUSD", tv: "OANDA:XAUUSD" }, { label: "XAGUSD", tv: "OANDA:XAGUSD" }],
+    commodities: [{ label: "USOIL", tv: "TVC:USOIL" }, { label: "NGAS", tv: "NYMEX:NG1!" }]
   };
 
+  const MAIN_ORDER = ["chart", "watchlist", "markets", "analyze"];
+  let currentView = "chart";
   let currentFeed = "crypto";
   let currentSymbol = "BINANCE:BTCUSDT.P";
   let currentTf = "15";
   let marketsLoaded = false;
+  let _vaultPass = "";
+  let _vaultUnlocked = false;
+  let _vaultSubTab = "capital";
 
-  const DEFAULT_WL = [
-    "BINANCE:BTCUSDT.P",
-    "BINANCE:ETHUSDT.P",
-    "BINANCE:SOLUSDT.P",
-    "BINANCE:BTCUSDT",
-    "OANDA:XAUUSD",
-    "OANDA:EURUSD",
-    "NASDAQ:NVDA"
-  ];
-
-  function getWatchlist() {
-    try {
-      const saved = JSON.parse(localStorage.getItem("manav_wl_v2"));
-      return Array.isArray(saved) && saved.length ? saved : DEFAULT_WL;
-    } catch { return DEFAULT_WL; }
-  }
-  function saveWatchlist(list) {
-    localStorage.setItem("manav_wl_v2", JSON.stringify(list));
-  }
+  // --- SWIPE GESTURES BETWEEN PAGES ---
+  let touchStartX = 0, touchStartY = 0;
+  document.getElementById("swipe-area").addEventListener("touchstart", e => {
+    touchStartX = e.changedTouches[0].screenX;
+    touchStartY = e.changedTouches[0].screenY;
+  }, { passive: true });
+  document.getElementById("swipe-area").addEventListener("touchend", e => {
+    if (currentView === "vault" && _vaultSubTab === "planner" && plannerZoom > 1.05) return; // allow panning when zoomed
+    const dx = e.changedTouches[0].screenX - touchStartX;
+    const dy = e.changedTouches[0].screenY - touchStartY;
+    if (Math.abs(dx) < 65 || Math.abs(dy) > Math.abs(dx) * 0.7) return;
+    if (currentView === "vault" && _vaultUnlocked) {
+      if (dx < 0 && _vaultSubTab === "capital") switchVaultSubTab("planner");
+      if (dx > 0 && _vaultSubTab === "planner") switchVaultSubTab("capital");
+      return;
+    }
+    const idx = MAIN_ORDER.indexOf(currentView);
+    if (idx === -1) return;
+    if (dx < 0 && idx < MAIN_ORDER.length - 1) openView(MAIN_ORDER[idx + 1], document.querySelectorAll("#main-dock .nav-btn")[idx + 1]);
+    if (dx > 0 && idx > 0) openView(MAIN_ORDER[idx - 1], document.querySelectorAll("#main-dock .nav-btn")[idx - 1]);
+  }, { passive: true });
 
   function renderSymbolChips() {
     const row = document.getElementById("sym-row");
     row.innerHTML = "";
-    FEEDS[currentFeed].items.forEach(item => {
+    FEEDS[currentFeed].forEach(item => {
       const b = document.createElement("button");
       b.className = "chip" + (item.tv === currentSymbol ? " active" : "");
       b.textContent = item.label;
-      b.onclick = () => {
-        currentSymbol = item.tv;
-        renderSymbolChips();
-        loadTradingViewChart();
-      };
+      b.onclick = () => { currentSymbol = item.tv; renderSymbolChips(); loadTradingViewChart(); };
       row.appendChild(b);
     });
   }
-
-  // Feed switching
-  document.querySelectorAll(".feed-btn").forEach(btn => {
-    btn.onclick = () => {
-      document.querySelectorAll(".feed-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      currentFeed = btn.dataset.feed;
-      currentSymbol = FEEDS[currentFeed].items[0].tv;
-      renderSymbolChips();
-      loadTradingViewChart();
-    };
-  });
-
-  // Timeframe switching
+  function switchFeedFromDropdown(k) { currentFeed = k; currentSymbol = FEEDS[k][0].tv; renderSymbolChips(); loadTradingViewChart(); }
   document.querySelectorAll(".tf-btn").forEach(btn => {
     btn.onclick = () => {
       document.querySelectorAll(".tf-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      currentTf = btn.dataset.tf;
-      loadTradingViewChart();
+      btn.classList.add("active"); currentTf = btn.dataset.tf; loadTradingViewChart();
     };
   });
 
-  // Candle Countdown Timer (Matches your circled 11:11 timer)
-  function getTfSeconds(tf) {
-    if (tf === "D") return 86400;
-    if (tf === "W") return 604800;
-    return parseInt(tf, 10) * 60;
-  }
   function updateCountdown() {
-    const period = getTfSeconds(currentTf);
-    const now = Math.floor(Date.now() / 1000);
-    const rem = period - (now % period);
-    const h = Math.floor(rem / 3600);
-    const m = Math.floor((rem % 3600) / 60);
-    const s = rem % 60;
+    const p = currentTf === "D" ? 86400 : (currentTf === "W" ? 604800 : parseInt(currentTf, 10) * 60);
+    const rem = p - (Math.floor(Date.now() / 1000) % p);
     const pad = n => String(n).padStart(2, "0");
-    document.getElementById("bar-countdown").textContent =
-      h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
+    document.getElementById("bar-countdown").textContent = rem >= 3600 ? `${Math.floor(rem/3600)}:${pad(Math.floor((rem%3600)/60))}:${pad(rem%60)}` : `${pad(Math.floor(rem/60))}:${pad(rem%60)}`;
   }
-  setInterval(updateCountdown, 1000);
-  updateCountdown();
+  setInterval(updateCountdown, 1000); updateCountdown();
 
-  // Load TradingView Advanced Chart (Drawing Tools + Indicators + Undo/Redo)
   function loadTradingViewChart() {
     const box = document.getElementById("tv-chart-box");
-    const shortName = currentSymbol.includes(":") ? currentSymbol.split(":")[1] : currentSymbol;
-    const srcName = currentSymbol.includes(":") ? currentSymbol.split(":")[0] : "";
-    document.getElementById("header-title").textContent = `${shortName} · ${srcName}`;
+    const parts = currentSymbol.split(":");
+    document.getElementById("header-title").textContent = parts.length > 1 ? `${parts[1]} · ${parts[0]}` : currentSymbol;
     document.getElementById("ta-pair-label").textContent = currentSymbol;
-
     box.innerHTML = `<div class="tradingview-widget-container" style="height:100%;width:100%"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div></div>`;
-    const script = document.createElement("script");
-    script.src = "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
-    script.async = true;
-    script.innerHTML = JSON.stringify({
-      autosize: true,
-      symbol: currentSymbol,
-      interval: currentTf,
-      timezone: "Asia/Kolkata",
-      theme: "dark",
-      style: "1",
-      locale: "en",
-      backgroundColor: "rgba(7, 9, 11, 1)",
-      gridColor: "rgba(31, 39, 48, 0.45)",
-      hide_top_toolbar: false,
-      hide_side_toolbar: false, // Full Drawing Tools sidebar (pencil, trendline, fib, text)
-      allow_symbol_change: true,
-      save_image: true,
-      withdateranges: true,
-      calendar: false,
-      studies: ["STD;Volume"],
-      support_host: "https://www.tradingview.com"
-    });
-    box.firstChild.appendChild(script);
-  }
-
-  function loadMarketsWidgets() {
-    if (marketsLoaded) return;
-    marketsLoaded = true;
-
-    const scBox = document.getElementById("tv-screener-box");
-    scBox.innerHTML = `<div class="tradingview-widget-container" style="height:100%;width:100%"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div></div>`;
-    const s1 = document.createElement("script");
-    s1.src = "https://s3.tradingview.com/external-embedding/embed-widget-screener.js";
-    s1.async = true;
-    s1.innerHTML = JSON.stringify({
-      width: "100%", height: "100%",
-      defaultColumn: "overview",
-      screener_type: "crypto_mkt",
-      displayCurrency: "USD",
-      colorTheme: "dark",
-      locale: "en"
-    });
-    scBox.firstChild.appendChild(s1);
-
-    const hmBox = document.getElementById("tv-heatmap-box");
-    hmBox.innerHTML = `<div class="tradingview-widget-container" style="height:100%;width:100%"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div></div>`;
-    const s2 = document.createElement("script");
-    s2.src = "https://s3.tradingview.com/external-embedding/embed-widget-crypto-coins-heatmap.js";
-    s2.async = true;
-    s2.innerHTML = JSON.stringify({
-      dataSource: "Crypto",
-      blockSize: "market_cap_calc",
-      blockColor: "change",
-      locale: "en",
-      colorTheme: "dark",
-      hasTopBar: true,
-      isZoomEnabled: true,
-      width: "100%",
-      height: "100%"
-    });
-    hmBox.firstChild.appendChild(s2);
-  }
-
-  function loadTechnicalAnalysis() {
-    const taBox = document.getElementById("tv-ta-box");
-    taBox.innerHTML = `<div class="tradingview-widget-container" style="height:100%;width:100%"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div></div>`;
     const s = document.createElement("script");
-    s.src = "https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js";
+    s.src = "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
     s.async = true;
     s.innerHTML = JSON.stringify({
-      interval: currentTf === "D" ? "1D" : (currentTf === "W" ? "1W" : `${currentTf}m`),
-      width: "100%",
-      height: "100%",
-      isTransparent: true,
-      symbol: currentSymbol,
-      showIntervalTabs: true,
-      displayMode: "single",
-      locale: "en",
-      colorTheme: "dark"
+      autosize: true, symbol: currentSymbol, interval: currentTf, timezone: "Asia/Kolkata",
+      theme: "dark", style: "1", locale: "en", backgroundColor: "rgba(5,7,9,1)",
+      hide_top_toolbar: false, hide_side_toolbar: false, allow_symbol_change: true, save_image: true,
+      studies: ["STD;Volume"], support_host: "https://www.tradingview.com"
     });
-    taBox.firstChild.appendChild(s);
+    box.firstChild.appendChild(s);
+  }
+  function loadMarketsWidgets() {
+    if (marketsLoaded) return; marketsLoaded = true;
+    const sc = document.getElementById("tv-screener-box");
+    sc.innerHTML = `<div class="tradingview-widget-container" style="height:100%;width:100%"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div></div>`;
+    const s1 = document.createElement("script");
+    s1.src = "https://s3.tradingview.com/external-embedding/embed-widget-screener.js"; s1.async = true;
+    s1.innerHTML = JSON.stringify({ width: "100%", height: "100%", defaultColumn: "overview", screener_type: "crypto_mkt", displayCurrency: "USD", colorTheme: "dark", locale: "en" });
+    sc.firstChild.appendChild(s1);
+    const hm = document.getElementById("tv-heatmap-box");
+    hm.innerHTML = `<div class="tradingview-widget-container" style="height:100%;width:100%"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div></div>`;
+    const s2 = document.createElement("script");
+    s2.src = "https://s3.tradingview.com/external-embedding/embed-widget-crypto-coins-heatmap.js"; s2.async = true;
+    s2.innerHTML = JSON.stringify({ dataSource: "Crypto", blockSize: "market_cap_calc", blockColor: "change", locale: "en", colorTheme: "dark", width: "100%", height: "100%" });
+    hm.firstChild.appendChild(s2);
+  }
+  function loadTechnicalAnalysis() {
+    const ta = document.getElementById("tv-ta-box");
+    ta.innerHTML = `<div class="tradingview-widget-container" style="height:100%;width:100%"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div></div>`;
+    const s = document.createElement("script");
+    s.src = "https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js"; s.async = true;
+    s.innerHTML = JSON.stringify({ interval: currentTf === "D" ? "1D" : (currentTf === "W" ? "1W" : `${currentTf}m`), width: "100%", height: "100%", isTransparent: true, symbol: currentSymbol, showIntervalTabs: true, locale: "en", colorTheme: "dark" });
+    ta.firstChild.appendChild(s);
   }
 
+  function getWatchlist() { try { return JSON.parse(localStorage.getItem("manav_wl_v2")) || ["BINANCE:BTCUSDT.P","BINANCE:ETHUSDT.P","BINANCE:SOLUSDT.P","OANDA:XAUUSD"]; } catch { return ["BINANCE:BTCUSDT.P"]; } }
   function renderWatchlist() {
-    const wrap = document.getElementById("wl-list");
-    const list = getWatchlist();
-    wrap.innerHTML = "";
-    list.forEach((fullSym, idx) => {
-      const [src, sym] = fullSym.includes(":") ? fullSym.split(":") : ["MARKET", fullSym];
-      const div = document.createElement("div");
-      div.className = "wl-item";
-      div.innerHTML = `
-        <div class="wl-left">
-          <span class="wl-sym">${sym}</span>
-          <span class="wl-src">${src}</span>
-        </div>
-        <button class="wl-del" onclick="event.stopPropagation(); removeWatchlistItem(${idx})">Remove</button>
-      `;
-      div.onclick = () => {
-        currentSymbol = fullSym;
-        openView("chart", document.querySelectorAll(".nav-btn")[0]);
-        loadTradingViewChart();
-      };
-      function openSearchModal() {
-    const m = document.getElementById("search-modal");
-    m.style.display = "flex";
-    const inp = document.getElementById("tv-search-input");
-    inp.value = "";
-    setTimeout(() => inp.focus(), 50);
-  }
-  function closeSearchModal() {
-    document.getElementById("search-modal").style.display = "none";
-  }
-  function submitSearchSymbol() {
-    const val = document.getElementById("tv-search-input").value.trim().toUpperCase();
-    if (!val) return;
-    currentSymbol = val;
-    closeSearchModal();
-    renderSymbolChips();
-    loadTradingViewChart();
-  }
-      wrap.appendChild(div);
+    const w = document.getElementById("wl-list"); w.innerHTML = "";
+    getWatchlist().forEach((sym, i) => {
+      const d = document.createElement("div"); d.className = "wl-item";
+      d.innerHTML = `<div><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:13px;">${sym.split(":")[1]||sym}</div><div style="font-size:10px;color:var(--muted);">${sym.split(":")[0]||"MKT"}</div></div><button class="wl-del" onclick="event.stopPropagation();delWl(${i})">Remove</button>`;
+      d.onclick = () => { currentSymbol = sym; openView("chart", document.querySelectorAll("#main-dock .nav-btn")[0]); loadTradingViewChart(); };
+      w.appendChild(d);
     });
   }
+  function addWatchlistItem() { const inp = document.getElementById("wl-input"); const v = inp.value.trim().toUpperCase(); if(!v)return; const l = getWatchlist(); if(!l.includes(v)){l.unshift(v);localStorage.setItem("manav_wl_v2",JSON.stringify(l));} inp.value=""; renderWatchlist(); }
+  function delWl(i) { const l = getWatchlist(); l.splice(i,1); localStorage.setItem("manav_wl_v2",JSON.stringify(l)); renderWatchlist(); }
 
-  function addWatchlistItem() {
-    const inp = document.getElementById("wl-input");
-    const val = inp.value.trim().toUpperCase();
-    if (!val) return;
-    const list = getWatchlist();
-    if (!list.includes(val)) {
-      list.unshift(val);
-      saveWatchlist(list);
-    }
-    inp.value = "";
-    renderWatchlist();
-  }
-
-  function removeWatchlistItem(idx) {
-    const list = getWatchlist();
-    list.splice(idx, 1);
-    saveWatchlist(list);
-    renderWatchlist();
-  }
+  function openSearchModal() { document.getElementById("search-modal").style.display = "flex"; setTimeout(()=>document.getElementById("tv-search-input").focus(),50); }
+  function closeSearchModal() { document.getElementById("search-modal").style.display = "none"; }
+  function submitSearchSymbol() { const v = document.getElementById("tv-search-input").value.trim().toUpperCase(); if(!v)return; currentSymbol = v; closeSearchModal(); loadTradingViewChart(); }
 
   function openView(name, btn) {
+    currentView = name;
     document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
     document.getElementById("view-" + name).classList.add("active");
-    document.querySelectorAll(".nav-btn, .vault-dock-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-
     document.getElementById("chart-topbar").style.display = name === "chart" ? "block" : "none";
+
+    if (name === "vault") {
+      document.getElementById("main-dock").style.display = "none";
+      document.getElementById("vault-dock").style.display = _vaultUnlocked ? "flex" : "none";
+    } else {
+      document.getElementById("main-dock").style.display = "flex";
+      document.getElementById("vault-dock").style.display = "none";
+      document.querySelectorAll("#main-dock .nav-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+    }
     if (name === "watchlist") renderWatchlist();
     if (name === "markets") loadMarketsWidgets();
     if (name === "analyze") loadTechnicalAnalysis();
   }
 
-  // Init
-  renderSymbolChips();
-  loadTradingViewChart();
-  let _vaultPass = "";
+  function quitVaultToCharts() {
+    openView("chart", document.querySelectorAll("#main-dock .nav-btn")[0]);
+  }
+  function switchVaultSubTab(tab) {
+    _vaultSubTab = tab;
+    document.getElementById("vault-sub-capital").style.display = tab === "capital" ? "flex" : "none";
+    document.getElementById("vault-sub-planner").style.display = tab === "planner" ? "flex" : "none";
+    document.getElementById("vtab-capital").classList.toggle("active", tab === "capital");
+    document.getElementById("vtab-planner").classList.toggle("active", tab === "planner");
+    if (tab === "planner") renderPlannerPage(currentPlannerPage);
+  }
 
+  // --- VAULT API + LOCAL BACKUP ---
   async function unlockPrivateVault() {
     const pw = document.getElementById("vault-pass-input").value.trim().toUpperCase();
-    const err = document.getElementById("vault-err");
-    err.textContent = "";
+    const err = document.getElementById("vault-err"); err.textContent = "";
     try {
-      const res = await fetch("/api/vault/unlock", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password: pw }),
-      });
+      const res = await fetch("/api/vault/unlock", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: pw }) });
       if (!res.ok) { err.textContent = "Invalid or expired 24h password."; return; }
       const d = await res.json();
-      _vaultPass = pw;
+      _vaultPass = pw; _vaultUnlocked = true;
       document.getElementById("vault-lock-card").style.display = "none";
-      document.getElementById("vault-dashboard").style.display = "flex";
+      document.getElementById("vault-dock").style.display = "flex";
+      switchVaultSubTab("capital");
       renderVaultDashboard(d.data);
     } catch { err.textContent = "Connection error."; }
   }
-
- function renderVaultDashboard(data) {
-    const cw = +(data.cwallet_savings || 0);
-    const tg = +(data.tangem_honeygain || 0);
-    const sites = data.sites || [];
-    const totalCap = cw + tg; // Cwallet Savings + Tangem (Honeygain) ONLY
-
-    document.getElementById("v-total-cap").textContent = "$" + totalCap.toFixed(2);
+  function exportVaultBackup() {
+    const txt = localStorage.getItem("manav_vault_backup") || "{}";
+    navigator.clipboard?.writeText(txt);
+    alert("Vault backup JSON copied to clipboard!");
+  }
+  function renderVaultDashboard(data) {
+    localStorage.setItem("manav_vault_backup", JSON.stringify(data));
+    const cw = +(data.cwallet_savings || 0), tg = +(data.tangem_honeygain || 0), sites = data.sites || [];
+    document.getElementById("v-total-cap").textContent = "$" + (cw + tg).toFixed(2);
     document.getElementById("v-cw-val").textContent = "$" + cw.toFixed(2);
     document.getElementById("v-tg-val").textContent = "$" + tg.toFixed(2);
     document.getElementById("v-cw-in").value = cw;
     document.getElementById("v-tg-in").value = tg;
-
-    const wrap = document.getElementById("v-sites-list");
-    wrap.innerHTML = "";
-    if (!sites.length) {
-      wrap.innerHTML = `<div style="text-align:center;color:#7c8999;font-size:12px;padding:12px;">No investment sites added yet.</div>`;
-      return;
-    }
-
+    const wrap = document.getElementById("v-sites-list"); wrap.innerHTML = "";
+    if (!sites.length) { wrap.innerHTML = `<div style="text-align:center;color:var(--muted);font-size:12px;padding:10px;">No investment sites added yet.</div>`; return; }
     sites.forEach(s => {
       const pct = s.invested > 0 ? Math.min(100, (s.received / s.invested) * 100) : 100;
-      const rem = Math.max(0, s.invested - s.received);
-      const pnl = s.received - s.invested;
-      const pnlColor = pnl >= 0 ? "#a3e635" : "#f87171";
-      const badge = s.status === "closed"
-        ? `<span style="color:#f87171;font-size:10px;font-weight:700;">CLOSED / RAN</span>`
-        : (rem === 0 ? `<span style="color:#a3e635;font-size:10px;font-weight:700;">RECOVERED</span>` : `<span style="color:#38bdf8;font-size:10px;font-weight:700;">ACTIVE</span>`);
-
-      const card = document.createElement("div");
-      card.style.cssText = "background:#0e1216;border:1px solid #1f2730;border-radius:13px;padding:12px;";
-      card.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-          <strong style="font-size:13px;">${s.name}</strong>
-          ${badge}
-        </div>
-        <div style="font-size:11px;color:#94a3b8;font-family:'JetBrains Mono',monospace;margin-bottom:6px;">
-          In: $${s.invested.toFixed(2)} • Got: $${s.received.toFixed(2)} • Daily: ${s.daily_pct}%
-        </div>
-        <div style="height:6px;background:#1a222b;border-radius:99px;overflow:hidden;margin-bottom:6px;">
-          <div style="height:100%;width:${pct.toFixed(1)}%;background:${pnl >= 0 ? '#a3e635' : '#38bdf8'};transition:width 0.4s ease;"></div>
-        </div>
-        <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:8px;">
-          <span>Need: <b>$${rem.toFixed(2)}</b></span>
-          <span style="color:${pnlColor};font-weight:700;">P/L: ${pnl >= 0 ? '+' : ''}$${pnl.toFixed(2)}</span>
-        </div>
+      const rem = Math.max(0, s.invested - s.received), pnl = s.received - s.invested;
+      const c = document.createElement("div"); c.className = "glass-card";
+      c.innerHTML = `
+        <div style="display:flex;justify-content:space-between;margin-bottom:5px;"><strong>${s.name}</strong><span style="font-size:10px;font-weight:700;color:${s.status==='closed'?'#f87171':'#38bdf8'};">${s.status.toUpperCase()}</span></div>
+        <div style="font-size:11px;color:#94a3b8;font-family:'JetBrains Mono',monospace;margin-bottom:6px;">In: $${s.invested.toFixed(2)} • Got: $${s.received.toFixed(2)} • Daily: ${s.daily_pct}%</div>
+        <div style="height:6px;background:rgba(255,255,255,0.08);border-radius:99px;overflow:hidden;margin-bottom:6px;"><div style="height:100%;width:${pct.toFixed(1)}%;background:${pnl>=0?'#a3e635':'#38bdf8'};"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:8px;"><span>Need: <b>$${rem.toFixed(2)}</b></span><span style="color:${pnl>=0?'#a3e635':'#f87171'};font-weight:700;">P/L: ${pnl>=0?'+':''}$${pnl.toFixed(2)}</span></div>
         <div style="display:flex;gap:5px;">
-          <button onclick="addSitePayout(${s.id})" style="flex:1;background:#1e293b;color:#fff;border:none;border-radius:7px;padding:6px;font-size:10px;font-weight:600;cursor:pointer;">+ Payout</button>
-          <button onclick="toggleSiteStatus(${s.id}, '${s.status === 'active' ? 'closed' : 'active'}')" style="flex:1;background:#2a1f1f;color:#fca5a5;border:none;border-radius:7px;padding:6px;font-size:10px;font-weight:600;cursor:pointer;">${s.status === 'active' ? 'Mark Ran' : 'Reopen'}</button>
-          <button onclick="deleteSite(${s.id})" style="background:#1f2937;color:#9ca3af;border:none;border-radius:7px;padding:6px 9px;font-size:10px;cursor:pointer;">Del</button>
-        </div>
-      `;
-      wrap.appendChild(card);
+          <button onclick="addSitePayout(${s.id})" style="flex:1;background:rgba(255,255,255,0.08);color:#fff;border:none;border-radius:8px;padding:7px;font-size:10.5px;font-weight:700;">+ Payout</button>
+          <button onclick="toggleSiteStatus(${s.id},'${s.status==='active'?'closed':'active'}')" style="flex:1;background:rgba(248,113,113,0.14);color:#fca5a5;border:none;border-radius:8px;padding:7px;font-size:10.5px;font-weight:700;">${s.status==='active'?'Mark Ran':'Reopen'}</button>
+          <button onclick="deleteSite(${s.id})" style="background:rgba(255,255,255,0.06);color:#9ca3af;border:none;border-radius:8px;padding:7px 10px;font-size:10.5px;">Del</button>
+        </div>`;
+      wrap.appendChild(c);
     });
   }
-
   async function saveVaultBalances() {
-    const cw = parseFloat(document.getElementById("v-cw-in").value) || 0;
-    const tg = parseFloat(document.getElementById("v-tg-in").value) || 0;
-    const res = await fetch("/api/vault/balances", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "X-Vault-Pass": _vaultPass },
-      body: JSON.stringify({ cwallet_savings: cw, tangem_honeygain: tg }),
-    });
-    if (res.ok) renderVaultDashboard(await res.json());
+    const r = await fetch("/api/vault/balances", { method: "POST", headers: { "Content-Type": "application/json", "X-Vault-Pass": _vaultPass }, body: JSON.stringify({ cwallet_savings: +document.getElementById("v-cw-in").value||0, tangem_honeygain: +document.getElementById("v-tg-in").value||0 }) });
+    if (r.ok) renderVaultDashboard(await r.json());
+  }
+  async function addInvestmentSite() {
+    const name = document.getElementById("s-name").value.trim(), invested = +document.getElementById("s-inv").value||0, daily_pct = +document.getElementById("s-pct").value||0;
+    if (!name || invested <= 0) return;
+    const r = await fetch("/api/vault/site", { method: "POST", headers: { "Content-Type": "application/json", "X-Vault-Pass": _vaultPass }, body: JSON.stringify({ name, invested, daily_pct }) });
+    if (r.ok) { document.getElementById("s-name").value=""; document.getElementById("s-inv").value=""; document.getElementById("s-pct").value=""; renderVaultDashboard(await r.json()); }
+  }
+  async function addSitePayout(id) {
+    const amt = parseFloat(prompt("Payout received ($)?")); if (!amt || isNaN(amt)) return;
+    const r = await fetch(`/api/vault/site/${id}`, { method: "PATCH", headers: { "Content-Type": "application/json", "X-Vault-Pass": _vaultPass }, body: JSON.stringify({ received_add: amt }) });
+    if (r.ok) renderVaultDashboard(await r.json());
+  }
+  async function toggleSiteStatus(id, status) {
+    const r = await fetch(`/api/vault/site/${id}`, { method: "PATCH", headers: { "Content-Type": "application/json", "X-Vault-Pass": _vaultPass }, body: JSON.stringify({ status }) });
+    if (r.ok) renderVaultDashboard(await r.json());
+  }
+  async function deleteSite(id) {
+    if (!confirm("Delete site?")) return;
+    const r = await fetch(`/api/vault/site/${id}`, { method: "DELETE", headers: { "X-Vault-Pass": _vaultPass } });
+    if (r.ok) renderVaultDashboard(await r.json());
   }
 
-  async function addInvestmentSite() {
-    const name = document.getElementById("s-name").value.trim();
-    const invested = parseFloat(document.getElementById("s-inv").value) || 0;
-    const daily_pct = parseFloat(document.getElementById("s-pct").value) || 0;
-    if (!name || invested <= 0) return;
-    const res = await fetch("/api/vault/site", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "X-Vault-Pass": _vaultPass },
-      body: JSON.stringify({ name, invested, daily_pct }),
-    });
-    if (res.ok) {
-      document.getElementById("s-name").value = "";
-      document.getElementById("s-inv").value = "";
-      document.getElementById("s-pct").value = "";
-      renderVaultDashboard(await res.json());
+  // --- 4-MONTH COZY NEET PLANNER (IST MIDNIGHT RESET FOR DAILY PAGE ONLY) ---
+  let plannerZoom = 1.0;
+  let currentPlannerPage = "daily";
+
+  function getISTDateKey() {
+    return new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" }); // YYYY-MM-DD in IST
+  }
+  function updatePlannerClockAndDay() {
+    const now = new Date();
+    const istTime = now.toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true });
+    document.getElementById("planner-live-clock").textContent = `${istTime.toUpperCase()} IST`;
+
+    let startKey = localStorage.getItem("neet_start_date_ist");
+    const todayKey = getISTDateKey();
+    if (!startKey) { startKey = todayKey; localStorage.setItem("neet_start_date_ist", startKey); }
+    const diffDays = Math.floor((new Date(todayKey) - new Date(startKey)) / 86400000) + 1;
+    document.getElementById("planner-day-counter").textContent = `Day ${Math.max(1, diffDays)} / 120`;
+
+    // Auto-reset ONLY Page 1 (Daily Timetable) when IST date rolls past midnight
+    if (localStorage.getItem("neet_daily_last_reset") !== todayKey) {
+      localStorage.setItem("neet_daily_last_reset", todayKey);
+      localStorage.setItem("neet_daily_ticks", "{}");
+      if (_vaultUnlocked && _vaultSubTab === "planner" && currentPlannerPage === "daily") renderPlannerPage("daily");
     }
   }
+  setInterval(updatePlannerClockAndDay, 1000);
 
-  async function addSitePayout(id) {
-    const amt = parseFloat(prompt("How much payout ($) did you receive?"));
-    if (!amt || isNaN(amt)) return;
-    const res = await fetch(`/api/vault/site/${id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json", "X-Vault-Pass": _vaultPass },
-      body: JSON.stringify({ received_add: amt }),
-    });
-    if (res.ok) renderVaultDashboard(await res.json());
-  }
+  const DAILY_ROWS = [
+    ["d1", "6:00–8:30 AM (2.5h)", "Biology (Fresh Mind): New chapter reading (MedEasy + NCERT line-by-line)."],
+    ["d2", "9:00–11:30 AM (2.5h)", "Physics (Concepts): Formula/Concept learning + 30 solved examples."],
+    ["d3", "12:00–1:30 PM (1.5h)", "Biology Practice: 80–100 MCQs from Yakeen Module."],
+    ["d4", "2:00–4:30 PM (2.5h)", "Chemistry (Shop-Friendly): Concept/Reactions + Yakeen Module MCQs."],
+    ["d5", "5:30–7:30 PM (2.0h)", "Physics Practice: 50–60 MCQs from Yakeen Module (PYQs + Ex 1)."],
+    ["d6", "8:30–9:30 PM (1.0h)", "Rapid Revision: Revise formulas, reactions & mistakes before sleeping."],
+  ];
 
-  async function toggleSiteStatus(id, status) {
-    const res = await fetch(`/api/vault/site/${id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json", "X-Vault-Pass": _vaultPass },
-      body: JSON.stringify({ status }),
-    });
-    if (res.ok) renderVaultDashboard(await res.json());
-  }
-
-  async function deleteSite(id) {
-    if (!confirm("Delete this site tracker?")) return;
-    const res = await fetch(`/api/vault/site/${id}`, {
-      method: "DELETE",
-      headers: { "X-Vault-Pass": _vaultPass },
-    });
-    if (res.ok) renderVaultDashboard(await res.json());
-  }
-
-function switchFeedFromDropdown(feedKey) {
-    currentFeed = feedKey;
-    currentSymbol = FEEDS[currentFeed].items[0].tv;
-    renderSymbolChips();
-    loadTradingViewChart();
-  }
-
-  // Hook Battle init into openView
-  const _origOpenView = openView;
-  openView = function(name, btn) {
-    _origOpenView(name, btn);
-    if (name === "battle") startMarketBattle();
+  const PLANNER_DATA = {
+    m1: [
+      ["D1", "Units & Measurements (1d)", "Basic Concepts of Chem (1/3)", "Cell: The Unit of Life (1/2)"],
+      ["D2", "Basic Maths & Vectors (1/2)", "Basic Concepts of Chem (2/3)", "Cell: The Unit of Life (2/2)"],
+      ["D3", "Basic Maths & Vectors (2/2)", "Basic Concepts of Chem (3/3)", "Cell Cycle & Division (1/2)"],
+      ["D4–7", "Kinematics 1D & 2D (1–4/4)", "Structure of Atom (1–4/4)", "Cell Cycle + Biomolecules"],
+      ["D8–11", "Laws of Motion (1–4/4)", "Periodicity + Chem Bonding (1–2/5)", "Breathing + Body Fluids"],
+      ["D12–14", "Work, Energy & Power (1–3/3)", "Chemical Bonding (3–5/5)", "Body Fluids + Excretory"],
+      ["D15–19", "COM & Rotational (1–5/5)", "Thermodynamics (1–4/4) + Eq (1/3)", "Locomotion + Neural + Chem Coord"],
+      ["D20–21", "Gravitation (1–2/2)", "Equilibrium (2–3/3)", "Chemical Coordination (2–3/3)"],
+      ["D22–25", "Solids & Fluids (1–4/4)", "Redox + Solutions (1–2/3)", "Living World + Bio Class + Plant K"],
+      ["D26–30", "Thermal Prop & KTG (1–4/4) + Buf", "Solutions + Electrochem (1–4/4)", "Plant Kingdom + Animal Kingdom"],
+    ],
+    m2: [
+      ["D31–35", "Thermodynamics + SHM (1–3/3)", "Chem Kinetics + d & f Block", "Morphology + Anatomy (1/3)"],
+      ["D36–37", "Waves (1–2/2)", "Coordination Compounds (1–2/2)", "Anatomy of Flowering Plants"],
+      ["D38–42", "Electrostatics & Potential (1–5/5)", "GOC & Isomerism (1–5/5)", "Structural Org + Photosynthesis"],
+      ["D43–44", "Capacitance (1–2/2)", "Hydrocarbons (1–2/2)", "Respiration in Plants"],
+      ["D45–48", "Current Electricity (1–4/4)", "Haloalkanes + Alcohols (1/4)", "Plant Growth + Sexual Repro"],
+      ["D49–51", "Moving Charges & Mag (1–3/3)", "Alcohols, Phenols & Ethers", "Sexual Repro + Human Repro"],
+      ["D52–55", "Magnetism + EMI (1–2/3)", "Aldehydes, Ketones & Acids", "Repro Health + Inheritance (1–2/4)"],
+      ["D56–60", "EMI + AC (1–3/3) + Buffer", "Amines + Biomolecules (1–3/3)", "Inheritance + Molecular Basis"],
+    ],
+    m3: [
+      ["D61–65", "EM Waves + Ray Optics (1–4/4)", "p-Block (1–4/4) + Salt Analysis", "Human Health + Evolution"],
+      ["D66–67", "Wave Optics (1–2/2)", "Practical Org Chem / Salt Analysis", "Microbes in Human Welfare"],
+      ["D68–71", "Dual Nature + Atoms & Nuclei", "Full Org Rev: Name Rxns/Reagents", "Biotech Principles & Apps"],
+      ["D72–74", "Atoms + Semiconductors (1–2/2)", "Full Phys Chem Formula Drill", "Ecology (100% Syllabus Done!)"],
+      ["D75–78", "Cycle 1: Full Class 11 Physics", "Physical Chem formula drill", "Human Physiology (150 MCQs)"],
+      ["D79–82", "Cycle 2: Re-solve 11th mistakes", "Full Class 11 Chemistry", "Plant Physiology + Diversity"],
+      ["D83–86", "Cycle 3: Full Class 12 + Mock #1", "Organic Chemistry reactions", "Genetics (Inheritance+Molecular)"],
+      ["D87–90", "Cycle 4: Modern Phys + Mock #2", "Inorganic trends", "Ecology & Biotech"],
+    ],
+    m4: [
+      ["D91–97", "Alt-day Full Mock (2–5:20 PM)", "Weak-chapter patches + 100 PYQs", "Error Analysis (6–8:30 PM)"],
+      ["D98–105", "Alt-day Full Mock + Patch Days", "Weak Chapter Mastery", "No afternoon naps 2–5:20 PM"],
+      ["D106–112", "Final Sprint Daily Mocks", "NCERT Bio/Inorg + Diagrams", "Formula Sheets before bed"],
+      ["D113–117", "Sprint Mocks + Bio Diagrams", "Light review + Error Notebook", "Stay calm & consistent"],
+      ["D118–120", "Cool Down: Zero new topics", "Formulas + Name Rxns + Exam Kit", "Sleep 7–8 hrs! Exam Ready!"],
+    ],
   };
 
-  // --- REAL BINANCE WEBSOCKET MARKET BATTLE ENGINE ---
-  let mbWs = null;
-  let mbCoin = "btcusdt";
-  let mbPrices = [];
-  let mbLivePrice = 0;
-  let mbPhase = "betting"; // betting (15s) -> live (10s) -> result (4s)
-  let mbTimer = 15;
-  let mbStrike = null;
-  let mbMyBet = null; // {side: 'up'|'down', amt: number}
-  let mbBalance = parseFloat(localStorage.getItem("mb_demo_bal") || "100");
-  let mbHistory = JSON.parse(localStorage.getItem("mb_last7") || "[]");
-  let mbInterval = null;
-  let mbStarted = false;
-
-  function renderBattleMeta() {
-    document.getElementById("mb-bal-txt").textContent = mbBalance.toFixed(2);
-    const betVal = Math.max(0.5, parseFloat(document.getElementById("mb-bet-input").value) || 0);
-    document.getElementById("mb-up-payout").textContent = `Est. $${(betVal * 1.9).toFixed(2)}`;
-    document.getElementById("mb-down-payout").textContent = `Est. $${(betVal * 1.9).toFixed(2)}`;
-    const dots = document.getElementById("mb-last7");
-    dots.innerHTML = "";
-    for (let i = 0; i < 7; i++) {
-      const d = document.createElement("span");
-      const h = mbHistory[mbHistory.length - 7 + i];
-      d.className = "mb-dot" + (h ? " " + h : "");
-      dots.appendChild(d);
+  function toggleDailyTick(id) {
+    const t = JSON.parse(localStorage.getItem("neet_daily_ticks") || "{}");
+    t[id] = !t[id];
+    localStorage.setItem("neet_daily_ticks", JSON.stringify(t));
+    renderPlannerPage("daily");
+  }
+  function togglePermTick(id) {
+    const t = JSON.parse(localStorage.getItem("neet_perm_ticks") || "{}");
+    t[id] = !t[id];
+    localStorage.setItem("neet_perm_ticks", JSON.stringify(t));
+    renderPlannerPage(currentPlannerPage);
+  }
+  function zoomPlanner(delta) {
+    plannerZoom = Math.max(0.8, Math.min(1.6, +(plannerZoom + delta).toFixed(2)));
+    document.getElementById("planner-sheet").style.transform = `scale(${plannerZoom})`;
+    document.getElementById("planner-zoom-lbl").textContent = `${Math.round(plannerZoom * 100)}%`;
+  }
+  function openPlannerPage(page, btn) {
+    currentPlannerPage = page;
+    document.querySelectorAll(".p-tab-btn").forEach(b => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+    renderPlannerPage(page);
+  }
+  function renderPlannerPage(page) {
+    updatePlannerClockAndDay();
+    const sheet = document.getElementById("planner-sheet");
+    if (page === "daily") {
+      const ticks = JSON.parse(localStorage.getItem("neet_daily_ticks") || "{}");
+      let done = 0;
+      const rowsHtml = DAILY_ROWS.map(([id, tm, desc]) => {
+        const isD = !!ticks[id]; if (isD) done++;
+        return `<tr><td style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#94a3b8;white-space:nowrap;">${tm}</td><td>${desc}</td><td style="text-align:right;"><button class="tick-btn ${isD?'done':''}" onclick="toggleDailyTick('${id}')">${isD?'✓ Done':'☐ Done'}</button></td></tr>`;
+      }).join("");
+      document.getElementById("planner-progress-txt").textContent = `Today: ${done}/${DAILY_ROWS.length} (${Math.round(done/DAILY_ROWS.length*100)}%) • Resets 12 AM IST`;
+      sheet.innerHTML = `<div style="font-weight:800;font-size:13px;color:var(--accent);">Daily Cozy Timetable (Shop + Self-Study)</div><table class="p-table"><thead><tr><th>Time</th><th>Focus Area</th><th style="text-align:right;">Done?</th></tr></thead><tbody>${rowsHtml}</tbody></table>`;
+    } else {
+      const rows = PLANNER_DATA[page] || [];
+      const ticks = JSON.parse(localStorage.getItem("neet_perm_ticks") || "{}");
+      let done = 0;
+      const rowsHtml = rows.map(([d, p, c, b], i) => {
+        const id = `${page}_${i}`; const isD = !!ticks[id]; if (isD) done++;
+        return `<tr><td style="font-family:'JetBrains Mono',monospace;font-weight:700;color:#fde68a;white-space:nowrap;">${d}</td><td><b style="color:#38bdf8;">P:</b> ${p}<br><b style="color:#fbbf24;">C:</b> ${c}<br><b style="color:#4ade80;">B:</b> ${b}</td><td style="text-align:right;"><button class="tick-btn ${isD?'done':''}" onclick="togglePermTick('${id}')">${isD?'✓':'☐'}</button></td></tr>`;
+      }).join("");
+      document.getElementById("planner-progress-txt").textContent = `${page.toUpperCase()} Permanent Progress: ${done}/${rows.length} (${Math.round(done/Math.max(1,rows.length)*100)}%)`;
+      sheet.innerHTML = `<div style="font-weight:800;font-size:13px;color:var(--accent);">One-Time Syllabus Tracker (${page.toUpperCase()})</div><table class="p-table"><thead><tr><th>Day</th><th>Physics • Chem • Bio</th><th style="text-align:right;">Tick</th></tr></thead><tbody>${rowsHtml}</tbody></table>`;
     }
   }
 
-  function scaleBattleBet(mult) {
-    const inp = document.getElementById("mb-bet-input");
-    const v = Math.max(1, Math.min(mbBalance, (parseFloat(inp.value) || 1) * mult));
-    inp.value = v.toFixed(2);
-    renderBattleMeta();
-  }
-
-  function placeBattleBet(side) {
-    if (mbPhase !== "betting" || mbMyBet) return;
-    const amt = parseFloat(document.getElementById("mb-bet-input").value) || 0;
-    if (amt <= 0 || amt > mbBalance) return;
-    mbBalance = +(mbBalance - amt).toFixed(2);
-    localStorage.setItem("mb_demo_bal", mbBalance);
-    mbMyBet = { side, amt };
-    document.getElementById("mb-btn-up").disabled = true;
-    document.getElementById("mb-btn-down").disabled = true;
-    renderBattleMeta();
-  }
-
-  function connectBattleWS() {
-    if (mbWs) { try { mbWs.close(); } catch {} }
-    mbPrices = [];
-    mbWs = new WebSocket(`wss://stream.binance.com:9443/ws/${mbCoin}@trade`);
-    mbWs.onmessage = (ev) => {
-      const data = JSON.parse(ev.data);
-      const px = parseFloat(data.p);
-      if (!px) return;
-      mbLivePrice = px;
-      mbPrices.push(px);
-      if (mbPrices.length > 90) mbPrices.shift();
-      const dec = px > 1000 ? 2 : (px > 10 ? 3 : 4);
-      document.getElementById("mb-live-price").textContent = px.toFixed(dec);
-      document.getElementById("mb-live-badge").textContent = px.toFixed(dec);
-      drawBattleCanvas();
-    };
-  }
-
-  function changeBattleCoin(coin) {
-    mbCoin = coin;
-    mbStrike = null;
-    connectBattleWS();
-  }
-
-  function drawBattleCanvas() {
-    const canvas = document.getElementById("mb-canvas");
-    if (!canvas) return;
-    const rect = canvas.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    const dpr = window.devicePixelRatio || 1;
-    if (canvas.width !== rect.width * dpr || canvas.height !== rect.height * dpr) {
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
-    }
-    const ctx = canvas.getContext("2d");
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const W = rect.width, H = rect.height;
-    ctx.clearRect(0, 0, W, H);
-    if (mbPrices.length < 2) return;
-
-    const all = mbStrike ? [...mbPrices, mbStrike] : mbPrices;
-    let min = Math.min(...all), max = Math.max(...all);
-    const pad = Math.max((max - min) * 0.25, mbLivePrice * 0.00004);
-    min -= pad; max += pad;
-    const yOf = p => H - ((p - min) / (max - min)) * H;
-
-    // Green above strike, Red below strike (like your video)
-    if (mbStrike) {
-      const sy = yOf(mbStrike);
-      const gTop = ctx.createLinearGradient(0, 0, 0, sy);
-      gTop.addColorStop(0, "rgba(34,197,94,0.34)");
-      gTop.addColorStop(1, "rgba(34,197,94,0.06)");
-      ctx.fillStyle = gTop;
-      ctx.fillRect(0, 0, W, Math.max(0, sy));
-
-      const gBot = ctx.createLinearGradient(0, sy, 0, H);
-      gBot.addColorStop(0, "rgba(239,68,68,0.06)");
-      gBot.addColorStop(1, "rgba(239,68,68,0.34)");
-      ctx.fillStyle = gBot;
-      ctx.fillRect(0, sy, W, Math.max(0, H - sy));
-
-      ctx.strokeStyle = "rgba(253,224,71,0.85)";
-      ctx.lineWidth = 1.2;
-      ctx.setLineDash([5, 4]);
-      ctx.beginPath(); ctx.moveTo(0, sy); ctx.lineTo(W, sy); ctx.stroke();
-      ctx.setLineDash([]);
-    }
-
-    // Live lime line
-    const stepX = (W - 76) / Math.max(1, mbPrices.length - 1);
-    ctx.strokeStyle = "#a3e635";
-    ctx.lineWidth = 2.2;
-    ctx.lineJoin = "round";
-    ctx.beginPath();
-    mbPrices.forEach((p, i) => {
-      const x = i * stepX, y = yOf(p);
-      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-    });
-    ctx.stroke();
-
-    // Glowing live dot
-    const lx = (mbPrices.length - 1) * stepX;
-    const ly = yOf(mbLivePrice);
-    ctx.fillStyle = "#ffffff";
-    ctx.beginPath(); ctx.arc(lx, ly, 4.5, 0, Math.PI * 2); ctx.fill();
-  }
-
-  function startMarketBattle() {
-    renderBattleMeta();
-    if (mbStarted) return;
-    mbStarted = true;
-    connectBattleWS();
-    document.getElementById("mb-bet-input").addEventListener("input", renderBattleMeta);
-
-    mbInterval = setInterval(() => {
-      mbTimer--;
-      const ring = document.getElementById("mb-timer-ring");
-      const phaseTxt = document.getElementById("mb-phase-txt");
-      const overlay = document.getElementById("mb-result-overlay");
-      document.getElementById("mb-timer-num").textContent = Math.max(0, mbTimer);
-
-      if (mbTimer <= 0) {
-        if (mbPhase === "betting") {
-          mbPhase = "live";
-          mbTimer = 10;
-          mbStrike = mbLivePrice;
-          ring.classList.add("live");
-          phaseTxt.textContent = "LIVE BATTLE";
-          phaseTxt.style.color = "#38bdf8";
-          const dec = mbStrike > 1000 ? 2 : 3;
-          document.getElementById("mb-strike-txt").textContent = `Strike: ${mbStrike.toFixed(dec)}`;
-          document.getElementById("mb-btn-up").disabled = true;
-          document.getElementById("mb-btn-down").disabled = true;
-        } else if (mbPhase === "live") {
-          mbPhase = "result";
-          mbTimer = 4;
-          const winner = mbLivePrice >= mbStrike ? "up" : "down";
-          mbHistory.push(winner);
-          if (mbHistory.length > 7) mbHistory.shift();
-          localStorage.setItem("mb_last7", JSON.stringify(mbHistory));
-
-          const resWin = document.getElementById("mb-res-winner");
-          resWin.textContent = winner.toUpperCase();
-          resWin.style.color = winner === "up" ? "#4ade80" : "#fb7185";
-          const dec = mbLivePrice > 1000 ? 2 : 3;
-          document.getElementById("mb-res-price").textContent = mbLivePrice.toFixed(dec);
-
-          const pnlEl = document.getElementById("mb-res-pnl");
-          if (mbMyBet) {
-            if (mbMyBet.side === winner) {
-              const winAmt = +(mbMyBet.amt * 1.9).toFixed(2);
-              mbBalance = +(mbBalance + winAmt).toFixed(2);
-              localStorage.setItem("mb_demo_bal", mbBalance);
-              pnlEl.textContent = `+$${winAmt.toFixed(2)} WON!`;
-              pnlEl.style.color = "#4ade80";
-            } else {
-              pnlEl.textContent = `-$${mbMyBet.amt.toFixed(2)}`;
-              pnlEl.style.color = "#fb7185";
-            }
-          } else {
-            pnlEl.textContent = "No bet this round";
-            pnlEl.style.color = "#94a3b8";
-          }
-          overlay.style.display = "flex";
-          phaseTxt.textContent = "SETTLED";
-          renderBattleMeta();
-        } else {
-          // Reset for next round
-          mbPhase = "betting";
-          mbTimer = 15;
-          mbStrike = null;
-          mbMyBet = null;
-          overlay.style.display = "none";
-          ring.classList.remove("live");
-          phaseTxt.textContent = "BETTING";
-          phaseTxt.style.color = "var(--accent)";
-          document.getElementById("mb-strike-txt").textContent = "Strike: --";
-          document.getElementById("mb-btn-up").disabled = false;
-          document.getElementById("mb-btn-down").disabled = false;
-        }
-      }
-    }, 1000);
-  }
-  
+  // Init
+  renderSymbolChips();
+  loadTradingViewChart();
+  updatePlannerClockAndDay();
 </script>
 </body>
 </html>
