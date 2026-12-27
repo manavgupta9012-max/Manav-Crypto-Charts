@@ -424,6 +424,187 @@
     }
 
     .vault-dock-btn:active { transform: scale(0.94); }
+
+/* GLASSMORPHIC TOPBAR DROPDOWN */
+    .glass-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 26px 6px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      outline: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a3e635' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 8px center;
+    }
+    .glass-select option {
+      background: #0e1216;
+      color: #f8fafc;
+    }
+
+    /* MARKET BATTLE ARENA (GLASS UI) */
+    .mb-card {
+      background: rgba(14, 18, 22, 0.68);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .mb-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .mb-bal-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 99px;
+      padding: 5px 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .mb-stats {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .mb-timer-ring {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(163, 230, 53, 0.08);
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 16px rgba(163, 230, 53, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      line-height: 1;
+    }
+    .mb-timer-ring.live {
+      border-color: #38bdf8;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.3);
+      background: rgba(56, 189, 248, 0.1);
+    }
+    .mb-dots {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      margin-top: 3px;
+    }
+    .mb-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #334155;
+    }
+    .mb-dot.up { background: #22c55e; box-shadow: 0 0 6px #22c55e; }
+    .mb-dot.down { background: #ef4444; box-shadow: 0 0 6px #ef4444; }
+    .mb-canvas-wrap {
+      position: relative;
+      height: 280px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(7, 10, 14, 0.85);
+      margin-bottom: 10px;
+    }
+    #mb-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .mb-live-badge {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: linear-gradient(135deg, #bef264, #84cc16);
+      color: #06080a;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 8px;
+      border-radius: 8px;
+      box-shadow: 0 4px 14px rgba(163, 230, 53, 0.4);
+      pointer-events: none;
+    }
+    .mb-result-overlay {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(6, 8, 10, 0.45);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 10;
+    }
+    .mb-result-card {
+      width: 78%;
+      background: rgba(16, 22, 28, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 18px;
+      padding: 18px 14px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+    }
+    .mb-bet-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .mb-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .mb-btn {
+      border: none;
+      border-radius: 13px;
+      padding: 11px 8px;
+      font-weight: 800;
+      font-size: 13px;
+      color: #06080a;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .mb-btn:active { transform: scale(0.96); }
+    .mb-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .mb-btn.up {
+      background: linear-gradient(135deg, #4ade80, #16a34a);
+      box-shadow: 0 6px 18px rgba(34, 197, 94, 0.3);
+    }
+    .mb-btn.down {
+      background: linear-gradient(135deg, #fb7185, #dc2626);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(239, 68, 68, 0.3);
+    }
+    .mb-btn small { font-size: 10px; font-weight: 600; opacity: 0.9; font-family: 'JetBrains Mono', monospace; }
+  
   </style>
 </head>
 <body>
@@ -444,16 +625,17 @@
       </div>
     </div>
 
-    <div class="feed-row" id="feed-row">
-      <button class="feed-btn active" data-feed="crypto">Crypto</button>
-      <button class="feed-btn" data-feed="stocks">Stocks</button>
-      <button class="feed-btn" data-feed="indices">Indices</button>
-      <button class="feed-btn" data-feed="forex">Forex</button>
-      <button class="feed-btn" data-feed="metals">Metals</button>
-      <button class="feed-btn" data-feed="commodities">Commodities</button>
+   <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+      <select class="glass-select" id="feed-select" onchange="switchFeedFromDropdown(this.value)">
+        <option value="crypto">Crypto</option>
+        <option value="stocks">Stocks</option>
+        <option value="indices">Indices</option>
+        <option value="forex">Forex</option>
+        <option value="metals">Metals</option>
+        <option value="commodities">Commodities</option>
+      </select>
+      <div class="sym-row" id="sym-row" style="flex:1;margin-bottom:0;"></div>
     </div>
-
-    <div class="sym-row" id="sym-row"></div>
 
     <div class="tf-row" id="tf-row">
       <button class="tf-btn" data-tf="1">1m</button>
@@ -524,6 +706,84 @@
         <div class="widget-box" id="tv-ta-box" style="height:430px;"></div>
       </div>
     </section>
+   
+    <!-- TAB: LIVE MARKET BATTLE (BINANCE WEBSOCKET BTC / ETH / SOL) -->
+    <section id="view-battle" class="view">
+      <div class="panel">
+        <div class="mb-card">
+          <div class="mb-top">
+            <select class="glass-select" id="mb-coin-select" onchange="changeBattleCoin(this.value)">
+              <option value="btcusdt">BTC / USDT</option>
+              <option value="ethusdt">ETH / USDT</option>
+              <option value="solusdt">SOL / USDT</option>
+            </select>
+            <div class="mb-bal-pill">
+              <span style="color:#a3e635;">●</span>
+              <span id="mb-bal-txt">100.00</span>
+              <span style="color:var(--muted);font-size:10px;">DEMO</span>
+            </div>
+          </div>
+
+          <div class="mb-stats">
+            <div>
+              <div style="font-size:10px;color:var(--muted);font-weight:600;">LIVE PRICE</div>
+              <div id="mb-live-price" style="font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:800;">--</div>
+              <div style="display:flex;align-items:center;gap:6px;margin-top:2px;">
+                <span style="font-size:10px;color:var(--muted);">Last 7</span>
+                <div class="mb-dots" id="mb-last7"></div>
+              </div>
+            </div>
+
+            <div class="mb-timer-ring" id="mb-timer-ring">
+              <span id="mb-timer-num" style="font-size:16px;font-weight:800;">15</span>
+              <span id="mb-timer-lbl" style="font-size:7.5px;color:var(--muted);font-weight:700;">SEC</span>
+            </div>
+
+            <div style="text-align:right;">
+              <div style="font-size:10px;color:var(--muted);font-weight:600;">PHASE</div>
+              <div id="mb-phase-txt" style="font-size:12px;font-weight:800;color:var(--accent);">BETTING</div>
+              <div id="mb-strike-txt" style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#fde68a;margin-top:2px;">Strike: --</div>
+            </div>
+          </div>
+
+          <div class="mb-canvas-wrap">
+            <canvas id="mb-canvas"></canvas>
+            <div class="mb-live-badge" id="mb-live-badge">--</div>
+
+            <div class="mb-result-overlay" id="mb-result-overlay">
+              <div class="mb-result-card">
+                <div style="font-size:11px;color:var(--muted);font-weight:600;">Round Result</div>
+                <div id="mb-res-winner" style="font-size:28px;font-weight:800;margin:4px 0;">UP</div>
+                <div style="font-size:11px;color:#cbd5e1;font-weight:700;margin-bottom:8px;">WIN</div>
+                <div style="font-size:11px;color:var(--muted);">Settlement Price</div>
+                <div id="mb-res-price" style="font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:800;color:#fff;margin-bottom:8px;">--</div>
+                <div id="mb-res-pnl" style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;margin-bottom:6px;"></div>
+                <div style="font-size:10.5px;color:var(--muted);">⏱ Next Round Starting Soon...</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-bet-row">
+            <input id="mb-bet-input" type="number" step="0.5" min="1" value="5"
+              style="min-width:0;width:100%;background:#07090b;border:1px solid var(--border-strong);color:#fff;padding:9px 11px;border-radius:11px;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;outline:none;" />
+            <button onclick="scaleBattleBet(0.5)" class="glass-select" style="padding:0 12px;background-image:none;">1/2</button>
+            <button onclick="scaleBattleBet(2)" class="glass-select" style="padding:0 12px;background-image:none;">2x</button>
+          </div>
+
+          <div class="mb-actions">
+            <button class="mb-btn up" id="mb-btn-up" onclick="placeBattleBet('up')">
+              <span>↑ Up</span>
+              <small id="mb-up-payout">Est. $9.50</small>
+            </button>
+            <button class="mb-btn down" id="mb-btn-down" onclick="placeBattleBet('down')">
+              <span>↓ Down</span>
+              <small id="mb-down-payout">Est. $9.50</small>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    
     <!-- TAB 5: PRIVATE INVESTMENT & CAPITAL VAULT (24H PASSWORD ONLY) -->
     <section id="view-vault" class="view">
       <div class="panel" id="vault-lock-card">
@@ -596,7 +856,7 @@
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18z"/></svg>
         Markets
       </button>
-      <button class="nav-btn" onclick="openView('analyze', this)">
+      <button class="nav-btn" onclick="openView('battle', this)">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
         Analyze
       </button>
@@ -1071,6 +1331,233 @@
     });
     if (res.ok) renderVaultDashboard(await res.json());
   }
+
+function switchFeedFromDropdown(feedKey) {
+    currentFeed = feedKey;
+    currentSymbol = FEEDS[currentFeed].items[0].tv;
+    renderSymbolChips();
+    loadTradingViewChart();
+  }
+
+  // Hook Battle init into openView
+  const _origOpenView = openView;
+  openView = function(name, btn) {
+    _origOpenView(name, btn);
+    if (name === "battle") startMarketBattle();
+  };
+
+  // --- REAL BINANCE WEBSOCKET MARKET BATTLE ENGINE ---
+  let mbWs = null;
+  let mbCoin = "btcusdt";
+  let mbPrices = [];
+  let mbLivePrice = 0;
+  let mbPhase = "betting"; // betting (15s) -> live (10s) -> result (4s)
+  let mbTimer = 15;
+  let mbStrike = null;
+  let mbMyBet = null; // {side: 'up'|'down', amt: number}
+  let mbBalance = parseFloat(localStorage.getItem("mb_demo_bal") || "100");
+  let mbHistory = JSON.parse(localStorage.getItem("mb_last7") || "[]");
+  let mbInterval = null;
+  let mbStarted = false;
+
+  function renderBattleMeta() {
+    document.getElementById("mb-bal-txt").textContent = mbBalance.toFixed(2);
+    const betVal = Math.max(0.5, parseFloat(document.getElementById("mb-bet-input").value) || 0);
+    document.getElementById("mb-up-payout").textContent = `Est. $${(betVal * 1.9).toFixed(2)}`;
+    document.getElementById("mb-down-payout").textContent = `Est. $${(betVal * 1.9).toFixed(2)}`;
+    const dots = document.getElementById("mb-last7");
+    dots.innerHTML = "";
+    for (let i = 0; i < 7; i++) {
+      const d = document.createElement("span");
+      const h = mbHistory[mbHistory.length - 7 + i];
+      d.className = "mb-dot" + (h ? " " + h : "");
+      dots.appendChild(d);
+    }
+  }
+
+  function scaleBattleBet(mult) {
+    const inp = document.getElementById("mb-bet-input");
+    const v = Math.max(1, Math.min(mbBalance, (parseFloat(inp.value) || 1) * mult));
+    inp.value = v.toFixed(2);
+    renderBattleMeta();
+  }
+
+  function placeBattleBet(side) {
+    if (mbPhase !== "betting" || mbMyBet) return;
+    const amt = parseFloat(document.getElementById("mb-bet-input").value) || 0;
+    if (amt <= 0 || amt > mbBalance) return;
+    mbBalance = +(mbBalance - amt).toFixed(2);
+    localStorage.setItem("mb_demo_bal", mbBalance);
+    mbMyBet = { side, amt };
+    document.getElementById("mb-btn-up").disabled = true;
+    document.getElementById("mb-btn-down").disabled = true;
+    renderBattleMeta();
+  }
+
+  function connectBattleWS() {
+    if (mbWs) { try { mbWs.close(); } catch {} }
+    mbPrices = [];
+    mbWs = new WebSocket(`wss://stream.binance.com:9443/ws/${mbCoin}@trade`);
+    mbWs.onmessage = (ev) => {
+      const data = JSON.parse(ev.data);
+      const px = parseFloat(data.p);
+      if (!px) return;
+      mbLivePrice = px;
+      mbPrices.push(px);
+      if (mbPrices.length > 90) mbPrices.shift();
+      const dec = px > 1000 ? 2 : (px > 10 ? 3 : 4);
+      document.getElementById("mb-live-price").textContent = px.toFixed(dec);
+      document.getElementById("mb-live-badge").textContent = px.toFixed(dec);
+      drawBattleCanvas();
+    };
+  }
+
+  function changeBattleCoin(coin) {
+    mbCoin = coin;
+    mbStrike = null;
+    connectBattleWS();
+  }
+
+  function drawBattleCanvas() {
+    const canvas = document.getElementById("mb-canvas");
+    if (!canvas) return;
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const dpr = window.devicePixelRatio || 1;
+    if (canvas.width !== rect.width * dpr || canvas.height !== rect.height * dpr) {
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+    }
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const W = rect.width, H = rect.height;
+    ctx.clearRect(0, 0, W, H);
+    if (mbPrices.length < 2) return;
+
+    const all = mbStrike ? [...mbPrices, mbStrike] : mbPrices;
+    let min = Math.min(...all), max = Math.max(...all);
+    const pad = Math.max((max - min) * 0.25, mbLivePrice * 0.00004);
+    min -= pad; max += pad;
+    const yOf = p => H - ((p - min) / (max - min)) * H;
+
+    // Green above strike, Red below strike (like your video)
+    if (mbStrike) {
+      const sy = yOf(mbStrike);
+      const gTop = ctx.createLinearGradient(0, 0, 0, sy);
+      gTop.addColorStop(0, "rgba(34,197,94,0.34)");
+      gTop.addColorStop(1, "rgba(34,197,94,0.06)");
+      ctx.fillStyle = gTop;
+      ctx.fillRect(0, 0, W, Math.max(0, sy));
+
+      const gBot = ctx.createLinearGradient(0, sy, 0, H);
+      gBot.addColorStop(0, "rgba(239,68,68,0.06)");
+      gBot.addColorStop(1, "rgba(239,68,68,0.34)");
+      ctx.fillStyle = gBot;
+      ctx.fillRect(0, sy, W, Math.max(0, H - sy));
+
+      ctx.strokeStyle = "rgba(253,224,71,0.85)";
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath(); ctx.moveTo(0, sy); ctx.lineTo(W, sy); ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    // Live lime line
+    const stepX = (W - 76) / Math.max(1, mbPrices.length - 1);
+    ctx.strokeStyle = "#a3e635";
+    ctx.lineWidth = 2.2;
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    mbPrices.forEach((p, i) => {
+      const x = i * stepX, y = yOf(p);
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+
+    // Glowing live dot
+    const lx = (mbPrices.length - 1) * stepX;
+    const ly = yOf(mbLivePrice);
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath(); ctx.arc(lx, ly, 4.5, 0, Math.PI * 2); ctx.fill();
+  }
+
+  function startMarketBattle() {
+    renderBattleMeta();
+    if (mbStarted) return;
+    mbStarted = true;
+    connectBattleWS();
+    document.getElementById("mb-bet-input").addEventListener("input", renderBattleMeta);
+
+    mbInterval = setInterval(() => {
+      mbTimer--;
+      const ring = document.getElementById("mb-timer-ring");
+      const phaseTxt = document.getElementById("mb-phase-txt");
+      const overlay = document.getElementById("mb-result-overlay");
+      document.getElementById("mb-timer-num").textContent = Math.max(0, mbTimer);
+
+      if (mbTimer <= 0) {
+        if (mbPhase === "betting") {
+          mbPhase = "live";
+          mbTimer = 10;
+          mbStrike = mbLivePrice;
+          ring.classList.add("live");
+          phaseTxt.textContent = "LIVE BATTLE";
+          phaseTxt.style.color = "#38bdf8";
+          const dec = mbStrike > 1000 ? 2 : 3;
+          document.getElementById("mb-strike-txt").textContent = `Strike: ${mbStrike.toFixed(dec)}`;
+          document.getElementById("mb-btn-up").disabled = true;
+          document.getElementById("mb-btn-down").disabled = true;
+        } else if (mbPhase === "live") {
+          mbPhase = "result";
+          mbTimer = 4;
+          const winner = mbLivePrice >= mbStrike ? "up" : "down";
+          mbHistory.push(winner);
+          if (mbHistory.length > 7) mbHistory.shift();
+          localStorage.setItem("mb_last7", JSON.stringify(mbHistory));
+
+          const resWin = document.getElementById("mb-res-winner");
+          resWin.textContent = winner.toUpperCase();
+          resWin.style.color = winner === "up" ? "#4ade80" : "#fb7185";
+          const dec = mbLivePrice > 1000 ? 2 : 3;
+          document.getElementById("mb-res-price").textContent = mbLivePrice.toFixed(dec);
+
+          const pnlEl = document.getElementById("mb-res-pnl");
+          if (mbMyBet) {
+            if (mbMyBet.side === winner) {
+              const winAmt = +(mbMyBet.amt * 1.9).toFixed(2);
+              mbBalance = +(mbBalance + winAmt).toFixed(2);
+              localStorage.setItem("mb_demo_bal", mbBalance);
+              pnlEl.textContent = `+$${winAmt.toFixed(2)} WON!`;
+              pnlEl.style.color = "#4ade80";
+            } else {
+              pnlEl.textContent = `-$${mbMyBet.amt.toFixed(2)}`;
+              pnlEl.style.color = "#fb7185";
+            }
+          } else {
+            pnlEl.textContent = "No bet this round";
+            pnlEl.style.color = "#94a3b8";
+          }
+          overlay.style.display = "flex";
+          phaseTxt.textContent = "SETTLED";
+          renderBattleMeta();
+        } else {
+          // Reset for next round
+          mbPhase = "betting";
+          mbTimer = 15;
+          mbStrike = null;
+          mbMyBet = null;
+          overlay.style.display = "none";
+          ring.classList.remove("live");
+          phaseTxt.textContent = "BETTING";
+          phaseTxt.style.color = "var(--accent)";
+          document.getElementById("mb-strike-txt").textContent = "Strike: --";
+          document.getElementById("mb-btn-up").disabled = false;
+          document.getElementById("mb-btn-down").disabled = false;
+        }
+      }
+    }, 1000);
+  }
+  
 </script>
 </body>
 </html>
