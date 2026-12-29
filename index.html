@@ -3,32 +3,41 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=yes" />
-  <title>Manav Market Terminal</title>
+  <title>Manav Market Terminal // Maximalist Deck</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #050709;
-      --glass: rgba(14, 19, 25, 0.72);
-      --glass-strong: rgba(16, 22, 29, 0.88);
-      --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.16);
+      --bg: #04060a;
+      --surface: #0b1018;
+      --glass: rgba(11, 16, 25, 0.80);
+      --glass-strong: rgba(14, 21, 33, 0.94);
+      --border: rgba(56, 189, 248, 0.22);
+      --border-lime: rgba(163, 230, 53, 0.42);
+      --border-strong: rgba(255, 255, 255, 0.18);
       --text: #f8fafc;
-      --muted: #8b9bb0;
+      --muted: #8fa3bd;
       --accent: #a3e635;
-      --accent-soft: rgba(163, 230, 53, 0.14);
-      --danger: #f87171;
-      --blue: #38bdf8;
+      --accent-glow: rgba(163, 230, 53, 0.35);
+      --accent-soft: rgba(163, 230, 53, 0.16);
+      --cyan: #22d3ee;
+      --cyan-soft: rgba(34, 211, 238, 0.14);
+      --gold: #fbbf24;
+      --danger: #f43f5e;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
-      background:
-        radial-gradient(circle at 10% 0%, rgba(163, 230, 53, 0.09), transparent 38%),
-        radial-gradient(circle at 90% 100%, rgba(56, 189, 248, 0.08), transparent 40%),
-        var(--bg);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(34, 211, 238, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 211, 238, 0.035) 1px, transparent 1px),
+        radial-gradient(circle at 8% 0%, rgba(163, 230, 53, 0.16), transparent 36%),
+        radial-gradient(circle at 92% 18%, rgba(34, 211, 238, 0.15), transparent 38%),
+        radial-gradient(circle at 50% 100%, rgba(251, 191, 36, 0.08), transparent 45%);
+      background-size: 28px 28px, 28px 28px, 100% 100%, 100% 100%, 100% 100%;
       color: var(--text);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       height: 100vh;
@@ -38,72 +47,109 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* GLASS TOP BAR */
+    /* MAXIMALIST COMMAND TOPBAR */
     .topbar {
-      background: rgba(8, 12, 16, 0.76);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(9, 14, 22, 0.94), rgba(6, 9, 15, 0.86));
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1.5px solid var(--border);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(163, 230, 53, 0.18);
       padding: 10px 12px 9px;
       flex-shrink: 0;
       z-index: 40;
+      position: relative;
     }
+    .topbar::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--cyan), var(--gold), var(--accent));
+      background-size: 200% 100%;
+      animation: shimmer 6s linear infinite;
+    }
+    @keyframes shimmer { 0% { background-position: 0% 0; } 100% { background-position: 200% 0; } }
+
     .top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-    .brand { display: flex; align-items: center; gap: 7px; font-weight: 800; font-size: 13px; letter-spacing: -0.2px; }
-    .brand-dot {
-      width: 7px; height: 7px; border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 10px var(--accent), 0 0 18px rgba(163, 230, 53, 0.35);
-      animation: pulse 2.2s infinite ease-in-out;
+    .brand {
+      display: flex; align-items: center; gap: 8px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700; font-size: 13.5px; letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow: 0 0 16px rgba(34, 211, 238, 0.4);
     }
-    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:.55;transform:scale(.82);} }
+    .brand-dot {
+      width: 9px; height: 9px; border-radius: 3px;
+      transform: rotate(45deg);
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent), 0 0 22px var(--accent-glow);
+      animation: pulse 2s infinite ease-in-out;
+    }
+    @keyframes pulse { 0%,100%{opacity:1;transform:rotate(45deg) scale(1);} 50%{opacity:.5;transform:rotate(45deg) scale(.8);} }
 
     .countdown-pill {
-      display: inline-flex; align-items: center; gap: 5px;
-      background: rgba(251, 191, 36, 0.09);
-      border: 1px solid rgba(251, 191, 36, 0.3);
+      display: inline-flex; align-items: center; gap: 6px;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.16), rgba(245, 158, 11, 0.06));
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.12);
       color: #fde68a;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px; font-weight: 700;
-      padding: 4px 9px; border-radius: 99px;
+      font-size: 10.5px; font-weight: 800;
+      padding: 4px 10px; border-radius: 99px;
+      letter-spacing: 0.4px;
     }
 
     .glass-select {
       appearance: none; -webkit-appearance: none;
-      background: rgba(255, 255, 255, 0.07);
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.14), rgba(15, 23, 42, 0.9));
       backdrop-filter: blur(14px);
-      border: 1px solid var(--border-strong);
-      color: var(--text);
-      font-family: 'Inter', sans-serif;
+      border: 1px solid var(--border);
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
       font-size: 11px; font-weight: 700;
       padding: 6px 24px 6px 10px;
       border-radius: 10px; cursor: pointer; outline: none;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24' fill='none' stroke='%23a3e635' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
       background-repeat: no-repeat; background-position: right 7px center;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
     }
-    .glass-select option { background: #0e1216; color: #f8fafc; }
+    .glass-select option { background: #0b1018; color: #f8fafc; }
 
-    .sym-row, .tf-row { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; align-items: center; }
+    .sym-row, .tf-row { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; align-items: center; }
     .sym-row::-webkit-scrollbar, .tf-row::-webkit-scrollbar { display: none; }
 
     .chip {
-      background: rgba(255, 255, 255, 0.045);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       color: #cbd5e1;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px; font-weight: 600;
-      padding: 4px 10px; border-radius: 8px;
+      font-size: 10.5px; font-weight: 700;
+      padding: 4.5px 11px; border-radius: 9px;
       white-space: nowrap; cursor: pointer;
+      transition: all 0.15s ease;
     }
-    .chip.active { background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.45); color: #fff; }
+    .chip.active {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.28), rgba(56, 189, 248, 0.12));
+      border-color: var(--cyan);
+      color: #fff;
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.28);
+    }
 
     .tf-btn {
-      background: transparent; border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid transparent;
       color: var(--muted); font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px; font-weight: 600;
-      padding: 3px 8px; border-radius: 6px; cursor: pointer; white-space: nowrap;
+      font-size: 10.5px; font-weight: 700;
+      padding: 3.5px 9px; border-radius: 7px; cursor: pointer; white-space: nowrap;
+      transition: all 0.14s ease;
     }
-    .tf-btn.active { background: rgba(255, 255, 255, 0.08); border-color: var(--border-strong); color: #fff; }
+    .tf-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: 0 0 12px rgba(163, 230, 53, 0.2);
+    }
 
     /* MAIN VIEWS */
     .content { flex: 1; position: relative; overflow: hidden; }
@@ -111,154 +157,208 @@
       position: absolute; inset: 0;
       display: none; flex-direction: column;
       overflow-y: auto;
-      padding-bottom: 90px;
+      padding-bottom: 96px;
     }
-    .view.active { display: flex; animation: fadeIn 0.2s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    .view.active { display: flex; animation: fadeIn 0.22s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
     #tv-chart-box { flex: 1; width: 100%; min-height: 360px; background: var(--bg); }
 
-    .panel { padding: 13px; display: flex; flex-direction: column; gap: 11px; }
-    .panel-title { font-size: 15px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; }
-    .panel-sub { font-size: 11px; color: var(--muted); font-weight: 500; }
+    .panel { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .panel-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px; font-weight: 700; letter-spacing: 0.3px;
+      display: flex; justify-content: space-between; align-items: center;
+      text-transform: uppercase;
+    }
+    .panel-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px; color: var(--cyan); font-weight: 700;
+      background: var(--cyan-soft); border: 1px solid rgba(34, 211, 238, 0.32);
+      padding: 3px 8px; border-radius: 99px;
+    }
 
     .glass-card {
-      background: var(--glass);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      background: linear-gradient(155deg, rgba(16, 23, 36, 0.88), rgba(8, 12, 20, 0.90));
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 13px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+    .glass-card.hero-lime {
+      border: 1.5px solid var(--border-lime);
+      background: linear-gradient(140deg, rgba(18, 30, 22, 0.92), rgba(9, 16, 24, 0.94));
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 28px rgba(163, 230, 53, 0.12);
     }
 
     .add-row { display: flex; gap: 7px; }
     .add-row input, .g-input {
       min-width: 0; width: 100%;
-      background: rgba(6, 9, 12, 0.85);
-      border: 1px solid var(--border-strong);
+      background: rgba(4, 7, 12, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       color: var(--text);
-      padding: 9px 10px;
-      border-radius: 10px;
+      padding: 10px 11px;
+      border-radius: 11px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px; outline: none;
+      font-size: 11.5px; font-weight: 600; outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .add-row input:focus, .g-input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.25);
     }
     .add-row button {
-      background: linear-gradient(135deg, #a3e635, #65a30d);
-      color: #06080a; border: none; border-radius: 10px;
-      padding: 0 14px; font-weight: 800; font-size: 12px; cursor: pointer; white-space: nowrap;
+      background: linear-gradient(135deg, #a3e635, #22d3ee);
+      color: #04060a; border: none; border-radius: 11px;
+      padding: 0 15px; font-weight: 800; font-size: 12px; cursor: pointer; white-space: nowrap;
+      box-shadow: 0 0 18px rgba(163, 230, 53, 0.28);
     }
 
     .wl-item {
-      background: var(--glass);
+      background: linear-gradient(135deg, rgba(16, 23, 36, 0.88), rgba(10, 14, 22, 0.9));
       border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
       border-radius: 14px; padding: 12px 14px;
       display: flex; align-items: center; justify-content: space-between; cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
     }
     .wl-del {
-      background: rgba(248, 113, 113, 0.12);
-      border: 1px solid rgba(248, 113, 113, 0.3);
-      color: var(--danger); border-radius: 8px;
-      padding: 5px 9px; font-size: 11px; font-weight: 700; cursor: pointer;
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(244, 63, 94, 0.42);
+      color: #fda4af; border-radius: 9px;
+      padding: 5px 10px; font-size: 10.5px; font-weight: 800; cursor: pointer;
+      text-transform: uppercase;
     }
 
     .widget-box {
-      background: var(--glass); border: 1px solid var(--border);
-      border-radius: 14px; overflow: hidden; min-height: 360px;
+      background: var(--glass);
+      border: 1.5px solid var(--border);
+      border-radius: 16px; overflow: hidden; min-height: 360px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
     }
 
-    /* FLOATING GLASS DOCK (MAIN vs EXCLUSIVE VAULT DOCK) */
+    /* MAXIMALIST FLOATING GLASS DOCKS */
     .dock-shell {
       position: fixed; bottom: 12px; left: 12px; right: 12px;
       display: flex; align-items: center; gap: 9px; z-index: 500;
     }
     .bottom-nav {
-      flex: 1; height: 58px;
-      background: rgba(12, 16, 22, 0.82);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border: 1px solid var(--border-strong);
-      border-radius: 18px;
+      flex: 1; height: 60px;
+      background: linear-gradient(180deg, rgba(15, 22, 34, 0.92), rgba(7, 10, 16, 0.95));
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
       display: grid; grid-template-columns: repeat(4, 1fr);
-      padding: 4px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      padding: 5px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.68), 0 0 22px rgba(34, 211, 238, 0.12);
     }
     .vault-nav {
-      flex: 1; height: 58px;
-      background: rgba(12, 18, 20, 0.88);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border: 1px solid rgba(163, 230, 53, 0.32);
-      border-radius: 18px;
+      flex: 1; height: 60px;
+      background: linear-gradient(180deg, rgba(14, 24, 20, 0.95), rgba(7, 12, 12, 0.96));
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      border: 1.5px solid var(--border-lime);
+      border-radius: 20px;
       display: grid; grid-template-columns: repeat(3, 1fr);
-      padding: 4px; gap: 4px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+      padding: 5px; gap: 4px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.72), 0 0 26px rgba(163, 230, 53, 0.18);
     }
     .nav-btn {
-      background: transparent; border: 1px solid transparent; border-radius: 13px;
-      color: var(--muted); font-size: 10px; font-weight: 700;
+      background: transparent; border: 1px solid transparent; border-radius: 14px;
+      color: var(--muted); font-size: 9.8px; font-weight: 800; letter-spacing: 0.3px;
+      text-transform: uppercase;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
       cursor: pointer; transition: all 0.16s ease;
     }
-    .nav-btn svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-    .nav-btn.active { background: var(--accent-soft); border-color: rgba(163, 230, 53, 0.32); color: var(--accent); }
-    .nav-btn.quit { color: #fca5a5; background: rgba(248, 113, 113, 0.1); border-color: rgba(248, 113, 113, 0.25); }
+    .nav-btn svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .nav-btn.active {
+      background: linear-gradient(135deg, rgba(163, 230, 53, 0.22), rgba(34, 211, 238, 0.12));
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: 0 0 14px rgba(163, 230, 53, 0.2);
+    }
+    .nav-btn.quit {
+      color: #fda4af;
+      background: rgba(244, 63, 94, 0.14);
+      border-color: rgba(244, 63, 94, 0.38);
+    }
 
     .vault-dock-btn {
-      width: 58px; height: 58px; flex-shrink: 0; border-radius: 18px;
-      border: 1px solid rgba(163, 230, 53, 0.45);
-      background: linear-gradient(145deg, rgba(22, 32, 20, 0.94), rgba(10, 14, 12, 0.96));
-      color: var(--accent); font-size: 9.5px; font-weight: 800;
+      width: 60px; height: 60px; flex-shrink: 0; border-radius: 20px;
+      border: 1.5px solid var(--accent);
+      background: linear-gradient(145deg, rgba(24, 38, 22, 0.96), rgba(8, 14, 16, 0.98));
+      color: var(--accent); font-size: 9.5px; font-weight: 800; letter-spacing: 0.4px;
+      text-transform: uppercase;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-      cursor: pointer; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65), 0 0 22px rgba(163, 230, 53, 0.28);
     }
-    .vault-dock-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
+    .vault-dock-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2.1; }
 
     /* PLANNER STYLES */
     .planner-zoom-wrap {
       overflow-x: auto; overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      border-radius: 14px;
+      border-radius: 16px;
     }
-    .planner-sheet {
-      transform-origin: top left;
-      transition: transform 0.15s ease;
-    }
+    .planner-sheet { transform-origin: top left; transition: transform 0.15s ease; }
     .p-table { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 8px; }
     .p-table th {
-      text-align: left; color: var(--accent); font-weight: 700; font-size: 10px;
-      text-transform: uppercase; padding: 7px 6px; border-bottom: 1px solid var(--border-strong);
-      background: rgba(163, 230, 53, 0.06);
+      text-align: left; color: var(--accent); font-weight: 800; font-size: 10px;
+      text-transform: uppercase; padding: 8px 6px; border-bottom: 1.5px solid var(--border-lime);
+      background: rgba(163, 230, 53, 0.09); letter-spacing: 0.4px;
     }
     .p-table td {
-      padding: 8px 6px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.35;
+      padding: 8px 6px; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      vertical-align: top; line-height: 1.38;
     }
     .tick-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-      min-width: 54px; padding: 5px 8px; border-radius: 8px;
+      min-width: 56px; padding: 5px 8px; border-radius: 9px;
       border: 1px solid var(--border-strong);
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.06);
       color: #cbd5e1; font-size: 10.5px; font-weight: 700; cursor: pointer;
     }
     .tick-btn.done {
-      background: rgba(163, 230, 53, 0.22);
+      background: rgba(163, 230, 53, 0.25);
       border-color: var(--accent);
       color: var(--accent);
+      box-shadow: 0 0 12px rgba(163, 230, 53, 0.22);
     }
     .day-pill {
       display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: #bae6fd; font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px; font-weight: 700;
-      padding: 4px 10px; border-radius: 99px;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(56, 189, 248, 0.08));
+      border: 1px solid rgba(34, 211, 238, 0.5);
+      color: #e0f2fe; font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px; font-weight: 800;
+      padding: 4px 11px; border-radius: 99px;
     }
     .p-tab-btn {
-      background: rgba(255,255,255,0.06); border: 1px solid var(--border);
-      color: var(--muted); font-size: 11px; font-weight: 700;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
+      color: var(--muted); font-size: 10.5px; font-weight: 800;
       padding: 6px 10px; border-radius: 9px; white-space: nowrap; cursor: pointer;
     }
-    .p-tab-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .p-tab-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: 0 0 12px rgba(163, 230, 53, 0.2);
+    }
+
+    .kpi-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 10px;
+    }
+    .kpi-tile {
+      background: rgba(4, 7, 12, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+    }
   </style>
 </head>
 <body>
@@ -271,18 +371,18 @@
         <span id="header-title">BTCUSDT.P · BINANCE</span>
       </div>
       <div style="display:flex;align-items:center;gap:6px;">
-        <div class="countdown-pill"><span>BAR</span><span id="bar-countdown">00:00</span></div>
+        <div class="countdown-pill"><span>◈ BAR</span><span id="bar-countdown">00:00</span></div>
         <button class="glass-select" onclick="openSearchModal()" style="padding:4px 9px;background-image:none;">🔎</button>
       </div>
     </div>
     <div style="display:flex;align-items:center;gap:7px;margin-bottom:7px;">
       <select class="glass-select" id="feed-select" onchange="switchFeedFromDropdown(this.value)">
-        <option value="crypto">Crypto</option>
-        <option value="stocks">Stocks</option>
-        <option value="indices">Indices</option>
-        <option value="forex">Forex</option>
-        <option value="metals">Metals</option>
-        <option value="commodities">Commodities</option>
+        <option value="crypto">CRYPTO</option>
+        <option value="stocks">STOCKS</option>
+        <option value="indices">INDICES</option>
+        <option value="forex">FOREX</option>
+        <option value="metals">METALS</option>
+        <option value="commodities">COMMODITIES</option>
       </select>
       <div class="sym-row" id="sym-row" style="flex:1;"></div>
     </div>
@@ -299,11 +399,12 @@
   </header>
 
   <!-- SEARCH MODAL -->
-  <div id="search-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.72);backdrop-filter:blur(6px);z-index:999;align-items:flex-start;justify-content:center;padding:70px 16px 0;" onclick="if(event.target===this) closeSearchModal()">
-    <div class="glass-card" style="width:100%;max-width:420px;">
+  <div id="search-modal" style="display:none;position:fixed;inset:0;background:rgba(2,4,8,0.8);backdrop-filter:blur(8px);z-index:999;align-items:flex-start;justify-content:center;padding:70px 16px 0;" onclick="if(event.target===this) closeSearchModal()">
+    <div class="glass-card hero-lime" style="width:100%;max-width:420px;">
+      <div style="font-size:11px;font-weight:800;color:var(--cyan);letter-spacing:0.6px;margin-bottom:8px;">✦ JUMP TO ANY TICKER</div>
       <div class="add-row">
         <input id="tv-search-input" placeholder="e.g. BINANCE:SOLUSDT.P, OANDA:XAUUSD" onkeydown="if(event.key==='Enter') submitSearchSymbol()" />
-        <button onclick="submitSearchSymbol()">Go</button>
+        <button onclick="submitSearchSymbol()">GO</button>
       </div>
     </div>
   </div>
@@ -318,19 +419,21 @@
     <!-- TAB 2: WATCHLIST -->
     <section id="view-watchlist" class="view">
       <div class="panel">
-        <div class="panel-title"><span>Custom Watchlist</span><span class="panel-sub">Swipe or tap</span></div>
-        <div class="add-row">
-          <input id="wl-input" placeholder="e.g. BINANCE:SOLUSDT.P" />
-          <button onclick="addWatchlistItem()">+ Add</button>
+        <div class="panel-title"><span>✦ Watchlist Deck</span><span class="panel-sub">SWIPE OR TAP</span></div>
+        <div class="glass-card">
+          <div class="add-row">
+            <input id="wl-input" placeholder="e.g. BINANCE:SOLUSDT.P" />
+            <button onclick="addWatchlistItem()">+ ADD</button>
+          </div>
         </div>
-        <div id="wl-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+        <div id="wl-list" style="display:flex;flex-direction:column;gap:9px;"></div>
       </div>
     </section>
 
     <!-- TAB 3: MARKETS -->
     <section id="view-markets" class="view">
       <div class="panel">
-        <div class="panel-title"><span>Global Crypto Markets</span><span class="panel-sub">Live Screener & Heatmap</span></div>
+        <div class="panel-title"><span>✦ Global Markets</span><span class="panel-sub">LIVE SCREENER</span></div>
         <div class="widget-box" id="tv-screener-box" style="height:400px;"></div>
         <div class="widget-box" id="tv-heatmap-box" style="height:350px;"></div>
       </div>
@@ -339,7 +442,7 @@
     <!-- TAB 4: ANALYZE -->
     <section id="view-analyze" class="view">
       <div class="panel">
-        <div class="panel-title"><span>Technical Overview</span><span class="panel-sub" id="ta-pair-label">BINANCE:BTCUSDT.P</span></div>
+        <div class="panel-title"><span>✦ Technical Radar</span><span class="panel-sub" id="ta-pair-label">BINANCE:BTCUSDT.P</span></div>
         <div class="widget-box" id="tv-ta-box" style="height:430px;"></div>
       </div>
     </section>
@@ -348,75 +451,73 @@
     <section id="view-vault" class="view">
       <!-- LOCK SCREEN -->
       <div class="panel" id="vault-lock-card">
-        <div class="glass-card" style="padding:26px 18px;text-align:center;">
-          <div style="font-size:36px;margin-bottom:8px;">🔐</div>
-          <div style="font-size:17px;font-weight:800;">Private Capital Vault</div>
+        <div class="glass-card hero-lime" style="padding:28px 18px;text-align:center;">
+          <div style="font-size:40px;margin-bottom:8px;">🔐</div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:700;letter-spacing:0.4px;text-transform:uppercase;">Private Capital Vault</div>
           <p style="font-size:12px;color:var(--muted);margin:6px 0 16px;">Enter your 24-hour password from <code>.password</code> in Saved Messages.</p>
           <input id="vault-pass-input" type="password" placeholder="••••••••" class="g-input"
-            style="font-size:18px;text-align:center;letter-spacing:5px;text-transform:uppercase;margin-bottom:12px;padding:12px;"
+            style="font-size:19px;text-align:center;letter-spacing:6px;text-transform:uppercase;margin-bottom:12px;padding:12px;border-color:var(--border-lime);"
             onkeydown="if(event.key==='Enter') unlockPrivateVault()" />
-          <button onclick="unlockPrivateVault()" style="width:100%;background:linear-gradient(90deg,#a3e635,#65a30d);color:#06080a;border:none;border-radius:12px;padding:12px;font-weight:800;font-size:13px;cursor:pointer;">
+          <button onclick="unlockPrivateVault()" style="width:100%;background:linear-gradient(90deg,#a3e635,#22d3ee);color:#04060a;border:none;border-radius:12px;padding:13px;font-weight:800;font-size:13px;letter-spacing:0.5px;text-transform:uppercase;cursor:pointer;box-shadow:0 0 22px rgba(163,230,53,0.3);">
             Unlock Private Vault
           </button>
-          <div id="vault-err" style="color:var(--danger);font-size:12px;margin-top:10px;"></div>
+          <div id="vault-err" style="color:var(--danger);font-size:12px;font-weight:700;margin-top:10px;"></div>
         </div>
       </div>
 
       <!-- VAULT SUB-VIEW A: CAPITAL & INVESTMENTS -->
       <div class="panel" id="vault-sub-capital" style="display:none;">
-        <div class="glass-card" style="border-color:rgba(163,230,53,0.35);background:linear-gradient(135deg,rgba(15,23,32,0.85),rgba(19,31,22,0.85));">
+        <div class="glass-card hero-lime">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <div style="font-size:10.5px;color:#94a3b8;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;">Total Capital Tracked</div>
-            <button onclick="exportVaultBackup()" style="background:rgba(255,255,255,0.08);border:1px solid var(--border);color:#cbd5e1;font-size:10px;font-weight:700;padding:3px 8px;border-radius:7px;cursor:pointer;">💾 Backup</button>
+            <div style="font-size:10.5px;color:#cbd5e1;font-weight:800;text-transform:uppercase;letter-spacing:0.8px;">◈ Total Capital Tracked</div>
+            <button onclick="exportVaultBackup()" style="background:rgba(34,211,238,0.14);border:1px solid rgba(34,211,238,0.4);color:#e0f2fe;font-size:10px;font-weight:800;padding:4px 9px;border-radius:8px;cursor:pointer;">💾 BACKUP</button>
           </div>
-          <div id="v-total-cap" style="font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:800;color:var(--accent);margin:4px 0 10px;">$0.00</div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;">
-            <div style="background:rgba(0,0,0,0.32);padding:9px;border-radius:10px;">
-              <div style="color:var(--muted);">Cwallet Savings</div>
-              <div id="v-cw-val" style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;color:#fff;margin-top:2px;">$0.00</div>
+          <div id="v-total-cap" style="font-family:'JetBrains Mono',monospace;font-size:32px;font-weight:800;color:var(--accent);text-shadow:0 0 22px rgba(163,230,53,0.32);margin:6px 0 12px;">$0.00</div>
+          <div class="kpi-grid">
+            <div class="kpi-tile">
+              <div style="color:var(--muted);font-size:10.5px;font-weight:700;">CWALLET SAVINGS</div>
+              <div id="v-cw-val" style="font-family:'JetBrains Mono',monospace;font-weight:800;font-size:15px;color:#fff;margin-top:3px;">$0.00</div>
             </div>
-            <div style="background:rgba(0,0,0,0.32);padding:9px;border-radius:10px;">
-              <div style="color:var(--muted);">Tangem (Honeygain)</div>
-              <div id="v-tg-val" style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;color:#fff;margin-top:2px;">$0.00</div>
+            <div class="kpi-tile">
+              <div style="color:var(--muted);font-size:10.5px;font-weight:700;">TANGEM (HONEYGAIN)</div>
+              <div id="v-tg-val" style="font-family:'JetBrains Mono',monospace;font-weight:800;font-size:15px;color:#fff;margin-top:3px;">$0.00</div>
             </div>
           </div>
           <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px;margin-top:10px;">
             <input id="v-cw-in" type="number" step="0.01" placeholder="Cwallet $" class="g-input" />
             <input id="v-tg-in" type="number" step="0.01" placeholder="Tangem $" class="g-input" />
-            <button onclick="saveVaultBalances()" style="background:var(--accent);color:#06080a;border:none;border-radius:10px;padding:0 13px;font-weight:800;font-size:11px;cursor:pointer;">Save</button>
+            <button onclick="saveVaultBalances()" style="background:linear-gradient(135deg,#a3e635,#65a30d);color:#04060a;border:none;border-radius:10px;padding:0 14px;font-weight:800;font-size:11px;text-transform:uppercase;cursor:pointer;">Save</button>
           </div>
         </div>
 
         <div class="glass-card">
-          <div style="font-size:12px;font-weight:800;margin-bottom:8px;">+ Add Investment Site</div>
+          <div style="font-size:12px;font-weight:800;color:var(--cyan);letter-spacing:0.4px;text-transform:uppercase;margin-bottom:8px;">+ Add Investment Site</div>
           <div style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,0.8fr);gap:6px;margin-bottom:8px;">
             <input id="s-name" placeholder="Site name" class="g-input" />
             <input id="s-inv" type="number" step="0.01" placeholder="Invested $" class="g-input" />
             <input id="s-pct" type="number" step="0.1" placeholder="Daily %" class="g-input" />
           </div>
-          <button onclick="addInvestmentSite()" style="width:100%;background:rgba(255,255,255,0.08);color:var(--accent);border:1px solid var(--border-strong);border-radius:10px;padding:9px;font-weight:800;font-size:12px;cursor:pointer;">Add Site Tracker</button>
+          <button onclick="addInvestmentSite()" style="width:100%;background:linear-gradient(90deg,rgba(34,211,238,0.18),rgba(163,230,53,0.18));color:#f8fafc;border:1px solid var(--border-lime);border-radius:11px;padding:10px;font-weight:800;font-size:12px;text-transform:uppercase;cursor:pointer;">Add Site Tracker</button>
         </div>
 
-        <div id="v-sites-list" style="display:flex;flex-direction:column;gap:9px;"></div>
+        <div id="v-sites-list" style="display:flex;flex-direction:column;gap:10px;"></div>
       </div>
 
-      <!-- VAULT SUB-VIEW B: 4-MONTH COZY NEET PLANNER (INTERACTIVE + IST MIDNIGHT RESET) -->
+      <!-- VAULT SUB-VIEW B: 4-MONTH COZY NEET PLANNER -->
       <div class="panel" id="vault-sub-planner" style="display:none;">
-        <div class="glass-card" style="padding:11px 12px;">
+        <div class="glass-card hero-lime" style="padding:12px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
             <span class="day-pill" id="planner-day-counter">Day 1 / 120</span>
-            <span id="planner-live-clock" style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#fde68a;font-weight:700;">--:--:-- IST</span>
+            <span id="planner-live-clock" style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#fde68a;font-weight:800;">--:--:-- IST</span>
           </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:9px;">
-            <div style="display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;">
-              <button class="p-tab-btn active" onclick="openPlannerPage('daily', this)">Daily (Resets 12AM)</button>
-              <button class="p-tab-btn" onclick="openPlannerPage('m1', this)">M1: D1–30</button>
-              <button class="p-tab-btn" onclick="openPlannerPage('m2', this)">M2: D31–60</button>
-              <button class="p-tab-btn" onclick="openPlannerPage('m3', this)">M3: D61–90</button>
-              <button class="p-tab-btn" onclick="openPlannerPage('m4', this)">M4: D91–120</button>
-            </div>
+          <div style="display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;margin-top:10px;">
+            <button class="p-tab-btn active" onclick="openPlannerPage('daily', this)">Daily (12AM Reset)</button>
+            <button class="p-tab-btn" onclick="openPlannerPage('m1', this)">M1: D1–30</button>
+            <button class="p-tab-btn" onclick="openPlannerPage('m2', this)">M2: D31–60</button>
+            <button class="p-tab-btn" onclick="openPlannerPage('m3', this)">M3: D61–90</button>
+            <button class="p-tab-btn" onclick="openPlannerPage('m4', this)">M4: D91–120</button>
           </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:9px;font-size:11px;color:var(--muted);">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px;font-size:11px;color:#cbd5e1;font-weight:600;">
             <span id="planner-progress-txt">Progress: 0%</span>
             <div style="display:flex;align-items:center;gap:5px;">
               <button onclick="zoomPlanner(-0.1)" class="tick-btn" style="min-width:28px;padding:3px 6px;">−</button>
@@ -426,14 +527,14 @@
           </div>
         </div>
 
-        <div class="glass-card planner-zoom-wrap" style="padding:10px;">
+        <div class="glass-card planner-zoom-wrap" style="padding:11px;">
           <div id="planner-sheet" class="planner-sheet"></div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- MAIN FLOATING GLASS DOCK (Hidden while inside Vault) -->
+  <!-- MAIN FLOATING GLASS DOCK -->
   <div class="dock-shell" id="main-dock">
     <nav class="bottom-nav">
       <button class="nav-btn active" onclick="openView('chart', this)">
@@ -454,7 +555,7 @@
     </button>
   </div>
 
-  <!-- EXCLUSIVE VAULT DOCK (Only visible inside Vault!) -->
+  <!-- EXCLUSIVE VAULT DOCK -->
   <div class="dock-shell" id="vault-dock" style="display:none;">
     <nav class="vault-nav">
       <button class="nav-btn active" id="vtab-capital" onclick="switchVaultSubTab('capital')">
@@ -492,14 +593,13 @@
   let _vaultUnlocked = false;
   let _vaultSubTab = "capital";
 
-  // --- SWIPE GESTURES BETWEEN PAGES ---
   let touchStartX = 0, touchStartY = 0;
   document.getElementById("swipe-area").addEventListener("touchstart", e => {
     touchStartX = e.changedTouches[0].screenX;
     touchStartY = e.changedTouches[0].screenY;
   }, { passive: true });
   document.getElementById("swipe-area").addEventListener("touchend", e => {
-    if (currentView === "vault" && _vaultSubTab === "planner" && plannerZoom > 1.05) return; // allow panning when zoomed
+    if (currentView === "vault" && _vaultSubTab === "planner" && plannerZoom > 1.05) return;
     const dx = e.changedTouches[0].screenX - touchStartX;
     const dy = e.changedTouches[0].screenY - touchStartY;
     if (Math.abs(dx) < 65 || Math.abs(dy) > Math.abs(dx) * 0.7) return;
@@ -552,7 +652,7 @@
     s.async = true;
     s.innerHTML = JSON.stringify({
       autosize: true, symbol: currentSymbol, interval: currentTf, timezone: "Asia/Kolkata",
-      theme: "dark", style: "1", locale: "en", backgroundColor: "rgba(5,7,9,1)",
+      theme: "dark", style: "1", locale: "en", backgroundColor: "rgba(4,6,10,1)",
       hide_top_toolbar: false, hide_side_toolbar: false, allow_symbol_change: true, save_image: true,
       studies: ["STD;Volume"], support_host: "https://www.tradingview.com"
     });
@@ -587,7 +687,7 @@
     const w = document.getElementById("wl-list"); w.innerHTML = "";
     getWatchlist().forEach((sym, i) => {
       const d = document.createElement("div"); d.className = "wl-item";
-      d.innerHTML = `<div><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:13px;">${sym.split(":")[1]||sym}</div><div style="font-size:10px;color:var(--muted);">${sym.split(":")[0]||"MKT"}</div></div><button class="wl-del" onclick="event.stopPropagation();delWl(${i})">Remove</button>`;
+      d.innerHTML = `<div><div style="font-family:'JetBrains Mono',monospace;font-weight:800;font-size:13.5px;color:#fff;">${sym.split(":")[1]||sym}</div><div style="font-size:10px;color:var(--cyan);font-weight:700;margin-top:2px;">${sym.split(":")[0]||"MKT"}</div></div><button class="wl-del" onclick="event.stopPropagation();delWl(${i})">Remove</button>`;
       d.onclick = () => { currentSymbol = sym; openView("chart", document.querySelectorAll("#main-dock .nav-btn")[0]); loadTradingViewChart(); };
       w.appendChild(d);
     });
@@ -619,9 +719,7 @@
     if (name === "analyze") loadTechnicalAnalysis();
   }
 
-  function quitVaultToCharts() {
-    openView("chart", document.querySelectorAll("#main-dock .nav-btn")[0]);
-  }
+  function quitVaultToCharts() { openView("chart", document.querySelectorAll("#main-dock .nav-btn")[0]); }
   function switchVaultSubTab(tab) {
     _vaultSubTab = tab;
     document.getElementById("vault-sub-capital").style.display = tab === "capital" ? "flex" : "none";
@@ -631,7 +729,6 @@
     if (tab === "planner") renderPlannerPage(currentPlannerPage);
   }
 
-  // --- VAULT API + LOCAL BACKUP ---
   async function unlockPrivateVault() {
     const pw = document.getElementById("vault-pass-input").value.trim().toUpperCase();
     const err = document.getElementById("vault-err"); err.textContent = "";
@@ -660,20 +757,20 @@
     document.getElementById("v-cw-in").value = cw;
     document.getElementById("v-tg-in").value = tg;
     const wrap = document.getElementById("v-sites-list"); wrap.innerHTML = "";
-    if (!sites.length) { wrap.innerHTML = `<div style="text-align:center;color:var(--muted);font-size:12px;padding:10px;">No investment sites added yet.</div>`; return; }
+    if (!sites.length) { wrap.innerHTML = `<div style="text-align:center;color:var(--muted);font-size:12px;padding:12px;">No investment sites added yet.</div>`; return; }
     sites.forEach(s => {
       const pct = s.invested > 0 ? Math.min(100, (s.received / s.invested) * 100) : 100;
       const rem = Math.max(0, s.invested - s.received), pnl = s.received - s.invested;
       const c = document.createElement("div"); c.className = "glass-card";
       c.innerHTML = `
-        <div style="display:flex;justify-content:space-between;margin-bottom:5px;"><strong>${s.name}</strong><span style="font-size:10px;font-weight:700;color:${s.status==='closed'?'#f87171':'#38bdf8'};">${s.status.toUpperCase()}</span></div>
-        <div style="font-size:11px;color:#94a3b8;font-family:'JetBrains Mono',monospace;margin-bottom:6px;">In: $${s.invested.toFixed(2)} • Got: $${s.received.toFixed(2)} • Daily: ${s.daily_pct}%</div>
-        <div style="height:6px;background:rgba(255,255,255,0.08);border-radius:99px;overflow:hidden;margin-bottom:6px;"><div style="height:100%;width:${pct.toFixed(1)}%;background:${pnl>=0?'#a3e635':'#38bdf8'};"></div></div>
-        <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:8px;"><span>Need: <b>$${rem.toFixed(2)}</b></span><span style="color:${pnl>=0?'#a3e635':'#f87171'};font-weight:700;">P/L: ${pnl>=0?'+':''}$${pnl.toFixed(2)}</span></div>
-        <div style="display:flex;gap:5px;">
-          <button onclick="addSitePayout(${s.id})" style="flex:1;background:rgba(255,255,255,0.08);color:#fff;border:none;border-radius:8px;padding:7px;font-size:10.5px;font-weight:700;">+ Payout</button>
-          <button onclick="toggleSiteStatus(${s.id},'${s.status==='active'?'closed':'active'}')" style="flex:1;background:rgba(248,113,113,0.14);color:#fca5a5;border:none;border-radius:8px;padding:7px;font-size:10.5px;font-weight:700;">${s.status==='active'?'Mark Ran':'Reopen'}</button>
-          <button onclick="deleteSite(${s.id})" style="background:rgba(255,255,255,0.06);color:#9ca3af;border:none;border-radius:8px;padding:7px 10px;font-size:10.5px;">Del</button>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong style="font-size:13.5px;">${s.name}</strong><span style="font-size:10px;font-weight:800;padding:3px 8px;border-radius:99px;background:${s.status==='closed'?'rgba(244,63,94,0.16)':'rgba(34,211,238,0.16)'};color:${s.status==='closed'?'#fda4af':'#22d3ee'};">${s.status.toUpperCase()}</span></div>
+        <div style="font-size:11px;color:#94a3b8;font-family:'JetBrains Mono',monospace;margin-bottom:7px;">In: $${s.invested.toFixed(2)} • Got: $${s.received.toFixed(2)} • Daily: ${s.daily_pct}%</div>
+        <div style="height:7px;background:rgba(255,255,255,0.08);border-radius:99px;overflow:hidden;margin-bottom:7px;"><div style="height:100%;width:${pct.toFixed(1)}%;background:${pnl>=0?'linear-gradient(90deg,#a3e635,#22d3ee)':'linear-gradient(90deg,#38bdf8,#818cf8)'};box-shadow:0 0 10px ${pnl>=0?'#a3e635':'#38bdf8'};"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:9px;"><span>Need: <b>$${rem.toFixed(2)}</b></span><span style="color:${pnl>=0?'#a3e635':'#f43f5e'};font-weight:800;">P/L: ${pnl>=0?'+':''}$${pnl.toFixed(2)}</span></div>
+        <div style="display:flex;gap:6px;">
+          <button onclick="addSitePayout(${s.id})" style="flex:1;background:rgba(163,230,53,0.14);border:1px solid rgba(163,230,53,0.35);color:#a3e635;border-radius:9px;padding:7px;font-size:10.5px;font-weight:800;cursor:pointer;">+ PAYOUT</button>
+          <button onclick="toggleSiteStatus(${s.id},'${s.status==='active'?'closed':'active'}')" style="flex:1;background:rgba(244,63,94,0.14);border:1px solid rgba(244,63,94,0.32);color:#fda4af;border-radius:9px;padding:7px;font-size:10.5px;font-weight:800;cursor:pointer;">${s.status==='active'?'MARK RAN':'REOPEN'}</button>
+          <button onclick="deleteSite(${s.id})" style="background:rgba(255,255,255,0.06);color:#94a3b8;border:1px solid rgba(255,255,255,0.1);border-radius:9px;padding:7px 10px;font-size:10.5px;font-weight:700;cursor:pointer;">DEL</button>
         </div>`;
       wrap.appendChild(c);
     });
@@ -703,12 +800,11 @@
     if (r.ok) renderVaultDashboard(await r.json());
   }
 
-  // --- 4-MONTH COZY NEET PLANNER (IST MIDNIGHT RESET FOR DAILY PAGE ONLY) ---
   let plannerZoom = 1.0;
   let currentPlannerPage = "daily";
 
   function getISTDateKey() {
-    return new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" }); // YYYY-MM-DD in IST
+    return new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
   }
   function updatePlannerClockAndDay() {
     const now = new Date();
@@ -721,7 +817,6 @@
     const diffDays = Math.floor((new Date(todayKey) - new Date(startKey)) / 86400000) + 1;
     document.getElementById("planner-day-counter").textContent = `Day ${Math.max(1, diffDays)} / 120`;
 
-    // Auto-reset ONLY Page 1 (Daily Timetable) when IST date rolls past midnight
     if (localStorage.getItem("neet_daily_last_reset") !== todayKey) {
       localStorage.setItem("neet_daily_last_reset", todayKey);
       localStorage.setItem("neet_daily_ticks", "{}");
@@ -815,21 +910,20 @@
         return `<tr><td style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#94a3b8;white-space:nowrap;">${tm}</td><td>${desc}</td><td style="text-align:right;"><button class="tick-btn ${isD?'done':''}" onclick="toggleDailyTick('${id}')">${isD?'✓ Done':'☐ Done'}</button></td></tr>`;
       }).join("");
       document.getElementById("planner-progress-txt").textContent = `Today: ${done}/${DAILY_ROWS.length} (${Math.round(done/DAILY_ROWS.length*100)}%) • Resets 12 AM IST`;
-      sheet.innerHTML = `<div style="font-weight:800;font-size:13px;color:var(--accent);">Daily Cozy Timetable (Shop + Self-Study)</div><table class="p-table"><thead><tr><th>Time</th><th>Focus Area</th><th style="text-align:right;">Done?</th></tr></thead><tbody>${rowsHtml}</tbody></table>`;
+      sheet.innerHTML = `<div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13.5px;color:var(--accent);text-transform:uppercase;">Daily Cozy Timetable (Shop + Self-Study)</div><table class="p-table"><thead><tr><th>Time</th><th>Focus Area</th><th style="text-align:right;">Done?</th></tr></thead><tbody>${rowsHtml}</tbody></table>`;
     } else {
       const rows = PLANNER_DATA[page] || [];
       const ticks = JSON.parse(localStorage.getItem("neet_perm_ticks") || "{}");
       let done = 0;
       const rowsHtml = rows.map(([d, p, c, b], i) => {
         const id = `${page}_${i}`; const isD = !!ticks[id]; if (isD) done++;
-        return `<tr><td style="font-family:'JetBrains Mono',monospace;font-weight:700;color:#fde68a;white-space:nowrap;">${d}</td><td><b style="color:#38bdf8;">P:</b> ${p}<br><b style="color:#fbbf24;">C:</b> ${c}<br><b style="color:#4ade80;">B:</b> ${b}</td><td style="text-align:right;"><button class="tick-btn ${isD?'done':''}" onclick="togglePermTick('${id}')">${isD?'✓':'☐'}</button></td></tr>`;
+        return `<tr><td style="font-family:'JetBrains Mono',monospace;font-weight:800;color:#fde68a;white-space:nowrap;">${d}</td><td><b style="color:#22d3ee;">P:</b> ${p}<br><b style="color:#fbbf24;">C:</b> ${c}<br><b style="color:#a3e635;">B:</b> ${b}</td><td style="text-align:right;"><button class="tick-btn ${isD?'done':''}" onclick="togglePermTick('${id}')">${isD?'✓':'☐'}</button></td></tr>`;
       }).join("");
       document.getElementById("planner-progress-txt").textContent = `${page.toUpperCase()} Permanent Progress: ${done}/${rows.length} (${Math.round(done/Math.max(1,rows.length)*100)}%)`;
-      sheet.innerHTML = `<div style="font-weight:800;font-size:13px;color:var(--accent);">One-Time Syllabus Tracker (${page.toUpperCase()})</div><table class="p-table"><thead><tr><th>Day</th><th>Physics • Chem • Bio</th><th style="text-align:right;">Tick</th></tr></thead><tbody>${rowsHtml}</tbody></table>`;
+      sheet.innerHTML = `<div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13.5px;color:var(--accent);text-transform:uppercase;">One-Time Syllabus Tracker (${page.toUpperCase()})</div><table class="p-table"><thead><tr><th>Day</th><th>Physics • Chem • Bio</th><th style="text-align:right;">Tick</th></tr></thead><tbody>${rowsHtml}</tbody></table>`;
     }
   }
 
-  // Init
   renderSymbolChips();
   loadTradingViewChart();
   updatePlannerClockAndDay();
