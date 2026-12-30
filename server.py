@@ -1,10 +1,12 @@
-import hashlib
+import asyncio
+import base64
 import hmac
 import json
 import os
 import secrets
 import time
 import urllib.request
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from fastapi import FastAPI, Header, HTTPException, Request
@@ -13,13 +15,14 @@ from pydantic import BaseModel
 
 API_SECRET = os.environ.get("API_SECRET", "").strip()
 BOT_TOKEN = os.environ.get("BOT_TOKEN", "").strip()
+OWNER_CHAT_ID = os.environ.get("OWNER_CHAT_ID", "").strip()
 MINI_APP_URL = os.environ.get("MINI_APP_URL", "https://manav-crypto-charts-3de6.onrender.com").rstrip("/")
 DATA_FILE = Path(__file__).parent / "private_vault_data.json"
+IST = timezone(timedelta(hours=5, minutes=30))
 
 app = FastAPI(title="Manav Market & Private Vault")
 BASE_DIR = Path(__file__).parent
 
-# In-memory 24-hour password (resettable anytime from Saved Messages via .password)
 _daily_pass = {"code": None, "expires_at": 0.0}
 
 SYMBOL_MAP = {
@@ -30,20 +33,17 @@ SYMBOL_MAP = {
 }
 
 
-# ---------------------------------------------------------------------------
-# Vault Storage & Security Helpers
-# ---------------------------------------------------------------------------
 def load_vault_data():
     if DATA_FILE.exists():
         try:
-            return json.loads(DATA_FILE.read_text(encoding="utf-8"))
+            d = json.loads(DATA_FILE.read_text(encoding="utf-8"))
+            d.setdefault("cwallet_savings", 0.0)
+            d.setdefault("tangem_honeygain", 0.0)
+            d.setdefault("sites", [])
+            return d
         except Exception:
             pass
-    return {
-        "cwallet_savings": 0.0,
-        "tangem_honeygain": 0.0,
-        "sites": [],  # {id, name, invested, received, daily_pct, status: "active"|"closed"}
-    }
+    return {"cwallet_savings": 0.0, "tangem_honeygain": 0.0, "sites": []}
 
 
 def save_vault_data(data):
@@ -67,9 +67,6 @@ def verify_session_pass(x_vault_pass: str):
         raise HTTPException(status_code=401, detail="Invalid password")
 
 
-# ---------------------------------------------------------------------------
-# Telegram Bot & Live Price Helpers
-# ---------------------------------------------------------------------------
 def _fetch_json(url: str):
     req = urllib.request.Request(url, headers={"User-Agent": "ManavTerminalBot/1.0"})
     with urllib.request.urlopen(req, timeout=10) as r:
@@ -102,6 +99,82 @@ def tg_api_sync(method: str, payload: dict):
         return None
 
 
+# ---------------------------------------------------------------------------
+# Background Alarm Watcher (Checks every 30s in IST)
+# ---------------------------------------------------------------------------
+async def site_alarm_watcher():
+    while True:
+        await asyncio.sleep(30)
+        if not BOT_TOKEN or not OWNER_CHAT_ID:
+            continue
+        try:
+            d = load_vault_data()
+            now_ist = datetime.now(IST)
+            now_hm = now_ist.strftime("%H:%M")
+            today_key = now_ist.strftime("%Y-%m-%d")
+            today_wd = now_ist.weekday()  # 0=Mon .. 6=Sun
+            changed = False
+
+            for s in d.get("sites", []):
+                al = s.get("alarm")
+                if not al or not al.get("enabled"):
+                    continue
+                if al.get("last_fired") == today_key:
+                    continue
+                if al.get("time_24") != now_hm:
+                    continue
+
+                mode = al.get("mode", "repeat")
+                sched = al.get("schedule", "daily")
+                days = al.get("days", [])  # list of ints 0-6
+                interval_days = max(1, int(al.get("interval_days") or 1))
+                last_ts = al.get("last_fired_ts") or 0
+
+                should_fire = False
+                if sched == "daily":
+                    should_fire = True
+                elif sched == "days":
+                    should_fire = today_wd in days
+                elif sched == "interval":
+                    should_fire = (time.time() - last_ts) >= (interval_days * 86400 - 300)
+
+                if should_fire:
+                    note = al.get("note") or "Time to claim your income / check code!"
+                    url = (s.get("url") or "").strip()
+                    reply_markup = None
+                    if url.startswith("http"):
+                        reply_markup = {"inline_keyboard": [[{"text": f"🚀 OPEN {s['name'].upper()}", "url": url}]]}
+                    tg_api_sync("sendMessage", {
+                        "chat_id": int(OWNER_CHAT_ID),
+                        "text": (
+                            f"╔══════════════════════════════╗\n"
+                            f"  ⏰ <b>SITE ALARM TRIGGERED!</b> ✨\n"
+                            f"╚══════════════════════════════╝\n"
+                            f"💎 <b>Site:</b> {s['name']}\n"
+                            f"📝 <b>Note:</b> <i>{note}</i>\n"
+                            f"🕒 <b>Time:</b> <code>{now_ist.strftime('%I:%M %p IST')}</code>\n"
+                            f"▸ <i>Don't forget to log your payout in the Vault!</i>"
+                        ),
+                        "parse_mode": "HTML",
+                        **({"reply_markup": reply_markup} if reply_markup else {}),
+                    })
+                    al["last_fired"] = today_key
+                    al["last_fired_ts"] = time.time()
+                    if mode == "once":
+                        al["enabled"] = False
+                    changed = True
+
+            if changed:
+                save_vault_data(d)
+        except Exception as e:
+            print(f"[alarm_watcher error]: {e}")
+
+
+@app.on_event("startup")
+async def startup_event():
+    asyncio.create_task(site_alarm_watcher())
+
+
 def handle_bot_command(chat_id: int, text: str):
     parts = (text or "").strip().split()
     cmd = parts[0].lower().split("@")[0] if parts else ""
@@ -109,21 +182,26 @@ def handle_bot_command(chat_id: int, text: str):
     if cmd == "/start":
         tg_api_sync("setChatMenuButton", {
             "chat_id": chat_id,
-            "menu_button": {"type": "web_app", "text": "Open App", "web_app": {"url": MINI_APP_URL}},
+            "menu_button": {"type": "web_app", "text": "⚡ OPEN TERMINAL", "web_app": {"url": MINI_APP_URL}},
         })
         tg_api_sync("sendMessage", {
             "chat_id": chat_id,
             "text": (
-                "⚡ <b>Manav Market Terminal</b>\n"
-                "━━━━━━━━━━━━━━━━━━━━\n"
-                "Tap <b>Open App</b> below to launch live charts, watchlist, and your private vault.\n\n"
-                "💬 <b>Quick Chat Commands:</b>\n"
-                "• <code>/price btc</code> — Live USD &amp; INR price\n"
-                "• <code>/top</code> — Top 10 live crypto prices"
+                "╔══════════════════════════════╗\n"
+                "  ✦ <b>MANAV MARKET TERMINAL</b> ✦\n"
+                "  ◈ <i>MAXIMALIST EDITION // V2.5</i>\n"
+                "╚══════════════════════════════╝\n\n"
+                "┏━━━ 「 <b>LIVE MODULES</b> 」 ━━━\n"
+                "┃ ▸ 📊 <b>Charts:</b> Real-time Crypto, Forex &amp; Metals\n"
+                "┃ ▸ 🪙 <b>Spot Ticker:</b> <code>/price btc</code> (USD + INR)\n"
+                "┃ ▸ 🏆 <b>Leaderboard:</b> <code>/top</code> (Top 10 Live)\n"
+                "┃ ▸ 🔐 <b>Private Vault:</b> <code>/vault</code> (Sites + Alarms)\n"
+                "┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n"
+                "⚡ <i>Tap the button below to launch the full dashboard.</i>"
             ),
             "parse_mode": "HTML",
             "reply_markup": {
-                "inline_keyboard": [[{"text": "🚀 Open Market Terminal", "web_app": {"url": MINI_APP_URL}}]]
+                "inline_keyboard": [[{"text": "🚀 LAUNCH MARKET TERMINAL", "web_app": {"url": MINI_APP_URL}}]]
             },
         })
 
@@ -138,70 +216,51 @@ def handle_bot_command(chat_id: int, text: str):
                 search = _fetch_json(f"https://api.coingecko.com/api/v3/search?query={sym}")
                 coins = search.get("coins", [])
                 if not coins:
-                    tg_api_sync("sendMessage", {
-                        "chat_id": chat_id,
-                        "text": f"⚠️ Coin <code>{sym.upper()}</code> not found.",
-                        "parse_mode": "HTML",
-                    })
+                    tg_api_sync("sendMessage", {"chat_id": chat_id, "text": f"⚠️ Ticker <code>{sym.upper()}</code> not found.", "parse_mode": "HTML"})
                     return
                 coin_id = coins[0]["id"]
                 data = _fetch_json(
                     f"https://api.coingecko.com/api/v3/simple/price?ids={coin_id}&vs_currencies=usd,inr&include_24hr_change=true"
                 )
             info = data[coin_id]
-            usd = float(info["usd"])
-            inr = float(info["inr"])
+            usd, inr = float(info["usd"]), float(info["inr"])
             chg = float(info.get("usd_24h_change") or 0)
-            arrow = "🟢 ▲" if chg >= 0 else "🔴 ▼"
+            badge = "🟢 ▲ BULLISH" if chg >= 0 else "🔴 ▼ BEARISH"
             tg_api_sync("sendMessage", {
                 "chat_id": chat_id,
                 "text": (
-                    f"🪙 <b>{sym.upper()}</b> ({coin_id.replace('-', ' ').title()})\n"
+                    f"╔══════════════════════════════╗\n"
+                    f"  ◈ <b>{sym.upper()} // {coin_id.replace('-', ' ').upper()}</b> ◈\n"
+                    f"╚══════════════════════════════╝\n"
                     f"💵 <b>USD:</b> <code>${_fmt_px(usd)}</code>\n"
                     f"🇮🇳 <b>INR:</b> <code>₹{_fmt_px(inr)}</code>\n"
-                    f"{arrow} <b>24h:</b> <code>{chg:+.2f}%</code>"
+                    f"{badge}: <code>{chg:+.2f}%</code>"
                 ),
                 "parse_mode": "HTML",
             })
         except Exception as e:
-            tg_api_sync("sendMessage", {
-                "chat_id": chat_id,
-                "text": f"⚠️ Price fetch failed: <code>{e}</code>",
-                "parse_mode": "HTML",
-            })
+            tg_api_sync("sendMessage", {"chat_id": chat_id, "text": f"⚠️ Error: <code>{e}</code>", "parse_mode": "HTML"})
 
     elif cmd == "/top":
         try:
-            coins = _fetch_json(
-                "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=10&page=1"
-            )
-            lines = ["🏆 <b>Top 10 Cryptocurrencies (Live)</b>", "━━━━━━━━━━━━━━━━━━━━"]
+            coins = _fetch_json("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=10&page=1")
+            lines = ["╔══════════════════════════════╗", "  ✦ <b>TOP 10 LEADERBOARD</b> ✦", "╚══════════════════════════════╝"]
             for i, c in enumerate(coins, 1):
                 sym = c["symbol"].upper()
                 px = _fmt_px(float(c["current_price"] or 0))
                 chg = float(c.get("price_change_percentage_24h") or 0)
                 dot = "🟢" if chg >= 0 else "🔴"
-                lines.append(f"<code>{i:>2}.</code> {dot} <b>{sym}</b> — <code>${px}</code> (<code>{chg:+.2f}%</code>)")
-            tg_api_sync("sendMessage", {
-                "chat_id": chat_id,
-                "text": "\n".join(lines),
-                "parse_mode": "HTML",
-            })
+                lines.append(f"<code>{i:>2}.</code> {dot} <b>{sym:<5}</b> <code>${px}</code> (<code>{chg:+.2f}%</code>)")
+            tg_api_sync("sendMessage", {"chat_id": chat_id, "text": "\n".join(lines), "parse_mode": "HTML"})
         except Exception as e:
-            tg_api_sync("sendMessage", {
-                "chat_id": chat_id,
-                "text": f"⚠️ Could not load top coins: <code>{e}</code>",
-                "parse_mode": "HTML",
-            })
+            tg_api_sync("sendMessage", {"chat_id": chat_id, "text": f"⚠️ Error: <code>{e}</code>", "parse_mode": "HTML"})
 
     elif cmd == "/vault":
         tg_api_sync("sendMessage", {
             "chat_id": chat_id,
-            "text": "🔐 Tap below to open your <b>Private Capital &amp; Planner Vault</b>:",
+            "text": "🔐 Tap below to open your <b>Encrypted Private Vault</b>:",
             "parse_mode": "HTML",
-            "reply_markup": {
-                "inline_keyboard": [[{"text": "🔐 Open Private Vault", "web_app": {"url": MINI_APP_URL}}]]
-            },
+            "reply_markup": {"inline_keyboard": [[{"text": "🔓 UNLOCK VAULT", "web_app": {"url": MINI_APP_URL}}]]},
         })
 
 
@@ -223,16 +282,23 @@ class SiteReq(BaseModel):
     received: float = 0.0
     daily_pct: float = 0.0
     status: str = "active"
+    url: str = ""
 
 
 class SiteUpdateReq(BaseModel):
     received_add: float = 0.0
     status: str | None = None
+    url: str | None = None
+    alarm: dict | None = None
 
 
 class AdjustBalanceReq(BaseModel):
-    wallet: str  # "cwallet" or "honeygain"
+    wallet: str
     delta: float
+
+
+class RestoreReq(BaseModel):
+    backup_code: str
 
 
 # ---------------------------------------------------------------------------
@@ -268,7 +334,7 @@ def gen_daily_pass(x_api_secret: str = Header(default="")):
     verify_secret(x_api_secret)
     code = generate_24h_pass(8)
     _daily_pass["code"] = code
-    _daily_pass["expires_at"] = time.time() + 86400  # 24 hours
+    _daily_pass["expires_at"] = time.time() + 86400
     return {"code": code, "expires_in_hours": 24}
 
 
@@ -307,6 +373,8 @@ def add_site(body: SiteReq, x_vault_pass: str = Header(default="")):
         "received": round(body.received, 2),
         "daily_pct": round(body.daily_pct, 2),
         "status": body.status,
+        "url": body.url.strip(),
+        "alarm": None,
     })
     save_vault_data(d)
     return d
@@ -331,10 +399,7 @@ def adjust_vault_balance(body: AdjustBalanceReq, x_api_secret: str = Header(defa
     elif body.wallet == "honeygain":
         d["tangem_honeygain"] = round(float(d.get("tangem_honeygain", 0.0)) + body.delta, 2)
     save_vault_data(d)
-    return {
-        "cwallet_savings": d["cwallet_savings"],
-        "tangem_honeygain": d["tangem_honeygain"],
-    }
+    return {"cwallet_savings": d["cwallet_savings"], "tangem_honeygain": d["tangem_honeygain"]}
 
 
 @app.patch("/api/vault/site/{site_id}")
@@ -345,10 +410,13 @@ def update_site(site_id: int, body: SiteUpdateReq, x_vault_pass: str = Header(de
         if s["id"] == site_id:
             if body.received_add:
                 s["received"] = round(s["received"] + body.received_add, 2)
-                # Auto-add investment withdrawal/payout straight into Cwallet Savings
                 d["cwallet_savings"] = round(float(d.get("cwallet_savings", 0.0)) + body.received_add, 2)
             if body.status in ("active", "closed"):
                 s["status"] = body.status
+            if body.url is not None:
+                s["url"] = body.url.strip()
+            if body.alarm is not None:
+                s["alarm"] = body.alarm
             break
     save_vault_data(d)
     return d
@@ -361,3 +429,19 @@ def delete_site(site_id: int, x_vault_pass: str = Header(default="")):
     d["sites"] = [s for s in d["sites"] if s["id"] != site_id]
     save_vault_data(d)
     return d
+
+
+@app.post("/api/vault/restore")
+def restore_vault(body: RestoreReq, x_vault_pass: str = Header(default="")):
+    verify_session_pass(x_vault_pass)
+    raw = body.backup_code.strip()
+    if raw.startswith("MVB1:"):
+        raw = raw[5:]
+    try:
+        decoded = json.loads(base64.b64decode(raw.encode("utf-8")).decode("utf-8"))
+        if not isinstance(decoded, dict) or "sites" not in decoded:
+            raise ValueError("Invalid vault structure")
+        save_vault_data(decoded)
+        return decoded
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=f"Invalid backup code: {e}")
