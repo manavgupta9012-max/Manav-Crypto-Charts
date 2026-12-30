@@ -100,7 +100,7 @@ def tg_api_sync(method: str, payload: dict):
 
 
 # ---------------------------------------------------------------------------
-# Background Alarm Watcher (Checks every 30s in IST)
+# Background Alarm Watcher (Checks every 30s in IST, up to 3 alarms per site)
 # ---------------------------------------------------------------------------
 async def site_alarm_watcher():
     while True:
@@ -116,44 +116,46 @@ async def site_alarm_watcher():
             changed = False
 
             for s in d.get("sites", []):
-                al = s.get("alarm")
-                if not al or not al.get("enabled"):
-                    continue
-                if al.get("last_fired") == today_key:
-                    continue
-                if al.get("time_24") != now_hm:
-                    continue
+                # Migrate legacy single `alarm` dict -> `alarms` list cleanly
+                if "alarms" not in s:
+                    legacy = s.pop("alarm", None)
+                    s["alarms"] = [legacy] if (isinstance(legacy, dict) and legacy.get("enabled")) else []
+                    changed = True
 
-                mode = al.get("mode", "repeat")
-                sched = al.get("schedule", "daily")
-                days = al.get("days", [])  # list of ints 0-6
-                interval_days = max(1, int(al.get("interval_days") or 1))
-                last_ts = al.get("last_fired_ts") or 0
+                for idx, al in enumerate(s.get("alarms", [])[:3]):
+                    if not al or not al.get("enabled"):
+                        continue
+                    if al.get("last_fired") == today_key or al.get("time_24") != now_hm:
+                        continue
 
-                should_fire = False
-                if sched == "daily":
-                    should_fire = True
-                elif sched == "days":
-                    should_fire = today_wd in days
-                elif sched == "interval":
-                    should_fire = (time.time() - last_ts) >= (interval_days * 86400 - 300)
+                    mode = al.get("mode", "repeat")
+                    sched = al.get("schedule", "daily")
+                    days = al.get("days", [])
+                    interval_days = max(1, int(al.get("interval_days") or 1))
+                    last_ts = al.get("last_fired_ts") or 0
 
-                if should_fire:
-                    note = al.get("note") or "Time to claim your income / check code!"
+                    should_fire = (
+                        sched == "daily"
+                        or (sched == "days" and today_wd in days)
+                        or (sched == "interval" and (time.time() - last_ts) >= (interval_days * 86400 - 300))
+                    )
+                    if not should_fire:
+                        continue
+
+                    note = al.get("note") or "Time to claim your income & check codes!"
                     url = (s.get("url") or "").strip()
-                    reply_markup = None
-                    if url.startswith("http"):
-                        reply_markup = {"inline_keyboard": [[{"text": f"🚀 OPEN {s['name'].upper()}", "url": url}]]}
+                    reply_markup = {"inline_keyboard": [[{"text": f"🚀 Open {s['name']}", "url": url}]]} if url.startswith("http") else None
+
                     tg_api_sync("sendMessage", {
                         "chat_id": int(OWNER_CHAT_ID),
                         "text": (
-                            f"╔══════════════════════════════╗\n"
-                            f"  ⏰ <b>SITE ALARM TRIGGERED!</b> ✨\n"
-                            f"╚══════════════════════════════╝\n"
-                            f"💎 <b>Site:</b> {s['name']}\n"
-                            f"📝 <b>Note:</b> <i>{note}</i>\n"
-                            f"🕒 <b>Time:</b> <code>{now_ist.strftime('%I:%M %p IST')}</code>\n"
-                            f"▸ <i>Don't forget to log your payout in the Vault!</i>"
+                            f"🌸 <b>Ding Dong, Manav!</b> ✨\n"
+                            f"╭───────────────────────╮\n"
+                            f"  ⏰ <b>Cute Alarm #{idx + 1}</b> • <b>{s['name']}</b>\n"
+                            f"╰───────────────────────╯\n"
+                            f"💌 <i>“{note}”</i>\n"
+                            f"🕒 <code>{now_ist.strftime('%I:%M %p IST')}</code>\n\n"
+                            f"🐾 <i>Go grab your reward &amp; tap +Payout in Vault!</i> 💰"
                         ),
                         "parse_mode": "HTML",
                         **({"reply_markup": reply_markup} if reply_markup else {}),
@@ -195,7 +197,7 @@ def handle_bot_command(chat_id: int, text: str):
                 "┃ ▸ 📊 <b>Charts:</b> Real-time Crypto, Forex &amp; Metals\n"
                 "┃ ▸ 🪙 <b>Spot Ticker:</b> <code>/price btc</code> (USD + INR)\n"
                 "┃ ▸ 🏆 <b>Leaderboard:</b> <code>/top</code> (Top 10 Live)\n"
-                "┃ ▸ 🔐 <b>Private Vault:</b> <code>/vault</code> (Sites + Alarms)\n"
+                "┃ ▸ 🔐 <b>Private Vault:</b> <code>/vault</code> (Sites + 3 Alarms)\n"
                 "┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n"
                 "⚡ <i>Tap the button below to launch the full dashboard.</i>"
             ),
@@ -289,7 +291,7 @@ class SiteUpdateReq(BaseModel):
     received_add: float = 0.0
     status: str | None = None
     url: str | None = None
-    alarm: dict | None = None
+    alarms: list[dict] | None = None
 
 
 class AdjustBalanceReq(BaseModel):
@@ -299,6 +301,13 @@ class AdjustBalanceReq(BaseModel):
 
 class RestoreReq(BaseModel):
     backup_code: str
+
+
+class CodeAlertReq(BaseModel):
+    source: str
+    code: str
+    message: str = ""
+    url: str = ""
 
 
 # ---------------------------------------------------------------------------
@@ -374,7 +383,7 @@ def add_site(body: SiteReq, x_vault_pass: str = Header(default="")):
         "daily_pct": round(body.daily_pct, 2),
         "status": body.status,
         "url": body.url.strip(),
-        "alarm": None,
+        "alarms": [],
     })
     save_vault_data(d)
     return d
@@ -415,8 +424,8 @@ def update_site(site_id: int, body: SiteUpdateReq, x_vault_pass: str = Header(de
                 s["status"] = body.status
             if body.url is not None:
                 s["url"] = body.url.strip()
-            if body.alarm is not None:
-                s["alarm"] = body.alarm
+            if body.alarms is not None:
+                s["alarms"] = body.alarms[:3]
             break
     save_vault_data(d)
     return d
@@ -445,3 +454,28 @@ def restore_vault(body: RestoreReq, x_vault_pass: str = Header(default="")):
         return decoded
     except Exception as e:
         raise HTTPException(status_code=400, detail=f"Invalid backup code: {e}")
+
+
+@app.post("/api/code-watcher")
+def receive_site_code(body: CodeAlertReq, x_api_secret: str = Header(default="")):
+    verify_secret(x_api_secret)
+    if not BOT_TOKEN or not OWNER_CHAT_ID:
+        raise HTTPException(status_code=500, detail="BOT_TOKEN or OWNER_CHAT_ID not configured")
+    reply_markup = {"inline_keyboard": [[{"text": f"🚀 Open {body.source}", "url": body.url}]]} if body.url.startswith("http") else None
+    snippet = (body.message or "").strip()[:300]
+    tg_api_sync("sendMessage", {
+        "chat_id": int(OWNER_CHAT_ID),
+        "text": (
+            f"🎁 <b>FRESH CODE SPOTTED!</b> ✨\n"
+            f"╭───────────────────────╮\n"
+            f"  💎 <b>Site / Source:</b> {body.source}\n"
+            f"  🔑 <b>Code:</b> <code>{body.code}</code>\n"
+            f"╰───────────────────────╯\n"
+            + (f"📝 <i>{snippet}</i>\n" if snippet else "")
+            + f"🕒 <code>{datetime.now(IST).strftime('%I:%M %p IST')}</code>\n"
+            f"🐾 <i>Tap the code above to copy fast!</i>"
+        ),
+        "parse_mode": "HTML",
+        **({"reply_markup": reply_markup} if reply_markup else {}),
+    })
+    return {"ok": True}
