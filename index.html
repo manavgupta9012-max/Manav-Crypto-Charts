@@ -285,14 +285,20 @@
     </div>
   </div>
 
-  <!-- ALARM POPUP MODAL -->
+  <!-- 3-SLOT ALARM POPUP MODAL -->
   <div id="alarm-modal" class="modal-backdrop" onclick="if(event.target===this) closeModal('alarm-modal')">
     <div class="glass-card hero-lime modal-box" style="display:flex;flex-direction:column;gap:10px;">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;color:var(--accent);">⏰ SET SITE ALARM</div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;color:var(--accent);">⏰ SET SITE ALARMS (UP TO 3)</div>
         <button onclick="closeModal('alarm-modal')" style="background:none;border:none;color:#94a3b8;font-size:18px;cursor:pointer;">✕</button>
       </div>
       <div id="alarm-site-name" style="font-size:12px;color:var(--cyan);font-weight:700;"></div>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+        <button class="day-chip on" id="al-slot-0" onclick="selectAlarmSlot(0)">⏰ Slot 1</button>
+        <button class="day-chip" id="al-slot-1" onclick="selectAlarmSlot(1)">⏰ Slot 2</button>
+        <button class="day-chip" id="al-slot-2" onclick="selectAlarmSlot(2)">⏰ Slot 3</button>
+      </div>
 
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
         <select id="al-mode" class="g-input">
@@ -320,7 +326,7 @@
       </div>
 
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <select id="al-fmt" class="g-input" onchange="toggleAlarmTimeFormat()">
+        <select id="al-fmt" class="g-input">
           <option value="12h">12-Hour (AM/PM)</option>
           <option value="24h">24-Hour Format</option>
         </select>
@@ -330,7 +336,7 @@
       <input id="al-note" placeholder="Cute note (e.g. Claim daily income 💰)" class="g-input" />
 
       <div style="display:flex;gap:8px;">
-        <button onclick="saveSiteAlarm()" style="flex:1;background:linear-gradient(90deg,#a3e635,#22d3ee);color:#04060a;border:none;border-radius:10px;padding:10px;font-weight:800;font-size:12px;cursor:pointer;">SAVE ALARM</button>
+        <button onclick="saveSiteAlarm()" style="flex:1;background:linear-gradient(90deg,#a3e635,#22d3ee);color:#04060a;border:none;border-radius:10px;padding:10px;font-weight:800;font-size:12px;cursor:pointer;">SAVE SLOT</button>
         <button onclick="clearSiteAlarm()" style="background:rgba(244,63,94,0.16);border:1px solid rgba(244,63,94,0.4);color:#fda4af;border-radius:10px;padding:10px 14px;font-weight:800;font-size:12px;cursor:pointer;">OFF</button>
       </div>
     </div>
@@ -471,7 +477,6 @@
   const tg = window.Telegram?.WebApp;
   if (tg) { tg.ready(); tg.expand(); }
 
-  // LIQUID PILL POSITIONING
   function movePill(navId, pillId, activeBtn) {
     const nav = document.getElementById(navId);
     const pill = document.getElementById(pillId);
@@ -497,7 +502,7 @@
   let currentView = "chart", currentFeed = "crypto", currentSymbol = "BINANCE:BTCUSDT.P", currentTf = "15";
   let marketsLoaded = false, _vaultPass = "", _vaultUnlocked = false, _vaultSubTab = "capital";
   let _vaultDataCache = { cwallet_savings: 0, tangem_honeygain: 0, sites: [] };
-  let _editingAlarmSiteId = null;
+  let _editingAlarmSiteId = null, _editingAlarmSlot = 0;
 
   function renderSymbolChips() {
     const row = document.getElementById("sym-row"); row.innerHTML = "";
@@ -654,7 +659,8 @@
       const rem = Math.max(0, s.invested - s.received), pnl = s.received - s.invested;
       const hasUrl = (s.url || "").trim().startsWith("http");
       const launchBtn = hasUrl ? `<button class="launch-pill" onclick="openExternalSite('${s.url.replace(/'/g, "\\'")}')">🚀 OPEN</button>` : "";
-      const al = s.alarm && s.alarm.enabled ? `<span class="alarm-badge">⏰ ${s.alarm.display_time || s.alarm.time_24}</span>` : "";
+      const alList = (s.alarms || (s.alarm && s.alarm.enabled ? [s.alarm] : [])).filter(a => a && a.enabled);
+      const alBadges = alList.map(a => `<span class="alarm-badge">⏰ ${a.display_time || a.time_24}</span>`).join(" ");
 
       const c = document.createElement("div"); c.className = "glass-card";
       c.innerHTML = `
@@ -662,7 +668,7 @@
           <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
             <strong style="font-size:14px;">${s.name}</strong>
             ${launchBtn}
-            ${al}
+            ${alBadges}
           </div>
           <span style="font-size:10px;font-weight:800;padding:3px 8px;border-radius:99px;background:${s.status==='closed'?'rgba(244,63,94,0.16)':'rgba(34,211,238,0.16)'};color:${s.status==='closed'?'#fda4af':'#22d3ee'};">${s.status.toUpperCase()}</span>
         </div>
@@ -671,7 +677,7 @@
         <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:9px;"><span>Need: <b>$${rem.toFixed(2)}</b></span><span style="color:${pnl>=0?'#a3e635':'#f43f5e'};font-weight:800;">P/L: ${pnl>=0?'+':''}$${pnl.toFixed(2)}</span></div>
         <div style="display:flex;gap:5px;flex-wrap:wrap;">
           <button onclick="addSitePayout(${s.id})" style="flex:1;background:rgba(163,230,53,0.14);border:1px solid rgba(163,230,53,0.35);color:#a3e635;border-radius:9px;padding:7px;font-size:10px;font-weight:800;cursor:pointer;">+ PAYOUT</button>
-          <button onclick="openAlarmModal(${s.id})" style="flex:1;background:rgba(251,191,36,0.14);border:1px solid rgba(251,191,36,0.4);color:#fde68a;border-radius:9px;padding:7px;font-size:10px;font-weight:800;cursor:pointer;">⏰ ALARM</button>
+          <button onclick="openAlarmModal(${s.id})" style="flex:1;background:rgba(251,191,36,0.14);border:1px solid rgba(251,191,36,0.4);color:#fde68a;border-radius:9px;padding:7px;font-size:10px;font-weight:800;cursor:pointer;">⏰ ALARMS</button>
           <button onclick="editSiteLink(${s.id})" style="background:rgba(34,211,238,0.14);border:1px solid rgba(34,211,238,0.35);color:#e0f2fe;border-radius:9px;padding:7px 9px;font-size:10px;font-weight:800;cursor:pointer;">🔗</button>
           <button onclick="toggleSiteStatus(${s.id},'${s.status==='active'?'closed':'active'}')" style="background:rgba(244,63,94,0.14);border:1px solid rgba(244,63,94,0.32);color:#fda4af;border-radius:9px;padding:7px 9px;font-size:10px;font-weight:800;cursor:pointer;">${s.status==='active'?'RAN':'OPEN'}</button>
           <button onclick="deleteSite(${s.id})" style="background:rgba(255,255,255,0.06);color:#94a3b8;border:1px solid rgba(255,255,255,0.1);border-radius:9px;padding:7px 9px;font-size:10px;font-weight:700;cursor:pointer;">DEL</button>
@@ -712,17 +718,22 @@
     if (r.ok) renderVaultDashboard(await r.json());
   }
 
-  // ALARM POPUP LOGIC
+  // 3-SLOT ALARM POPUP LOGIC
+  function _getSiteAlarms(s) {
+    if (Array.isArray(s?.alarms)) return [s.alarms[0] || {}, s.alarms[1] || {}, s.alarms[2] || {}];
+    if (s?.alarm && s.alarm.enabled) return [s.alarm, {}, {}];
+    return [{}, {}, {}];
+  }
   function toggleAlarmScheduleFields() {
     const s = document.getElementById("al-sched").value;
     document.getElementById("al-interval-wrap").style.display = s === "interval" ? "block" : "none";
     document.getElementById("al-days-wrap").style.display = s === "days" ? "flex" : "none";
   }
-  function openAlarmModal(id) {
-    _editingAlarmSiteId = id;
-    const s = (_vaultDataCache.sites || []).find(x => x.id === id);
-    document.getElementById("alarm-site-name").textContent = `Site: ${s?.name || ""}`;
-    const al = s?.alarm || {};
+  function selectAlarmSlot(slotIdx) {
+    _editingAlarmSlot = slotIdx;
+    [0, 1, 2].forEach(i => document.getElementById("al-slot-" + i)?.classList.toggle("on", i === slotIdx));
+    const s = (_vaultDataCache.sites || []).find(x => x.id === _editingAlarmSiteId);
+    const al = _getSiteAlarms(s)[slotIdx] || {};
     document.getElementById("al-mode").value = al.mode || "repeat";
     document.getElementById("al-sched").value = al.schedule || "daily";
     document.getElementById("al-interval-days").value = al.interval_days || 2;
@@ -730,19 +741,25 @@
     document.getElementById("al-note").value = al.note || "";
     document.querySelectorAll("#al-days-wrap .day-chip").forEach(ch => ch.classList.toggle("on", (al.days || []).includes(+ch.dataset.d)));
     toggleAlarmScheduleFields();
+  }
+  function openAlarmModal(id) {
+    _editingAlarmSiteId = id;
+    const s = (_vaultDataCache.sites || []).find(x => x.id === id);
+    document.getElementById("alarm-site-name").textContent = `Site: ${s?.name || ""} (Up to 3 Alarms)`;
+    selectAlarmSlot(0);
     openModal("alarm-modal");
   }
   async function saveSiteAlarm() {
+    const s = (_vaultDataCache.sites || []).find(x => x.id === _editingAlarmSiteId);
+    const alarms = _getSiteAlarms(s);
     const time24 = document.getElementById("al-time").value || "09:00";
     const fmt = document.getElementById("al-fmt").value;
     let disp = time24;
     if (fmt === "12h") {
       let [hh, mm] = time24.split(":").map(Number);
-      const ap = hh >= 12 ? "PM" : "AM";
-      hh = hh % 12 || 12;
-      disp = `${hh}:${String(mm).padStart(2,"0")} ${ap}`;
+      disp = `${hh % 12 || 12}:${String(mm).padStart(2, "0")} ${hh >= 12 ? "PM" : "AM"}`;
     }
-    const alarm = {
+    alarms[_editingAlarmSlot] = {
       enabled: true,
       mode: document.getElementById("al-mode").value,
       schedule: document.getElementById("al-sched").value,
@@ -754,11 +771,22 @@
       last_fired: "",
       last_fired_ts: 0,
     };
-    const r = await fetch(`/api/vault/site/${_editingAlarmSiteId}`, { method: "PATCH", headers: { "Content-Type": "application/json", "X-Vault-Pass": _vaultPass }, body: JSON.stringify({ alarm }) });
+    const r = await fetch(`/api/vault/site/${_editingAlarmSiteId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json", "X-Vault-Pass": _vaultPass },
+      body: JSON.stringify({ alarms }),
+    });
     if (r.ok) { renderVaultDashboard(await r.json()); closeModal("alarm-modal"); }
   }
   async function clearSiteAlarm() {
-    const r = await fetch(`/api/vault/site/${_editingAlarmSiteId}`, { method: "PATCH", headers: { "Content-Type": "application/json", "X-Vault-Pass": _vaultPass }, body: JSON.stringify({ alarm: { enabled: false } }) });
+    const s = (_vaultDataCache.sites || []).find(x => x.id === _editingAlarmSiteId);
+    const alarms = _getSiteAlarms(s);
+    alarms[_editingAlarmSlot] = { enabled: false };
+    const r = await fetch(`/api/vault/site/${_editingAlarmSiteId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json", "X-Vault-Pass": _vaultPass },
+      body: JSON.stringify({ alarms }),
+    });
     if (r.ok) { renderVaultDashboard(await r.json()); closeModal("alarm-modal"); }
   }
 
