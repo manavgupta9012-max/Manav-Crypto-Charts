@@ -122,12 +122,87 @@
       backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
       border: 1px solid var(--border); border-radius: 18px; padding: 14px;
       box-shadow: 0 14px 34px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
     .glass-card.hero-lime {
       border: 1.5px solid var(--border-lime);
       background: linear-gradient(140deg, rgba(18, 30, 22, 0.92), rgba(9, 16, 24, 0.94));
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 28px rgba(163, 230, 53, 0.12);
     }
+    .glass-card.site-breakeven {
+      border-color: rgba(163, 230, 53, 0.65);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45), 0 0 18px rgba(163, 230, 53, 0.16);
+    }
+
+    /* #2 SWEEP REVEAL SKELETON */
+    .skeleton-card {
+      position: relative; overflow: hidden;
+      height: 112px; border-radius: 18px;
+      background: rgba(16, 23, 36, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .skeleton-card::after {
+      content: ""; position: absolute; inset: 0;
+      transform: translateX(-100%) skewX(-18deg);
+      background: linear-gradient(90deg, transparent, rgba(163, 230, 53, 0.14), rgba(34, 211, 238, 0.22), transparent);
+      animation: sweepShine 1.15s ease-in-out infinite;
+    }
+    @keyframes sweepShine { 100% { transform: translateX(130%) skewX(-18deg); } }
+
+    /* HIDDEN-LINE 6-RING TUMBLER LOCK */
+    .tumbler-wrap {
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      margin: 8px 0 14px;
+    }
+    .tumbler-lock {
+      position: relative; width: 132px; height: 132px;
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.2s ease;
+    }
+    .tumbler-lock.shake {
+      animation: lockRefuse 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+    @keyframes lockRefuse {
+      10%, 90% { transform: translateX(-6px); }
+      20%, 80% { transform: translateX(8px); }
+      30%, 50%, 70% { transform: translateX(-10px); }
+      40%, 60% { transform: translateX(10px); }
+    }
+    .ring {
+      position: absolute; border-radius: 50%;
+      border: 2.5px solid transparent;
+      border-top-color: rgba(148, 163, 184, 0.22);
+      border-right-color: rgba(34, 211, 238, 0.14);
+      opacity: 0; /* Hidden at start! */
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease, border-color 0.3s ease;
+    }
+    .ring.revealed { opacity: 1; border-top-color: var(--cyan); border-right-color: rgba(163, 230, 53, 0.55); }
+    .ring.aligned { opacity: 1; border-color: var(--accent); box-shadow: 0 0 12px rgba(163, 230, 53, 0.35); }
+    .ring.wrong { opacity: 1; border-color: var(--danger); box-shadow: 0 0 10px rgba(244, 63, 94, 0.35); }
+    .r1 { width: 124px; height: 124px; }
+    .r2 { width: 106px; height: 106px; }
+    .r3 { width: 88px; height: 88px; }
+    .r4 { width: 70px; height: 70px; }
+    .r5 { width: 52px; height: 52px; }
+    .r6 { width: 34px; height: 34px; }
+    .lock-core {
+      position: relative; z-index: 3; width: 48px; height: 48px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #1e293b, #090d16);
+      border: 1.5px solid rgba(56, 189, 248, 0.35);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; box-shadow: 0 6px 18px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.12);
+      transition: all 0.35s ease;
+    }
+    .lock-core.open {
+      background: radial-gradient(circle at 30% 30%, #a3e635, #16a34a);
+      border-color: #fff; box-shadow: 0 0 26px rgba(163, 230, 53, 0.65);
+    }
+    .ring-status {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+      color: var(--muted); letter-spacing: 0.4px;
+    }
+    .ring-status.good { color: var(--accent); }
+    .ring-status.err { color: var(--danger); }
 
     .add-row { display: flex; gap: 7px; }
     .add-row input, .g-input, .g-textarea {
@@ -150,7 +225,7 @@
     .wl-del { background: rgba(244, 63, 94, 0.14); border: 1px solid rgba(244, 63, 94, 0.42); color: #fda4af; border-radius: 9px; padding: 5px 10px; font-size: 10.5px; font-weight: 800; cursor: pointer; }
     .widget-box { background: var(--glass); border: 1.5px solid var(--border); border-radius: 16px; overflow: hidden; min-height: 360px; }
 
-    /* LIQUID PILL DOCKS */
+    /* #3 ELASTIC LIQUID PILL DOCKS */
     .dock-shell { position: fixed; bottom: 12px; left: 12px; right: 12px; display: flex; align-items: center; gap: 9px; z-index: 500; }
     .bottom-nav, .vault-nav {
       flex: 1; height: 60px; position: relative; overflow: hidden;
@@ -173,7 +248,7 @@
       background: linear-gradient(135deg, rgba(163, 230, 53, 0.28), rgba(34, 211, 238, 0.20));
       border: 1px solid rgba(163, 230, 53, 0.65);
       box-shadow: 0 0 18px rgba(163, 230, 53, 0.28), inset 0 1px 0 rgba(255,255,255,0.22);
-      transition: transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1), width 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), width 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
       pointer-events: none; z-index: 1;
     }
     .nav-btn {
@@ -197,12 +272,29 @@
     }
     .vault-dock-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2.1; }
 
-    /* CUTE LAUNCH & ALARM BUTTONS */
+    /* #4 HOLD TO DELETE BUTTON */
+    .hold-del-btn {
+      position: relative; overflow: hidden;
+      background: rgba(244, 63, 94, 0.12); border: 1px solid rgba(244, 63, 94, 0.4);
+      color: #fda4af; border-radius: 9px; padding: 7px 10px;
+      font-size: 10px; font-weight: 800; cursor: pointer; user-select: none; -webkit-user-select: none;
+    }
+    .hold-del-fill {
+      position: absolute; inset: 0; width: 0%;
+      background: linear-gradient(90deg, rgba(244, 63, 94, 0.65), rgba(225, 29, 72, 0.9));
+      pointer-events: none; transition: width 0.2s linear;
+    }
+    .hold-del-btn.holding .hold-del-fill {
+      width: 100%; transition: width 0.95s linear;
+    }
+    .hold-del-lbl { position: relative; z-index: 2; }
+
+    /* CUTE LAUNCH, ROI & ALARM BADGES */
     .launch-pill {
       display: inline-flex; align-items: center; gap: 4px;
       background: linear-gradient(135deg, #22d3ee, #a3e635);
       color: #04060a; border: none; border-radius: 99px;
-      padding: 4px 10px; font-size: 10px; font-weight: 800; text-decoration: none;
+      padding: 4px 10px; font-size: 10px; font-weight: 800;
       box-shadow: 0 0 14px rgba(34, 211, 238, 0.3); cursor: pointer;
     }
     .alarm-badge {
@@ -211,8 +303,14 @@
       color: #fde68a; border-radius: 99px; padding: 3px 8px;
       font-size: 10px; font-weight: 700; font-family: 'JetBrains Mono', monospace;
     }
+    .roi-pill {
+      display: inline-flex; align-items: center; gap: 3px;
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 800;
+      padding: 2.5px 7px; border-radius: 99px;
+      background: rgba(163, 230, 53, 0.14); border: 1px solid rgba(163, 230, 53, 0.4); color: var(--accent);
+    }
 
-    /* ANIMATED POPUP MODALS */
+    /* #5 TRANSFORM-ORIGIN POPUP MODALS */
     .modal-backdrop {
       display: none; position: fixed; inset: 0;
       background: rgba(2, 4, 8, 0.78); backdrop-filter: blur(10px);
@@ -221,10 +319,11 @@
     .modal-backdrop.open { display: flex; animation: bgFade 0.2s ease; }
     .modal-box {
       width: 100%; max-width: 400px;
-      animation: popSpring 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-origin: var(--ox, 50%) var(--oy, 50%);
+      animation: originPop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
     @keyframes bgFade { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes popSpring { from { opacity: 0; transform: scale(0.86) translateY(14px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    @keyframes originPop { from { opacity: 0; transform: scale(0.45); } to { opacity: 1; transform: scale(1); } }
 
     .day-chip {
       padding: 5px 8px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.16);
@@ -256,7 +355,7 @@
       <div class="brand"><span class="brand-dot"></span><span id="header-title">BTCUSDT.P · BINANCE</span></div>
       <div style="display:flex;align-items:center;gap:6px;">
         <div class="countdown-pill"><span>◈ BAR</span><span id="bar-countdown">00:00</span></div>
-        <button class="glass-select" onclick="openModal('search-modal')" style="padding:4px 9px;background-image:none;">🔎</button>
+        <button class="glass-select" onclick="openModal('search-modal', event)" style="padding:4px 9px;background-image:none;">🔎</button>
       </div>
     </div>
     <div style="display:flex;align-items:center;gap:7px;margin-bottom:7px;">
@@ -301,35 +400,20 @@
       </div>
 
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <select id="al-mode" class="g-input">
-          <option value="repeat">Repeating</option>
-          <option value="once">One-Time</option>
-        </select>
-        <select id="al-sched" class="g-input" onchange="toggleAlarmScheduleFields()">
-          <option value="daily">Daily</option>
-          <option value="interval">Every N Days</option>
-          <option value="days">Custom Days</option>
-        </select>
+        <select id="al-mode" class="g-input"><option value="repeat">Repeating</option><option value="once">One-Time</option></select>
+        <select id="al-sched" class="g-input" onchange="toggleAlarmScheduleFields()"><option value="daily">Daily</option><option value="interval">Every N Days</option><option value="days">Custom Days</option></select>
       </div>
 
-      <div id="al-interval-wrap" style="display:none;">
-        <input id="al-interval-days" type="number" min="1" value="2" placeholder="Interval days (e.g. 2)" class="g-input" />
-      </div>
+      <div id="al-interval-wrap" style="display:none;"><input id="al-interval-days" type="number" min="1" value="2" placeholder="Interval days (e.g. 2)" class="g-input" /></div>
       <div id="al-days-wrap" style="display:none;gap:4px;flex-wrap:wrap;">
-        <button class="day-chip" data-d="0" onclick="this.classList.toggle('on')">Mon</button>
-        <button class="day-chip" data-d="1" onclick="this.classList.toggle('on')">Tue</button>
-        <button class="day-chip" data-d="2" onclick="this.classList.toggle('on')">Wed</button>
-        <button class="day-chip" data-d="3" onclick="this.classList.toggle('on')">Thu</button>
-        <button class="day-chip" data-d="4" onclick="this.classList.toggle('on')">Fri</button>
-        <button class="day-chip" data-d="5" onclick="this.classList.toggle('on')">Sat</button>
+        <button class="day-chip" data-d="0" onclick="this.classList.toggle('on')">Mon</button><button class="day-chip" data-d="1" onclick="this.classList.toggle('on')">Tue</button>
+        <button class="day-chip" data-d="2" onclick="this.classList.toggle('on')">Wed</button><button class="day-chip" data-d="3" onclick="this.classList.toggle('on')">Thu</button>
+        <button class="day-chip" data-d="4" onclick="this.classList.toggle('on')">Fri</button><button class="day-chip" data-d="5" onclick="this.classList.toggle('on')">Sat</button>
         <button class="day-chip" data-d="6" onclick="this.classList.toggle('on')">Sun</button>
       </div>
 
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <select id="al-fmt" class="g-input">
-          <option value="12h">12-Hour (AM/PM)</option>
-          <option value="24h">24-Hour Format</option>
-        </select>
+        <select id="al-fmt" class="g-input"><option value="12h">12-Hour (AM/PM)</option><option value="24h">24-Hour Format</option></select>
         <input id="al-time" type="time" value="09:00" class="g-input" />
       </div>
 
@@ -379,15 +463,34 @@
       </div>
     </section>
 
-    <!-- EXCLUSIVE PRIVATE VAULT -->
+    <!-- EXCLUSIVE PRIVATE VAULT WITH 6-RING HIDDEN-LINE LOCK -->
     <section id="view-vault" class="view">
       <div class="panel" id="vault-lock-card">
-        <div class="glass-card hero-lime" style="padding:28px 18px;text-align:center;">
-          <div style="font-size:40px;margin-bottom:8px;">🔐</div>
-          <div style="font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:700;text-transform:uppercase;">Private Capital Vault</div>
-          <p style="font-size:12px;color:var(--muted);margin:6px 0 16px;">Enter your 24h password from <code>.password</code> in Saved Messages.</p>
-          <input id="vault-pass-input" type="password" placeholder="••••••••" class="g-input" style="font-size:19px;text-align:center;letter-spacing:6px;text-transform:uppercase;margin-bottom:12px;padding:12px;border-color:var(--border-lime);" onkeydown="if(event.key==='Enter') unlockPrivateVault()" />
-          <button onclick="unlockPrivateVault()" style="width:100%;background:linear-gradient(90deg,#a3e635,#22d3ee);color:#04060a;border:none;border-radius:12px;padding:13px;font-weight:800;font-size:13px;text-transform:uppercase;cursor:pointer;">Unlock Private Vault</button>
+        <div class="glass-card hero-lime" style="padding:26px 18px;text-align:center;">
+          <div style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;">Private Capital Vault</div>
+          <p style="font-size:11.5px;color:var(--muted);margin:4px 0 6px;">Enter your 24h passcode from <code>.password</code> in Saved Messages.</p>
+
+          <div class="tumbler-wrap">
+            <div class="tumbler-lock" id="tumbler-lock">
+              <div class="ring r1" id="ring-0"></div>
+              <div class="ring r2" id="ring-1"></div>
+              <div class="ring r3" id="ring-2"></div>
+              <div class="ring r4" id="ring-3"></div>
+              <div class="ring r5" id="ring-4"></div>
+              <div class="ring r6" id="ring-5"></div>
+              <div class="lock-core" id="lock-core">🔐</div>
+            </div>
+            <div class="ring-status" id="ring-status">0 of 6 rings visible — enter passcode</div>
+          </div>
+
+          <input id="vault-pass-input" type="password" placeholder="••••••••" class="g-input"
+            style="font-size:19px;text-align:center;letter-spacing:6px;text-transform:uppercase;margin-bottom:12px;padding:12px;border-color:var(--border-lime);"
+            oninput="updateTumblerRings(this.value)"
+            onkeydown="if(event.key==='Enter') unlockPrivateVault()" />
+          <button id="vault-unlock-btn" onclick="unlockPrivateVault()"
+            style="width:100%;background:linear-gradient(90deg,#a3e635,#22d3ee);color:#04060a;border:none;border-radius:12px;padding:13px;font-weight:800;font-size:13px;text-transform:uppercase;cursor:pointer;transition:all 0.25s ease;">
+            Unlock Private Vault
+          </button>
           <div id="vault-err" style="color:var(--danger);font-size:12px;font-weight:700;margin-top:10px;"></div>
         </div>
       </div>
@@ -398,7 +501,7 @@
             <div style="font-size:10.5px;color:#cbd5e1;font-weight:800;text-transform:uppercase;">◈ Total Capital</div>
             <div style="display:flex;gap:5px;">
               <button onclick="exportVaultBackup()" style="background:rgba(163,230,53,0.16);border:1px solid rgba(163,230,53,0.45);color:#a3e635;font-size:10px;font-weight:800;padding:4px 9px;border-radius:8px;cursor:pointer;">💾 BACKUP</button>
-              <button onclick="openModal('restore-modal')" style="background:rgba(34,211,238,0.16);border:1px solid rgba(34,211,238,0.45);color:#e0f2fe;font-size:10px;font-weight:800;padding:4px 9px;border-radius:8px;cursor:pointer;">📥 RESTORE</button>
+              <button onclick="openModal('restore-modal', event)" style="background:rgba(34,211,238,0.16);border:1px solid rgba(34,211,238,0.45);color:#e0f2fe;font-size:10px;font-weight:800;padding:4px 9px;border-radius:8px;cursor:pointer;">📥 RESTORE</button>
             </div>
           </div>
           <div id="v-total-cap" style="font-family:'JetBrains Mono',monospace;font-size:32px;font-weight:800;color:var(--accent);margin:6px 0 12px;">$0.00</div>
@@ -451,7 +554,7 @@
     </section>
   </main>
 
-  <!-- MAIN FLOATING GLASS DOCK WITH LIQUID PILL -->
+  <!-- MAIN FLOATING GLASS DOCK WITH ELASTIC LIQUID PILL -->
   <div class="dock-shell" id="main-dock">
     <nav class="bottom-nav" id="main-nav">
       <div class="liquid-pill" id="main-pill"></div>
@@ -463,7 +566,7 @@
     <button class="vault-dock-btn" onclick="openView('vault', this)"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Vault</button>
   </div>
 
-  <!-- EXCLUSIVE VAULT DOCK WITH LIQUID PILL -->
+  <!-- EXCLUSIVE VAULT DOCK WITH ELASTIC LIQUID PILL -->
   <div class="dock-shell" id="vault-dock" style="display:none;">
     <nav class="vault-nav" id="vault-nav">
       <div class="liquid-pill" id="vault-pill"></div>
@@ -477,18 +580,70 @@
   const tg = window.Telegram?.WebApp;
   if (tg) { tg.ready(); tg.expand(); }
 
+  // #3 ELASTIC TAB INDICATOR
   function movePill(navId, pillId, activeBtn) {
     const nav = document.getElementById(navId);
     const pill = document.getElementById(pillId);
     if (!nav || !pill || !activeBtn) return;
     const navRect = nav.getBoundingClientRect();
     const btnRect = activeBtn.getBoundingClientRect();
-    pill.style.width = `${btnRect.width}px`;
-    pill.style.transform = `translateX(${btnRect.left - navRect.left - 5}px)`;
+    const targetX = btnRect.left - navRect.left - 5;
+    pill.style.width = `${btnRect.width * 1.18}px`;
+    pill.style.transform = `translateX(${targetX}px)`;
+    setTimeout(() => {
+      pill.style.width = `${btnRect.width}px`;
+    }, 110);
   }
 
-  function openModal(id) { document.getElementById(id).classList.add("open"); }
+  // #5 TRANSFORM-ORIGIN POPUP MODAL
+  function openModal(id, ev) {
+    const modal = document.getElementById(id);
+    const box = modal.querySelector(".modal-box");
+    if (box && ev && ev.currentTarget) {
+      const r = ev.currentTarget.getBoundingClientRect();
+      const ox = ((r.left + r.width / 2) / window.innerWidth) * 100;
+      const oy = ((r.top + r.height / 2) / window.innerHeight) * 100;
+      box.style.setProperty("--ox", `${ox}%`);
+      box.style.setProperty("--oy", `${oy}%`);
+    }
+    modal.classList.add("open");
+  }
   function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+  // HIDDEN-LINE 6-RING TUMBLER LOCK
+  function updateTumblerRings(val) {
+    const len = (val || "").trim().length;
+    const shown = Math.min(6, len);
+    const statusEl = document.getElementById("ring-status");
+    const lockEl = document.getElementById("tumbler-lock");
+    lockEl.classList.remove("shake");
+    document.getElementById("vault-err").textContent = "";
+
+    for (let i = 0; i < 6; i++) {
+      const ring = document.getElementById("ring-" + i);
+      ring.classList.remove("wrong", "aligned");
+      if (i < shown) {
+        ring.classList.add("revealed");
+        ring.style.transform = `rotate(${(i + 1) * 42 + len * 18}deg)`;
+      } else {
+        ring.classList.remove("revealed");
+        ring.style.transform = `rotate(0deg)`;
+      }
+    }
+    if (shown === 0) {
+      statusEl.className = "ring-status";
+      statusEl.textContent = "0 of 6 rings visible — enter passcode";
+    } else if (shown < 4) {
+      statusEl.className = "ring-status";
+      statusEl.textContent = `${shown} of 6 rings turning...`;
+    } else if (shown < 6) {
+      statusEl.className = "ring-status good";
+      statusEl.textContent = `${shown} of 6 rings engaged — keep going`;
+    } else {
+      statusEl.className = "ring-status good";
+      statusEl.textContent = "All 6 rings armed — tap Unlock";
+    }
+  }
 
   const FEEDS = {
     crypto: [{ label: "BTC.P", tv: "BINANCE:BTCUSDT.P" }, { label: "BTC", tv: "BINANCE:BTCUSDT" }, { label: "ETH.P", tv: "BINANCE:ETHUSDT.P" }, { label: "SOL.P", tv: "BINANCE:SOLUSDT.P" }, { label: "BNB", tv: "BINANCE:BNBUSDT" }, { label: "XRP", tv: "BINANCE:XRPUSDT" }, { label: "TON", tv: "BINANCE:TONUSDT.P" }],
@@ -603,21 +758,61 @@
     if (tab === "planner") renderPlannerPage(currentPlannerPage);
   }
 
-  // VAULT API + FULL BACKUP/RESTORE
+  // VAULT UNLOCK WITH RING ALIGN + SWEEP REVEAL
   async function unlockPrivateVault() {
     const pw = document.getElementById("vault-pass-input").value.trim().toUpperCase();
-    const err = document.getElementById("vault-err"); err.textContent = "";
+    const err = document.getElementById("vault-err");
+    const lockEl = document.getElementById("tumbler-lock");
+    const coreEl = document.getElementById("lock-core");
+    const statusEl = document.getElementById("ring-status");
+    const btn = document.getElementById("vault-unlock-btn");
+    err.textContent = "";
+
     try {
       const res = await fetch("/api/vault/unlock", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: pw }) });
-      if (!res.ok) { err.textContent = "Invalid or expired 24h password."; return; }
+      if (!res.ok) {
+        lockEl.classList.remove("shake");
+        void lockEl.offsetWidth;
+        lockEl.classList.add("shake");
+        for (let i = 0; i < 6; i++) {
+          const r = document.getElementById("ring-" + i);
+          r.classList.remove("aligned");
+          r.classList.add("wrong");
+        }
+        statusEl.className = "ring-status err";
+        statusEl.textContent = "Password wrong — rings locked";
+        err.textContent = "PASSWORD WRONG";
+        return;
+      }
       const d = await res.json();
       _vaultPass = pw; _vaultUnlocked = true;
-      document.getElementById("vault-lock-card").style.display = "none";
-      document.getElementById("vault-dock").style.display = "flex";
-      switchVaultSubTab("capital");
-      renderVaultDashboard(d.data);
-    } catch { err.textContent = "Connection error."; }
+      for (let i = 0; i < 6; i++) {
+        const r = document.getElementById("ring-" + i);
+        r.classList.remove("wrong");
+        r.classList.add("aligned");
+        r.style.transform = "rotate(0deg)";
+      }
+      coreEl.classList.add("open");
+      coreEl.textContent = "✓";
+      statusEl.className = "ring-status good";
+      statusEl.textContent = "All rings aligned — Welcome in";
+      btn.textContent = "WELCOME IN ✓";
+      btn.style.background = "linear-gradient(90deg, #22c55e, #a3e635)";
+
+      setTimeout(() => {
+        document.getElementById("vault-lock-card").style.display = "none";
+        document.getElementById("vault-dock").style.display = "flex";
+        switchVaultSubTab("capital");
+        // #2 Sweep Reveal Skeleton before showing real cards
+        const wrap = document.getElementById("v-sites-list");
+        wrap.innerHTML = `<div class="skeleton-card"></div><div class="skeleton-card"></div>`;
+        setTimeout(() => renderVaultDashboard(d.data), 420);
+      }, 650);
+    } catch {
+      err.textContent = "Connection error.";
+    }
   }
+
   function exportVaultBackup() {
     const code = "MVB1:" + btoa(unescape(encodeURIComponent(JSON.stringify(_vaultDataCache))));
     navigator.clipboard?.writeText(code);
@@ -627,20 +822,28 @@
     const code = document.getElementById("restore-code-in").value.trim();
     if (!code) return;
     const r = await fetch("/api/vault/restore", { method: "POST", headers: { "Content-Type": "application/json", "X-Vault-Pass": _vaultPass }, body: JSON.stringify({ backup_code: code }) });
-    if (r.ok) {
-      renderVaultDashboard(await r.json());
-      closeModal("restore-modal");
-      document.getElementById("restore-code-in").value = "";
-      alert("All sites, links, balances, and alarms restored!");
-    } else {
-      alert("Invalid backup code.");
-    }
+    if (r.ok) { renderVaultDashboard(await r.json()); closeModal("restore-modal"); document.getElementById("restore-code-in").value = ""; alert("All sites, links, balances, and alarms restored!"); }
+    else { alert("Invalid backup code."); }
   }
 
   function openExternalSite(url) {
     if (!url) return;
     if (tg && tg.openLink) tg.openLink(url);
     else window.open(url, "_blank");
+  }
+
+  // #4 HOLD TO DELETE
+  let _holdTimer = null;
+  function startHoldDelete(btn, siteId) {
+    btn.classList.add("holding");
+    _holdTimer = setTimeout(async () => {
+      const r = await fetch(`/api/vault/site/${siteId}`, { method: "DELETE", headers: { "X-Vault-Pass": _vaultPass } });
+      if (r.ok) renderVaultDashboard(await r.json());
+    }, 950);
+  }
+  function cancelHoldDelete(btn) {
+    btn.classList.remove("holding");
+    if (_holdTimer) { clearTimeout(_holdTimer); _holdTimer = null; }
   }
 
   function renderVaultDashboard(data) {
@@ -657,30 +860,45 @@
     sites.forEach(s => {
       const pct = s.invested > 0 ? Math.min(100, (s.received / s.invested) * 100) : 100;
       const rem = Math.max(0, s.invested - s.received), pnl = s.received - s.invested;
+      const dailyEst = s.invested * ((s.daily_pct || 0) / 100);
+      const isBreakEven = s.received >= s.invested && s.invested > 0;
       const hasUrl = (s.url || "").trim().startsWith("http");
       const launchBtn = hasUrl ? `<button class="launch-pill" onclick="openExternalSite('${s.url.replace(/'/g, "\\'")}')">🚀 OPEN</button>` : "";
       const alList = (s.alarms || (s.alarm && s.alarm.enabled ? [s.alarm] : [])).filter(a => a && a.enabled);
       const alBadges = alList.map(a => `<span class="alarm-badge">⏰ ${a.display_time || a.time_24}</span>`).join(" ");
 
-      const c = document.createElement("div"); c.className = "glass-card";
+      const c = document.createElement("div");
+      c.className = "glass-card" + (isBreakEven ? " site-breakeven" : "");
       c.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
-          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
-            <strong style="font-size:14px;">${s.name}</strong>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <strong style="font-size:14.5px;">${s.name}</strong>
             ${launchBtn}
+            <span class="roi-pill">${pct.toFixed(0)}% ROI</span>
             ${alBadges}
           </div>
           <span style="font-size:10px;font-weight:800;padding:3px 8px;border-radius:99px;background:${s.status==='closed'?'rgba(244,63,94,0.16)':'rgba(34,211,238,0.16)'};color:${s.status==='closed'?'#fda4af':'#22d3ee'};">${s.status.toUpperCase()}</span>
         </div>
-        <div style="font-size:11px;color:#94a3b8;font-family:'JetBrains Mono',monospace;margin-bottom:7px;">In: $${s.invested.toFixed(2)} • Got: $${s.received.toFixed(2)} • Daily: ${s.daily_pct}%</div>
-        <div style="height:7px;background:rgba(255,255,255,0.08);border-radius:99px;overflow:hidden;margin-bottom:7px;"><div style="height:100%;width:${pct.toFixed(1)}%;background:${pnl>=0?'linear-gradient(90deg,#a3e635,#22d3ee)':'linear-gradient(90deg,#38bdf8,#818cf8)'};"></div></div>
-        <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:9px;"><span>Need: <b>$${rem.toFixed(2)}</b></span><span style="color:${pnl>=0?'#a3e635':'#f43f5e'};font-weight:800;">P/L: ${pnl>=0?'+':''}$${pnl.toFixed(2)}</span></div>
+        <div style="font-size:11px;color:#94a3b8;font-family:'JetBrains Mono',monospace;margin-bottom:7px;">
+          In: $${s.invested.toFixed(2)} • Got: $${s.received.toFixed(2)} • Est: <b style="color:#fde68a;">+$${dailyEst.toFixed(2)}/d</b>
+        </div>
+        <div style="height:7px;background:rgba(255,255,255,0.08);border-radius:99px;overflow:hidden;margin-bottom:7px;">
+          <div style="height:100%;width:${pct.toFixed(1)}%;background:${pnl>=0?'linear-gradient(90deg,#a3e635,#22d3ee)':'linear-gradient(90deg,#38bdf8,#818cf8)'};"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:9px;">
+          <span>Need: <b>$${rem.toFixed(2)}</b></span>
+          <span style="color:${pnl>=0?'#a3e635':'#f43f5e'};font-weight:800;">P/L: ${pnl>=0?'+':''}$${pnl.toFixed(2)}</span>
+        </div>
         <div style="display:flex;gap:5px;flex-wrap:wrap;">
           <button onclick="addSitePayout(${s.id})" style="flex:1;background:rgba(163,230,53,0.14);border:1px solid rgba(163,230,53,0.35);color:#a3e635;border-radius:9px;padding:7px;font-size:10px;font-weight:800;cursor:pointer;">+ PAYOUT</button>
-          <button onclick="openAlarmModal(${s.id})" style="flex:1;background:rgba(251,191,36,0.14);border:1px solid rgba(251,191,36,0.4);color:#fde68a;border-radius:9px;padding:7px;font-size:10px;font-weight:800;cursor:pointer;">⏰ ALARMS</button>
+          <button onclick="openAlarmModal(${s.id}, event)" style="flex:1;background:rgba(251,191,36,0.14);border:1px solid rgba(251,191,36,0.4);color:#fde68a;border-radius:9px;padding:7px;font-size:10px;font-weight:800;cursor:pointer;">⏰ ALARMS</button>
           <button onclick="editSiteLink(${s.id})" style="background:rgba(34,211,238,0.14);border:1px solid rgba(34,211,238,0.35);color:#e0f2fe;border-radius:9px;padding:7px 9px;font-size:10px;font-weight:800;cursor:pointer;">🔗</button>
           <button onclick="toggleSiteStatus(${s.id},'${s.status==='active'?'closed':'active'}')" style="background:rgba(244,63,94,0.14);border:1px solid rgba(244,63,94,0.32);color:#fda4af;border-radius:9px;padding:7px 9px;font-size:10px;font-weight:800;cursor:pointer;">${s.status==='active'?'RAN':'OPEN'}</button>
-          <button onclick="deleteSite(${s.id})" style="background:rgba(255,255,255,0.06);color:#94a3b8;border:1px solid rgba(255,255,255,0.1);border-radius:9px;padding:7px 9px;font-size:10px;font-weight:700;cursor:pointer;">DEL</button>
+          <button class="hold-del-btn"
+            onmousedown="startHoldDelete(this,${s.id})" onmouseup="cancelHoldDelete(this)" onmouseleave="cancelHoldDelete(this)"
+            ontouchstart="startHoldDelete(this,${s.id})" ontouchend="cancelHoldDelete(this)" ontouchcancel="cancelHoldDelete(this)">
+            <span class="hold-del-fill"></span><span class="hold-del-lbl">HOLD DEL</span>
+          </button>
         </div>`;
       wrap.appendChild(c);
     });
@@ -712,11 +930,6 @@
     const r = await fetch(`/api/vault/site/${id}`, { method: "PATCH", headers: { "Content-Type": "application/json", "X-Vault-Pass": _vaultPass }, body: JSON.stringify({ status }) });
     if (r.ok) renderVaultDashboard(await r.json());
   }
-  async function deleteSite(id) {
-    if (!confirm("Delete site?")) return;
-    const r = await fetch(`/api/vault/site/${id}`, { method: "DELETE", headers: { "Content-Type": "application/json", "X-Vault-Pass": _vaultPass } });
-    if (r.ok) renderVaultDashboard(await r.json());
-  }
 
   // 3-SLOT ALARM POPUP LOGIC
   function _getSiteAlarms(s) {
@@ -742,12 +955,12 @@
     document.querySelectorAll("#al-days-wrap .day-chip").forEach(ch => ch.classList.toggle("on", (al.days || []).includes(+ch.dataset.d)));
     toggleAlarmScheduleFields();
   }
-  function openAlarmModal(id) {
+  function openAlarmModal(id, ev) {
     _editingAlarmSiteId = id;
     const s = (_vaultDataCache.sites || []).find(x => x.id === id);
     document.getElementById("alarm-site-name").textContent = `Site: ${s?.name || ""} (Up to 3 Alarms)`;
     selectAlarmSlot(0);
-    openModal("alarm-modal");
+    openModal("alarm-modal", ev);
   }
   async function saveSiteAlarm() {
     const s = (_vaultDataCache.sites || []).find(x => x.id === _editingAlarmSiteId);
@@ -765,28 +978,18 @@
       schedule: document.getElementById("al-sched").value,
       interval_days: +document.getElementById("al-interval-days").value || 1,
       days: Array.from(document.querySelectorAll("#al-days-wrap .day-chip.on")).map(c => +c.dataset.d),
-      time_24: time24,
-      display_time: disp,
+      time_24: time24, display_time: disp,
       note: document.getElementById("al-note").value.trim(),
-      last_fired: "",
-      last_fired_ts: 0,
+      last_fired: "", last_fired_ts: 0,
     };
-    const r = await fetch(`/api/vault/site/${_editingAlarmSiteId}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json", "X-Vault-Pass": _vaultPass },
-      body: JSON.stringify({ alarms }),
-    });
+    const r = await fetch(`/api/vault/site/${_editingAlarmSiteId}`, { method: "PATCH", headers: { "Content-Type": "application/json", "X-Vault-Pass": _vaultPass }, body: JSON.stringify({ alarms }) });
     if (r.ok) { renderVaultDashboard(await r.json()); closeModal("alarm-modal"); }
   }
   async function clearSiteAlarm() {
     const s = (_vaultDataCache.sites || []).find(x => x.id === _editingAlarmSiteId);
     const alarms = _getSiteAlarms(s);
     alarms[_editingAlarmSlot] = { enabled: false };
-    const r = await fetch(`/api/vault/site/${_editingAlarmSiteId}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json", "X-Vault-Pass": _vaultPass },
-      body: JSON.stringify({ alarms }),
-    });
+    const r = await fetch(`/api/vault/site/${_editingAlarmSiteId}`, { method: "PATCH", headers: { "Content-Type": "application/json", "X-Vault-Pass": _vaultPass }, body: JSON.stringify({ alarms }) });
     if (r.ok) { renderVaultDashboard(await r.json()); closeModal("alarm-modal"); }
   }
 
